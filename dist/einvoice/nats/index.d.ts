@@ -303,7 +303,8 @@ export declare class GetProviderConfigStatusNatsRequest {
 }
 export declare class DeleteProviderConfigNatsRequest {
     tenantId: string;
-    hotelId: string;
+    hotelId?: string;
+    scope?: 'chain';
 }
 export declare class ProviderConfigStatusData {
     source: 'HOTEL' | 'CHAIN' | 'NONE';

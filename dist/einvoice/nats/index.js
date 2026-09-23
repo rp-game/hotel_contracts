@@ -1180,6 +1180,7 @@ __decorate([
 class DeleteProviderConfigNatsRequest {
     tenantId;
     hotelId;
+    scope;
 }
 exports.DeleteProviderConfigNatsRequest = DeleteProviderConfigNatsRequest;
 __decorate([
@@ -1187,9 +1188,13 @@ __decorate([
     __metadata("design:type", String)
 ], DeleteProviderConfigNatsRequest.prototype, "tenantId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Hotel ID' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Hotel ID (omit when scope="chain")' }),
     __metadata("design:type", String)
 ], DeleteProviderConfigNatsRequest.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Scope: "chain" to delete the chain-level config' }),
+    __metadata("design:type", String)
+], DeleteProviderConfigNatsRequest.prototype, "scope", void 0);
 class ProviderConfigStatusData {
     source;
     config;

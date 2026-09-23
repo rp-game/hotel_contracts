@@ -737,8 +737,11 @@ export class DeleteProviderConfigNatsRequest {
   @ApiProperty({ description: 'Tenant ID' })
   tenantId: string;
 
-  @ApiProperty({ description: 'Hotel ID' })
-  hotelId: string;
+  @ApiPropertyOptional({ description: 'Hotel ID (omit when scope="chain")' })
+  hotelId?: string;
+
+  @ApiPropertyOptional({ description: 'Scope: "chain" to delete the chain-level config' })
+  scope?: 'chain';
 }
 
 export class ProviderConfigStatusData {
