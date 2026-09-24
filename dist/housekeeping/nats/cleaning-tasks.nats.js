@@ -139,6 +139,7 @@ class CleaningTaskNatsResponse {
     estimatedDuration;
     scheduledFor;
     assignedToId;
+    createdBy;
     assignedStaff;
     createdAt;
     updatedAt;
@@ -219,6 +220,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Assigned staff ID' }),
     __metadata("design:type", String)
 ], CleaningTaskNatsResponse.prototype, "assignedToId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'User ID of the person who created this task' }),
+    __metadata("design:type", String)
+], CleaningTaskNatsResponse.prototype, "createdBy", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Assigned staff details', type: AssignedStaffNatsDto }),
     __metadata("design:type", AssignedStaffNatsDto)

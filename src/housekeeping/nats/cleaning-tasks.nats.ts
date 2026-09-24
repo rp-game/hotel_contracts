@@ -146,6 +146,9 @@ export class CleaningTaskNatsResponse {
   @ApiPropertyOptional({ description: 'Assigned staff ID' })
   assignedToId?: string;
 
+  @ApiPropertyOptional({ description: 'User ID of the person who created this task' })
+  createdBy?: string;
+
   @ApiPropertyOptional({ description: 'Assigned staff details', type: AssignedStaffNatsDto })
   assignedStaff?: AssignedStaffNatsDto;
 

@@ -81,6 +81,7 @@ export declare class CleaningTaskNatsResponse {
     estimatedDuration: number;
     scheduledFor: string;
     assignedToId?: string;
+    createdBy?: string;
     assignedStaff?: AssignedStaffNatsDto;
     createdAt: string;
     updatedAt: string;
