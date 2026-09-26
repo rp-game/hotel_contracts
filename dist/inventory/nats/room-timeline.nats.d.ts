@@ -103,6 +103,7 @@ export declare class MaintenanceEvent {
     priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
     status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
     assignedTechnician?: string;
+    createdBy?: string;
 }
 /**
  * Room Timeline Item DTO

@@ -1092,6 +1092,7 @@ class MaintenanceTimelineItem {
     priority;
     status;
     assignedTechnician;
+    createdBy;
 }
 exports.MaintenanceTimelineItem = MaintenanceTimelineItem;
 __decorate([
@@ -1143,4 +1144,10 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", Object)
 ], MaintenanceTimelineItem.prototype, "assignedTechnician", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'User ID của người tạo lịch bảo trì (BL-022)', nullable: true }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", Object)
+], MaintenanceTimelineItem.prototype, "createdBy", void 0);
 //# sourceMappingURL=cleaning-tasks-extended.nats.js.map

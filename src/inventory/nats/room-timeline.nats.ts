@@ -182,6 +182,9 @@ export class MaintenanceEvent {
 
   @ApiPropertyOptional({ description: 'Assigned technician' })
   assignedTechnician?: string;
+
+  @ApiPropertyOptional({ description: 'User ID của người tạo lịch bảo trì (BL-022)' })
+  createdBy?: string;
 }
 
 /**

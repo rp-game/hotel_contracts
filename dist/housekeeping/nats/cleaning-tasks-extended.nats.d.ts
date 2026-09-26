@@ -298,6 +298,7 @@ export declare class MaintenanceTimelineItem {
     priority: TaskPriority;
     status: TaskStatus;
     assignedTechnician?: string | null;
+    createdBy?: string | null;
 }
 export type MaintenanceTimelineNatsResponse = NatsResponse<MaintenanceTimelineItem[]>;
 //# sourceMappingURL=cleaning-tasks-extended.nats.d.ts.map

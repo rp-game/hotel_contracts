@@ -758,6 +758,11 @@ export class MaintenanceTimelineItem {
   @IsOptional()
   @IsString()
   assignedTechnician?: string | null;
+
+  @ApiPropertyOptional({ description: 'User ID của người tạo lịch bảo trì (BL-022)', nullable: true })
+  @IsOptional()
+  @IsString()
+  createdBy?: string | null;
 }
 
 export type MaintenanceTimelineNatsResponse = NatsResponse<MaintenanceTimelineItem[]>;

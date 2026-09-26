@@ -195,6 +195,7 @@ class MaintenanceEvent {
     priority;
     status;
     assignedTechnician;
+    createdBy;
 }
 exports.MaintenanceEvent = MaintenanceEvent;
 __decorate([
@@ -233,6 +234,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Assigned technician' }),
     __metadata("design:type", String)
 ], MaintenanceEvent.prototype, "assignedTechnician", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'User ID của người tạo lịch bảo trì (BL-022)' }),
+    __metadata("design:type", String)
+], MaintenanceEvent.prototype, "createdBy", void 0);
 /**
  * Room Timeline Item DTO
  * Shared DTO for both NATS messages and REST API responses
