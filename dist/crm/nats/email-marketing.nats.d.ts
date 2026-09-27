@@ -39,7 +39,7 @@ export declare class CreateEmailCampaignDto {
     name: string;
     description?: string;
     subject: string;
-    content: string;
+    content?: string;
     templateId?: string;
     type?: string;
     targetSegmentId?: string;

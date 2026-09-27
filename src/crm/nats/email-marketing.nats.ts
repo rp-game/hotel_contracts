@@ -19,6 +19,7 @@
 
 import { NatsResponse } from '../../common';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, IsOptional, IsUUID, IsBoolean, IsObject } from 'class-validator';
 
 /**
  * Campaign Status Enum
@@ -39,37 +40,64 @@ export enum EmailCampaignStatus {
  * @standardized 2026-02-15
  */
 export class CreateEmailCampaignDto {
+  // BL-036: class trước đó CHỈ có @ApiProperty (Swagger docs), KHÔNG có validator class-validator
+  // nào — ValidationPipe global của api-gateway do đó KHÔNG kiểm tra được gì, mọi kiểu dữ liệu sai
+  // đều lọt thẳng xuống DB (đã xác nhận qua HTTP thật: content là số, templateId sai định dạng UUID
+  // đều không bị chặn, để lộ nguyên lỗi Postgres thô ra người dùng). Thêm lại decorator thật.
+  // tenantId KHÔNG cần @IsUUID() ở đây — luôn bị override bởi path param tại gateway.
   @ApiProperty({ description: 'Tenant ID' })
+  @IsString()
   tenantId!: string;
 
   @ApiProperty({ description: 'Campaign name' })
+  @IsString()
   name!: string;
 
   @ApiPropertyOptional({ description: 'Campaign description' })
+  @IsOptional()
+  @IsString()
   description?: string;
 
   @ApiProperty({ description: 'Email subject' })
+  @IsString()
   subject!: string;
 
-  @ApiProperty({ description: 'Email content' })
-  content!: string;
+  // BL-036 (PO chốt): form tạo campaign hiện không có field Content — cho phép rỗng thay vì bắt
+  // buộc trên UI. Optional ở tầng validate; service tự default '' trước khi insert (cột DB vẫn
+  // NOT NULL, không đổi schema).
+  @ApiPropertyOptional({ description: 'Email content (optional — mặc định rỗng nếu chưa nhập)' })
+  @IsOptional()
+  @IsString()
+  content?: string;
 
   @ApiPropertyOptional({ description: 'Template ID' })
+  @IsOptional()
+  @IsUUID()
   templateId?: string;
 
   @ApiPropertyOptional({ description: 'Campaign type', example: 'promotional' })
+  @IsOptional()
+  @IsString()
   type?: string;
 
   @ApiPropertyOptional({ description: 'Target segment ID' })
+  @IsOptional()
+  @IsUUID()
   targetSegmentId?: string;
 
   @ApiPropertyOptional({ description: 'Scheduled send time (ISO string)' })
+  @IsOptional()
+  @IsString()
   scheduledAt?: string;
 
   @ApiPropertyOptional({ description: 'Send immediately flag' })
+  @IsOptional()
+  @IsBoolean()
   sendImmediately?: boolean;
 
   @ApiPropertyOptional({ description: 'Additional metadata' })
+  @IsOptional()
+  @IsObject()
   metadata?: Record<string, any>;
 }
 

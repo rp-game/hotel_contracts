@@ -29,6 +29,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EmailCampaignsListResponseDto = exports.FindAllEmailCampaignsNatsRequest = exports.EmailCampaignNatsResponse = exports.EmailCampaignStatsDto = exports.CreateEmailCampaignDto = exports.EmailCampaignStatus = void 0;
 const swagger_1 = require("@nestjs/swagger");
+const class_validator_1 = require("class-validator");
 /**
  * Campaign Status Enum
  */
@@ -48,10 +49,18 @@ var EmailCampaignStatus;
  * @standardized 2026-02-15
  */
 class CreateEmailCampaignDto {
+    // BL-036: class trước đó CHỈ có @ApiProperty (Swagger docs), KHÔNG có validator class-validator
+    // nào — ValidationPipe global của api-gateway do đó KHÔNG kiểm tra được gì, mọi kiểu dữ liệu sai
+    // đều lọt thẳng xuống DB (đã xác nhận qua HTTP thật: content là số, templateId sai định dạng UUID
+    // đều không bị chặn, để lộ nguyên lỗi Postgres thô ra người dùng). Thêm lại decorator thật.
+    // tenantId KHÔNG cần @IsUUID() ở đây — luôn bị override bởi path param tại gateway.
     tenantId;
     name;
     description;
     subject;
+    // BL-036 (PO chốt): form tạo campaign hiện không có field Content — cho phép rỗng thay vì bắt
+    // buộc trên UI. Optional ở tầng validate; service tự default '' trước khi insert (cột DB vẫn
+    // NOT NULL, không đổi schema).
     content;
     templateId;
     type;
@@ -63,46 +72,65 @@ class CreateEmailCampaignDto {
 exports.CreateEmailCampaignDto = CreateEmailCampaignDto;
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Tenant ID' }),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "tenantId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Campaign name' }),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "name", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Campaign description' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "description", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Email subject' }),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "subject", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Email content' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Email content (optional — mặc định rỗng nếu chưa nhập)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "content", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Template ID' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "templateId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Campaign type', example: 'promotional' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "type", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Target segment ID' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "targetSegmentId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Scheduled send time (ISO string)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "scheduledAt", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Send immediately flag' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
     __metadata("design:type", Boolean)
 ], CreateEmailCampaignDto.prototype, "sendImmediately", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Additional metadata' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsObject)(),
     __metadata("design:type", Object)
 ], CreateEmailCampaignDto.prototype, "metadata", void 0);
 /**
