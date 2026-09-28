@@ -40,8 +40,9 @@ export declare class CreateEmailCampaignDto {
     description?: string;
     subject: string;
     content?: string;
-    templateId?: string;
+    templateId: string;
     type?: string;
+    campaignType?: string;
     targetSegmentId?: string;
     scheduledAt?: string;
     sendImmediately?: boolean;

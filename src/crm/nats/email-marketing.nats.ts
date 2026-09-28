@@ -70,15 +70,24 @@ export class CreateEmailCampaignDto {
   @IsString()
   content?: string;
 
-  @ApiPropertyOptional({ description: 'Template ID' })
-  @IsOptional()
+  // BL-042 (PO chốt): templateId là FK NOT NULL thật ở DB (email_campaigns.template_id) — trước
+  // đây optional khiến validate lọt qua rồi vỡ FK constraint thô ở Postgres. Bắt buộc thật ở tầng
+  // validate để trả lỗi rõ ràng, đúng ý PO "chặn tạo khi chưa có template".
+  @ApiProperty({ description: 'Template ID (bắt buộc — FK tới email_templates)' })
   @IsUUID()
-  templateId?: string;
+  templateId!: string;
 
   @ApiPropertyOptional({ description: 'Campaign type', example: 'promotional' })
   @IsOptional()
   @IsString()
   type?: string;
+
+  // BL-042 (PO chốt): campaignType là enum NOT NULL thật ở DB nhưng form tạo campaign không có
+  // picker — optional ở tầng validate, service tự default ONE_TIME nếu không gửi, không thêm UI.
+  @ApiPropertyOptional({ description: 'Campaign type (scheduling behavior)', enum: ['ONE_TIME', 'RECURRING', 'AUTOMATED', 'A_B_TEST'] })
+  @IsOptional()
+  @IsString()
+  campaignType?: string;
 
   @ApiPropertyOptional({ description: 'Target segment ID' })
   @IsOptional()

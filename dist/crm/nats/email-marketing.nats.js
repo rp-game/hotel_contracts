@@ -62,8 +62,14 @@ class CreateEmailCampaignDto {
     // buộc trên UI. Optional ở tầng validate; service tự default '' trước khi insert (cột DB vẫn
     // NOT NULL, không đổi schema).
     content;
+    // BL-042 (PO chốt): templateId là FK NOT NULL thật ở DB (email_campaigns.template_id) — trước
+    // đây optional khiến validate lọt qua rồi vỡ FK constraint thô ở Postgres. Bắt buộc thật ở tầng
+    // validate để trả lỗi rõ ràng, đúng ý PO "chặn tạo khi chưa có template".
     templateId;
     type;
+    // BL-042 (PO chốt): campaignType là enum NOT NULL thật ở DB nhưng form tạo campaign không có
+    // picker — optional ở tầng validate, service tự default ONE_TIME nếu không gửi, không thêm UI.
+    campaignType;
     targetSegmentId;
     scheduledAt;
     sendImmediately;
@@ -98,8 +104,7 @@ __decorate([
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "content", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Template ID' }),
-    (0, class_validator_1.IsOptional)(),
+    (0, swagger_1.ApiProperty)({ description: 'Template ID (bắt buộc — FK tới email_templates)' }),
     (0, class_validator_1.IsUUID)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "templateId", void 0);
@@ -109,6 +114,12 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateEmailCampaignDto.prototype, "type", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Campaign type (scheduling behavior)', enum: ['ONE_TIME', 'RECURRING', 'AUTOMATED', 'A_B_TEST'] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateEmailCampaignDto.prototype, "campaignType", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Target segment ID' }),
     (0, class_validator_1.IsOptional)(),
