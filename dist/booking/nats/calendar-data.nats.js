@@ -41,6 +41,7 @@ __decorate([
  */
 class CalendarEventDto {
     id;
+    bookingRoomId;
     bookingCode;
     title;
     guestName;
@@ -63,9 +64,13 @@ class CalendarEventDto {
 }
 exports.CalendarEventDto = CalendarEventDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Unique event ID (booking ID)' }),
+    (0, swagger_1.ApiProperty)({ description: 'Booking ID (shared by all rooms of a group booking)' }),
     __metadata("design:type", String)
 ], CalendarEventDto.prototype, "id", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Booking room (slot) ID this event represents; absent for legacy bookings without booking_rooms' }),
+    __metadata("design:type", Object)
+], CalendarEventDto.prototype, "bookingRoomId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Booking code (e.g., BK2024123456)' }),
     __metadata("design:type", String)
@@ -99,8 +104,8 @@ __decorate([
     __metadata("design:type", String)
 ], CalendarEventDto.prototype, "checkOutDate", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Room ID for this booking' }),
-    __metadata("design:type", String)
+    (0, swagger_1.ApiProperty)({ description: 'Room ID of this booking room (null if not assigned yet)', nullable: true }),
+    __metadata("design:type", Object)
 ], CalendarEventDto.prototype, "roomId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Booking status', enum: ['PENDING', 'CONFIRMED', 'CHECKED_IN', 'DEPARTED', 'CHECKED_OUT', 'CANCELLED'] }),

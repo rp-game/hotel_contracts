@@ -26,8 +26,11 @@ export class CalendarRoomTypeDto {
  * Used as Swagger DTO by api-gateway and as NATS response type by booking-service
  */
 export class CalendarEventDto {
-  @ApiProperty({ description: 'Unique event ID (booking ID)' })
+  @ApiProperty({ description: 'Booking ID (shared by all rooms of a group booking)' })
   id: string;
+
+  @ApiPropertyOptional({ description: 'Booking room (slot) ID this event represents; absent for legacy bookings without booking_rooms' })
+  bookingRoomId?: string | null;
 
   @ApiProperty({ description: 'Booking code (e.g., BK2024123456)' })
   bookingCode: string;
@@ -53,8 +56,8 @@ export class CalendarEventDto {
   @ApiProperty({ description: 'Check-out date (YYYY-MM-DD)' })
   checkOutDate: string;
 
-  @ApiProperty({ description: 'Room ID for this booking' })
-  roomId: string;
+  @ApiProperty({ description: 'Room ID of this booking room (null if not assigned yet)', nullable: true })
+  roomId: string | null;
 
   @ApiProperty({ description: 'Booking status', enum: ['PENDING', 'CONFIRMED', 'CHECKED_IN', 'DEPARTED', 'CHECKED_OUT', 'CANCELLED'] })
   status: 'PENDING' | 'CONFIRMED' | 'CHECKED_IN' | 'DEPARTED' | 'CHECKED_OUT' | 'CANCELLED';

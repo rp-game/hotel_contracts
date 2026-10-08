@@ -77,6 +77,11 @@ export interface MoveBookingRequest {
      */
     roomId?: string;
     /**
+     * Booking room (slot) to change room for. Required to target a specific room of a
+     * multi-room booking; when omitted the legacy single-room resolution is used.
+     */
+    bookingRoomId?: string;
+    /**
      * Reason for move
      */
     transferReason?: string;

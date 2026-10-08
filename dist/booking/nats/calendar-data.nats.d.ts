@@ -20,6 +20,7 @@ export declare class CalendarRoomTypeDto {
  */
 export declare class CalendarEventDto {
     id: string;
+    bookingRoomId?: string | null;
     bookingCode: string;
     title: string;
     guestName: string;
@@ -28,7 +29,7 @@ export declare class CalendarEventDto {
     roomType: CalendarRoomTypeDto;
     checkInDate: string;
     checkOutDate: string;
-    roomId: string;
+    roomId: string | null;
     status: 'PENDING' | 'CONFIRMED' | 'CHECKED_IN' | 'DEPARTED' | 'CHECKED_OUT' | 'CANCELLED';
     totalAmount: string;
     adultCount: number;
