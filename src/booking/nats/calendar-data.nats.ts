@@ -29,8 +29,8 @@ export class CalendarEventDto {
   @ApiProperty({ description: 'Booking ID (shared by all rooms of a group booking)' })
   id: string;
 
-  @ApiPropertyOptional({ description: 'Booking room (slot) ID this event represents; absent for legacy bookings without booking_rooms' })
-  bookingRoomId?: string | null;
+  @ApiPropertyOptional({ type: String, description: 'Booking room (slot) ID this event represents; absent for legacy bookings without booking_rooms' })
+  bookingRoomId?: string;
 
   @ApiProperty({ description: 'Booking code (e.g., BK2024123456)' })
   bookingCode: string;
@@ -56,7 +56,7 @@ export class CalendarEventDto {
   @ApiProperty({ description: 'Check-out date (YYYY-MM-DD)' })
   checkOutDate: string;
 
-  @ApiProperty({ description: 'Room ID of this booking room (null if not assigned yet)', nullable: true })
+  @ApiProperty({ type: String, description: 'Room ID of this booking room (null if not assigned yet)', nullable: true })
   roomId: string | null;
 
   @ApiProperty({ description: 'Booking status', enum: ['PENDING', 'CONFIRMED', 'CHECKED_IN', 'DEPARTED', 'CHECKED_OUT', 'CANCELLED'] })

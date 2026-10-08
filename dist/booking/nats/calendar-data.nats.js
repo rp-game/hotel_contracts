@@ -68,8 +68,8 @@ __decorate([
     __metadata("design:type", String)
 ], CalendarEventDto.prototype, "id", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Booking room (slot) ID this event represents; absent for legacy bookings without booking_rooms' }),
-    __metadata("design:type", Object)
+    (0, swagger_1.ApiPropertyOptional)({ type: String, description: 'Booking room (slot) ID this event represents; absent for legacy bookings without booking_rooms' }),
+    __metadata("design:type", String)
 ], CalendarEventDto.prototype, "bookingRoomId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Booking code (e.g., BK2024123456)' }),
@@ -104,7 +104,7 @@ __decorate([
     __metadata("design:type", String)
 ], CalendarEventDto.prototype, "checkOutDate", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Room ID of this booking room (null if not assigned yet)', nullable: true }),
+    (0, swagger_1.ApiProperty)({ type: String, description: 'Room ID of this booking room (null if not assigned yet)', nullable: true }),
     __metadata("design:type", Object)
 ], CalendarEventDto.prototype, "roomId", void 0);
 __decorate([

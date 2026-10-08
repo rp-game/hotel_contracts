@@ -20,7 +20,7 @@ export declare class CalendarRoomTypeDto {
  */
 export declare class CalendarEventDto {
     id: string;
-    bookingRoomId?: string | null;
+    bookingRoomId?: string;
     bookingCode: string;
     title: string;
     guestName: string;
