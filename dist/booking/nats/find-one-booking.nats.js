@@ -25,6 +25,7 @@ const pricing_breakdown_dto_1 = require("../dto/pricing-breakdown.dto");
 class BookingRoom {
     id;
     roomNumber;
+    roomId;
     roomTypeId;
     roomTypeName;
     checkInDate;
@@ -57,6 +58,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Room number (e.g., "101")' }),
     __metadata("design:type", String)
 ], BookingRoom.prototype, "roomNumber", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: String, description: 'Physical room ID (inventory) assigned to this booking room; absent if not assigned yet' }),
+    __metadata("design:type", String)
+], BookingRoom.prototype, "roomId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Room type ID' }),
     __metadata("design:type", String)

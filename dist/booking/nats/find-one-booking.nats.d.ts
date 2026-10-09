@@ -12,6 +12,7 @@ import { PricingBreakdownDto } from '../dto/pricing-breakdown.dto';
 export declare class BookingRoom {
     id: string;
     roomNumber: string;
+    roomId?: string;
     roomTypeId: string;
     roomTypeName: string;
     checkInDate: string;

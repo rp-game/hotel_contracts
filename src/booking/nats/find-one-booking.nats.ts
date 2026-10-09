@@ -20,6 +20,9 @@ export class BookingRoom {
   @ApiProperty({ description: 'Room number (e.g., "101")' })
   roomNumber: string;
 
+  @ApiPropertyOptional({ type: String, description: 'Physical room ID (inventory) assigned to this booking room; absent if not assigned yet' })
+  roomId?: string;
+
   @ApiProperty({ description: 'Room type ID' })
   roomTypeId: string;
 
