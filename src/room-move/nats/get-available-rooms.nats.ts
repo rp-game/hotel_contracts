@@ -55,6 +55,15 @@ export class GetAvailableRoomsForMoveRequest {
   @IsOptional()
   @IsDateString()
   fromTime?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'ID booking_room (slot) cần chuyển. Có → phòng nguồn/loại phòng/ngày ra lấy theo slot này; ' +
+      'bỏ trống → lấy theo phòng header của booking (booking 1 phòng).',
+  })
+  @IsOptional()
+  @IsUUID()
+  bookingRoomId?: string;
 }
 
 /**

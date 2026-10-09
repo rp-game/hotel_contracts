@@ -39,6 +39,7 @@ export declare class QuickTransferRoomDto {
 export declare class CalculateMovePricingDto {
     bookingId: string;
     targetRoomId: string;
+    currentRoomId?: string;
     checkInDate?: string;
     checkOutDate?: string;
 }

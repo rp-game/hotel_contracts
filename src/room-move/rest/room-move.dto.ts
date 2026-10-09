@@ -125,6 +125,11 @@ export class CalculateMovePricingDto {
   @IsNotEmpty()
   targetRoomId: string;
 
+  @ApiPropertyOptional({ description: 'Current (source) room ID of the booking room being moved. Omit = header room of the booking' })
+  @IsOptional()
+  @IsUUID()
+  currentRoomId?: string;
+
   @ApiPropertyOptional({ description: 'Check-in date (ISO 8601)' })
   @IsOptional()
   @IsDateString()

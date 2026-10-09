@@ -166,6 +166,7 @@ __decorate([
 class CalculateMovePricingDto {
     bookingId;
     targetRoomId;
+    currentRoomId;
     checkInDate;
     checkOutDate;
 }
@@ -182,6 +183,12 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], CalculateMovePricingDto.prototype, "targetRoomId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Current (source) room ID of the booking room being moved. Omit = header room of the booking' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], CalculateMovePricingDto.prototype, "currentRoomId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Check-in date (ISO 8601)' }),
     (0, class_validator_1.IsOptional)(),

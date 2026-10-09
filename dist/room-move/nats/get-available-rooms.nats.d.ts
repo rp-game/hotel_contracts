@@ -16,6 +16,7 @@ export declare class GetAvailableRoomsForMoveRequest {
     limit?: number;
     emergency?: boolean;
     fromTime?: string;
+    bookingRoomId?: string;
 }
 /**
  * Type-safe NATS response wrapper

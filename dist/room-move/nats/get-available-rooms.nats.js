@@ -28,6 +28,7 @@ class GetAvailableRoomsForMoveRequest {
     limit;
     emergency;
     fromTime;
+    bookingRoomId;
 }
 exports.GetAvailableRoomsForMoveRequest = GetAvailableRoomsForMoveRequest;
 __decorate([
@@ -81,4 +82,13 @@ __decorate([
     (0, class_validator_1.IsDateString)(),
     __metadata("design:type", String)
 ], GetAvailableRoomsForMoveRequest.prototype, "fromTime", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'ID booking_room (slot) cần chuyển. Có → phòng nguồn/loại phòng/ngày ra lấy theo slot này; ' +
+            'bỏ trống → lấy theo phòng header của booking (booking 1 phòng).',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], GetAvailableRoomsForMoveRequest.prototype, "bookingRoomId", void 0);
 //# sourceMappingURL=get-available-rooms.nats.js.map
