@@ -27,6 +27,15 @@ export class InitiateRoomMoveDto {
   @IsNotEmpty()
   targetRoomId: string;
 
+  @ApiPropertyOptional({
+    description:
+      'ID booking_room (slot) cần chuyển. Có → mọi bước (initiate/execute/cancel) xác định slot theo id này; ' +
+      'bỏ trống → xác định theo currentRoomId (hành vi cũ, mơ hồ khi booking có 2 slot cùng phòng).',
+  })
+  @IsOptional()
+  @IsUUID()
+  bookingRoomId?: string;
+
   @ApiProperty({ description: 'Reason for room move', enum: RoomMoveReason })
   @IsEnum(RoomMoveReason)
   @IsNotEmpty()

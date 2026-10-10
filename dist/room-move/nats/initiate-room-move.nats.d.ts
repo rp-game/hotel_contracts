@@ -12,6 +12,7 @@ export declare class InitiateRoomMoveRequest {
     bookingId: string;
     currentRoomId: string;
     targetRoomId: string;
+    bookingRoomId?: string;
     targetRoomTypeId?: string;
     reason: string;
     description?: string;

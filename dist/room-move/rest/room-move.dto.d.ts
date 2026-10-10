@@ -9,6 +9,7 @@ export declare class InitiateRoomMoveDto {
     bookingId: string;
     currentRoomId: string;
     targetRoomId: string;
+    bookingRoomId?: string;
     reason: RoomMoveReason;
     priority?: RoomMovePriority;
     description?: string;

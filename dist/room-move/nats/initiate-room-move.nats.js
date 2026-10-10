@@ -24,6 +24,7 @@ class InitiateRoomMoveRequest {
     bookingId;
     currentRoomId;
     targetRoomId;
+    bookingRoomId;
     targetRoomTypeId;
     reason;
     description;
@@ -60,6 +61,15 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", String)
 ], InitiateRoomMoveRequest.prototype, "targetRoomId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'ID booking_room (slot) cần chuyển. Có → mọi bước (initiate/execute/cancel) xác định slot theo id này; ' +
+            'bỏ trống → xác định theo currentRoomId (hành vi cũ, mơ hồ khi booking có 2 slot cùng phòng).',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], InitiateRoomMoveRequest.prototype, "bookingRoomId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Target room type ID' }),
     (0, class_validator_1.IsOptional)(),
