@@ -403,6 +403,8 @@ export type SendSingleEmailNatsResponse = NatsResponse<{
 export interface SendCampaignEmailNatsRequest {
   tenantId: string;
   campaignId: string;
+  /** BL-080: hotel chọn config gửi email; bỏ trống = config chain */
+  hotelId?: string;
 }
 
 /**

@@ -43,6 +43,7 @@ __exportStar(require("./guest-preferences.nats"), exports);
 __exportStar(require("./marketing-stats.nats"), exports);
 __exportStar(require("./marketing-automation.nats"), exports);
 __exportStar(require("./email-marketing.nats"), exports);
+__exportStar(require("./email-sending-config.nats"), exports);
 __exportStar(require("./sms-marketing.nats"), exports);
 // Guest Services
 __exportStar(require("./guest-services.nats"), exports);

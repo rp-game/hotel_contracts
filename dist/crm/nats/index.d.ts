@@ -19,6 +19,7 @@ export * from './guest-preferences.nats';
 export * from './marketing-stats.nats';
 export * from './marketing-automation.nats';
 export * from './email-marketing.nats';
+export * from './email-sending-config.nats';
 export * from './sms-marketing.nats';
 export * from './guest-services.nats';
 export * from './service-alerts.nats';
