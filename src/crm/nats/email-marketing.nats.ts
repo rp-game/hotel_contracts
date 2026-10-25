@@ -143,6 +143,9 @@ export class EmailCampaignStatsDto {
   @ApiProperty({ description: 'Bounce count' })
   bounced!: number;
 
+  @ApiProperty({ description: 'Failed send count (send attempts that errored)' })
+  failed!: number;
+
   @ApiProperty({
     description: 'Open rate as decimal string for precision',
     example: '23.45',

@@ -68,6 +68,7 @@ export declare class EmailCampaignStatsDto {
     clicked: number;
     unsubscribed: number;
     bounced: number;
+    failed: number;
     openRate: string;
     clickRate: string;
     unsubscribeRate: string;

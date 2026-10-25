@@ -154,6 +154,7 @@ class EmailCampaignStatsDto {
     clicked;
     unsubscribed;
     bounced;
+    failed;
     openRate;
     clickRate;
     unsubscribeRate;
@@ -184,6 +185,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Bounce count' }),
     __metadata("design:type", Number)
 ], EmailCampaignStatsDto.prototype, "bounced", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Failed send count (send attempts that errored)' }),
+    __metadata("design:type", Number)
+], EmailCampaignStatsDto.prototype, "failed", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({
         description: 'Open rate as decimal string for precision',
