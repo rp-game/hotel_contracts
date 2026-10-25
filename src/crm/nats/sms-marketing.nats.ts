@@ -40,6 +40,11 @@ export class CreateSMSCampaignDto {
   @IsString()
   campaignType!: string;
 
+  @ApiPropertyOptional({ description: 'Target segment ID (customer segment); recipients limited to its ACTIVE members' })
+  @IsOptional()
+  @IsString()
+  targetSegmentId?: string;
+
   @ApiPropertyOptional({ description: 'Recipient segmentation criteria' })
   @IsOptional()
   recipientSegmentation?: Record<string, any>;
@@ -89,6 +94,9 @@ export class SmsCampaignNatsResponse {
 
   @ApiProperty({ description: 'Campaign status', example: 'DRAFT' })
   status!: string;
+
+  @ApiPropertyOptional({ description: 'Target segment ID reference' })
+  targetSegmentId?: string;
 
   @ApiPropertyOptional({ description: 'SMS message (from template.content)' })
   message?: string;

@@ -37,6 +37,7 @@ class CreateSMSCampaignDto {
     name;
     templateId;
     campaignType;
+    targetSegmentId;
     recipientSegmentation;
     personalizationData;
     scheduledAt;
@@ -64,6 +65,12 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateSMSCampaignDto.prototype, "campaignType", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Target segment ID (customer segment); recipients limited to its ACTIVE members' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateSMSCampaignDto.prototype, "targetSegmentId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Recipient segmentation criteria' }),
     (0, class_validator_1.IsOptional)(),
@@ -106,6 +113,7 @@ class SmsCampaignNatsResponse {
     templateId;
     campaignType;
     status;
+    targetSegmentId;
     message;
     description;
     templateName;
@@ -149,6 +157,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Campaign status', example: 'DRAFT' }),
     __metadata("design:type", String)
 ], SmsCampaignNatsResponse.prototype, "status", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Target segment ID reference' }),
+    __metadata("design:type", String)
+], SmsCampaignNatsResponse.prototype, "targetSegmentId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'SMS message (from template.content)' }),
     __metadata("design:type", String)

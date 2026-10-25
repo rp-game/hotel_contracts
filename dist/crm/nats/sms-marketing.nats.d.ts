@@ -24,6 +24,7 @@ export declare class CreateSMSCampaignDto {
     name: string;
     templateId: string;
     campaignType: string;
+    targetSegmentId?: string;
     recipientSegmentation?: Record<string, any>;
     personalizationData?: Record<string, any>;
     scheduledAt?: string;
@@ -45,6 +46,7 @@ export declare class SmsCampaignNatsResponse {
     templateId: string;
     campaignType: string;
     status: string;
+    targetSegmentId?: string;
     message?: string;
     description?: string;
     templateName?: string;
