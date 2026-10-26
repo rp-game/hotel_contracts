@@ -607,6 +607,9 @@ export class FindEInvoicesNatsRequest {
   @ApiPropertyOptional({ description: 'Search query (invoice code, customer name)' })
   search?: string;
 
+  @ApiPropertyOptional({ description: 'Filter by booking ID' })
+  bookingId?: string;
+
   @ApiPropertyOptional({ description: 'Filter by date from (ISO)' })
   dateFrom?: string;
 

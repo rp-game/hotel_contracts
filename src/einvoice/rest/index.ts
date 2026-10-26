@@ -248,6 +248,11 @@ export class FindEInvoicesQueryDto {
   @IsString()
   search?: string;
 
+  @ApiPropertyOptional({ description: 'Lọc theo booking ID (danh sách hóa đơn của một booking)' })
+  @IsOptional()
+  @IsString()
+  bookingId?: string;
+
   @ApiPropertyOptional({ description: 'Date from (ISO)' })
   @IsOptional()
   @IsDateString()

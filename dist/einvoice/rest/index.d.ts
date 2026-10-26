@@ -58,6 +58,7 @@ export declare class UpdateEInvoiceDto {
 export declare class FindEInvoicesQueryDto {
     status?: EInvoiceStatus;
     search?: string;
+    bookingId?: string;
     dateFrom?: string;
     dateTo?: string;
     page?: number;

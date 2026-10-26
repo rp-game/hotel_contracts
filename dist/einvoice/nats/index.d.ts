@@ -249,6 +249,7 @@ export declare class FindEInvoicesNatsRequest {
     hotelId?: string;
     status?: EInvoiceStatus;
     search?: string;
+    bookingId?: string;
     dateFrom?: string;
     dateTo?: string;
     page?: number;

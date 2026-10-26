@@ -341,6 +341,7 @@ __decorate([
 class FindEInvoicesQueryDto {
     status;
     search;
+    bookingId;
     dateFrom;
     dateTo;
     page;
@@ -359,6 +360,12 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], FindEInvoicesQueryDto.prototype, "search", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Lọc theo booking ID (danh sách hóa đơn của một booking)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], FindEInvoicesQueryDto.prototype, "bookingId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Date from (ISO)' }),
     (0, class_validator_1.IsOptional)(),

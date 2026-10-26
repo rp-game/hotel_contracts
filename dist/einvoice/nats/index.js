@@ -953,6 +953,7 @@ class FindEInvoicesNatsRequest {
     hotelId;
     status;
     search;
+    bookingId;
     dateFrom;
     dateTo;
     page;
@@ -975,6 +976,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Search query (invoice code, customer name)' }),
     __metadata("design:type", String)
 ], FindEInvoicesNatsRequest.prototype, "search", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Filter by booking ID' }),
+    __metadata("design:type", String)
+], FindEInvoicesNatsRequest.prototype, "bookingId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Filter by date from (ISO)' }),
     __metadata("design:type", String)
