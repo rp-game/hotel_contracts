@@ -6,6 +6,9 @@
  *
  * CTV = travel_agents loại INDIVIDUAL. Gateway tự xác thực Zalo (đổi token lấy zaloId/SĐT) và ký JWT;
  * booking-service chỉ lưu hồ sơ, liên kết Zalo và hash refresh token (xoay vòng).
+ *
+ * BL-121: một tài khoản Zalo phục vụ MỌI tenant. Token chỉ định danh theo zaloId; mỗi tenant một hồ sơ
+ * travel_agents riêng (tạo lười khi CTV xin làm CTV ở một khách sạn của tenant đó).
  */
 
 import { NatsResponse } from '../../common/nats-response.interface';
@@ -13,7 +16,12 @@ import { NatsResponse } from '../../common/nats-response.interface';
 export const BROKER_AUTH_PATTERNS = {
   LOGIN: 'travel-agent.broker.login',
   REFRESH: 'travel-agent.broker.refresh',
+  /** Danh tính Zalo + mọi hồ sơ CTV của tài khoản */
   ME: 'travel-agent.broker.me',
+  /** Hồ sơ CTV của một zaloId ở một tenant (null nếu chưa có) */
+  PROFILE: 'travel-agent.broker.profile',
+  /** Tạo hồ sơ PENDING cho zaloId ở tenant nếu chưa có (idempotent) */
+  ENSURE_PROFILE: 'travel-agent.broker.ensure-profile',
 } as const;
 
 export interface BrokerProfile {
@@ -26,7 +34,7 @@ export interface BrokerProfile {
   status: string;
   /** INDIVIDUAL | COMPANY */
   type: string;
-  /** true khi hồ sơ vừa được tạo ở lần đăng nhập này */
+  /** true khi hồ sơ vừa được tạo ở lần gọi này */
   isNew: boolean;
   /** Đã có đủ CCCD/MST/ngân hàng để chi hoa hồng (BL-112) */
   hasTaxInfo: boolean;
@@ -35,8 +43,15 @@ export interface BrokerProfile {
   commissionRate: number;
 }
 
+/** Danh tính Zalo (không gắn tenant) kèm các hồ sơ CTV theo tenant (có thể rỗng) */
+export interface BrokerIdentity {
+  zaloId: string;
+  phone: string;
+  zaloName: string | null;
+  profiles: BrokerProfile[];
+}
+
 export interface BrokerLoginNatsRequest {
-  tenantId: string;
   zaloId: string;
   /** SĐT đã chuẩn hoá do gateway lấy từ Zalo Open API */
   phone: string;
@@ -45,23 +60,33 @@ export interface BrokerLoginNatsRequest {
   refreshTokenHash: string;
   refreshTokenExpiresAt: string;
 }
-export type BrokerLoginNatsResult = NatsResponse<BrokerProfile>;
+export type BrokerLoginNatsResult = NatsResponse<BrokerIdentity>;
 
 export interface BrokerRefreshNatsRequest {
-  tenantId: string;
   oldTokenHash: string;
   newTokenHash: string;
   newTokenExpiresAt: string;
 }
-export type BrokerRefreshOutcome = 'OK' | 'INVALID' | 'EXPIRED' | 'REUSED' | 'BLOCKED';
+export type BrokerRefreshOutcome = 'OK' | 'INVALID' | 'EXPIRED' | 'REUSED';
 export interface BrokerRefreshNatsResponseData {
   outcome: BrokerRefreshOutcome;
-  profile?: BrokerProfile;
+  identity?: BrokerIdentity;
 }
 export type BrokerRefreshNatsResult = NatsResponse<BrokerRefreshNatsResponseData>;
 
 export interface BrokerMeNatsRequest {
-  tenantId: string;
-  travelAgentId: string;
+  zaloId: string;
 }
-export type BrokerMeNatsResult = NatsResponse<BrokerProfile | null>;
+export type BrokerMeNatsResult = NatsResponse<BrokerIdentity | null>;
+
+export interface BrokerProfileNatsRequest {
+  zaloId: string;
+  tenantId: string;
+}
+export type BrokerProfileNatsResult = NatsResponse<BrokerProfile | null>;
+
+export interface BrokerEnsureProfileNatsRequest {
+  zaloId: string;
+  tenantId: string;
+}
+export type BrokerEnsureProfileNatsResult = NatsResponse<BrokerProfile>;

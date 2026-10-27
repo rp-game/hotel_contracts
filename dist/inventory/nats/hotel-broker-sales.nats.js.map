@@ -1,0 +1,1 @@
+{"version":3,"file":"hotel-broker-sales.nats.js","sourceRoot":"","sources":["../../../src/inventory/nats/hotel-broker-sales.nats.ts"],"names":[],"mappings":";AAAA;;;;;;;;;;;GAWG;;;AAIU,QAAA,2BAA2B,GAAG;IACzC,+CAA+C;IAC/C,MAAM,EAAE,4BAA4B;IACpC,kEAAkE;IAClE,YAAY,EAAE,kCAAkC;IAChD,4DAA4D;IAC5D,QAAQ,EAAE,8BAA8B;IACxC,SAAS,EAAE,+BAA+B;IAC1C,SAAS,EAAE,+BAA+B;CAClC,CAAC"}
