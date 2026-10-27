@@ -9,6 +9,9 @@ var TravelAgentStatus;
     TravelAgentStatus["ACTIVE"] = "ACTIVE";
     TravelAgentStatus["INACTIVE"] = "INACTIVE";
     TravelAgentStatus["SUSPENDED"] = "SUSPENDED";
+    /** CTV vừa đăng ký qua Zalo Mini App, chờ khách sạn duyệt */
+    TravelAgentStatus["PENDING"] = "PENDING";
+    TravelAgentStatus["REJECTED"] = "REJECTED";
 })(TravelAgentStatus || (exports.TravelAgentStatus = TravelAgentStatus = {}));
 var CommissionType;
 (function (CommissionType) {

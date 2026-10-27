@@ -20,4 +20,5 @@ __exportStar(require("./find-travel-agents.nats"), exports);
 __exportStar(require("./get-travel-agent.nats"), exports);
 __exportStar(require("./delete-travel-agent.nats"), exports);
 __exportStar(require("./find-commission-records.nats"), exports);
+__exportStar(require("./broker-auth.nats"), exports);
 //# sourceMappingURL=index.js.map

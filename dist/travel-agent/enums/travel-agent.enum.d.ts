@@ -4,7 +4,10 @@
 export declare enum TravelAgentStatus {
     ACTIVE = "ACTIVE",
     INACTIVE = "INACTIVE",
-    SUSPENDED = "SUSPENDED"
+    SUSPENDED = "SUSPENDED",
+    /** CTV vừa đăng ký qua Zalo Mini App, chờ khách sạn duyệt */
+    PENDING = "PENDING",
+    REJECTED = "REJECTED"
 }
 export declare enum CommissionType {
     PERCENTAGE = "PERCENTAGE",
