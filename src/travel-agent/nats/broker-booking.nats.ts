@@ -67,8 +67,8 @@ export interface BrokerBookingSummary {
 export type BrokerBookingCreateNatsResult = NatsResponse<{ booking: BrokerBookingSummary; replayed: boolean }>;
 
 export interface BrokerBookingListNatsRequest {
-  tenantId: string;
-  travelAgentId: string;
+  /** BL-121: mọi hồ sơ CTV (mỗi tenant một hồ sơ) của tài khoản Zalo đang đăng nhập — do gateway xác định từ DB */
+  travelAgentIds: string[];
   status?: string;
   search?: string;
   page?: number;
@@ -82,14 +82,12 @@ export interface BrokerBookingListNatsResponseData {
 }
 
 export interface BrokerBookingGetNatsRequest {
-  tenantId: string;
-  travelAgentId: string;
+  travelAgentIds: string[];
   bookingId: string;
 }
 
 export interface BrokerCancelRequestNatsRequest {
-  tenantId: string;
-  travelAgentId: string;
+  travelAgentIds: string[];
   bookingId: string;
   reason: string;
 }
