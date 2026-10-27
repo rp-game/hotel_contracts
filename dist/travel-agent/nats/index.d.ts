@@ -7,4 +7,5 @@ export * from './find-commission-records.nats';
 export * from './broker-auth.nats';
 export * from './broker-access.nats';
 export * from './broker-booking.nats';
+export * from './broker-commission.nats';
 //# sourceMappingURL=index.d.ts.map

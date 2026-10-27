@@ -23,4 +23,5 @@ __exportStar(require("./find-commission-records.nats"), exports);
 __exportStar(require("./broker-auth.nats"), exports);
 __exportStar(require("./broker-access.nats"), exports);
 __exportStar(require("./broker-booking.nats"), exports);
+__exportStar(require("./broker-commission.nats"), exports);
 //# sourceMappingURL=index.js.map
