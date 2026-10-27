@@ -21,4 +21,16 @@ export declare enum CommissionRecordStatus {
     ON_HOLD = "ON_HOLD",
     CANCELLED = "CANCELLED"
 }
+/** Quyền của CTV tại một khách sạn (BOOK bao gồm VIEW; REFER cấp độc lập) */
+export declare enum BrokerPermission {
+    REFER = "REFER",
+    VIEW = "VIEW",
+    BOOK = "BOOK"
+}
+export declare enum BrokerAccessStatus {
+    REQUESTED = "REQUESTED",
+    ACTIVE = "ACTIVE",
+    REJECTED = "REJECTED",
+    REVOKED = "REVOKED"
+}
 //# sourceMappingURL=travel-agent.enum.d.ts.map

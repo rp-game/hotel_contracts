@@ -3,7 +3,7 @@
  * Travel Agent Domain Enums
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CommissionRecordStatus = exports.CommissionType = exports.TravelAgentStatus = void 0;
+exports.BrokerAccessStatus = exports.BrokerPermission = exports.CommissionRecordStatus = exports.CommissionType = exports.TravelAgentStatus = void 0;
 var TravelAgentStatus;
 (function (TravelAgentStatus) {
     TravelAgentStatus["ACTIVE"] = "ACTIVE";
@@ -27,4 +27,18 @@ var CommissionRecordStatus;
     CommissionRecordStatus["ON_HOLD"] = "ON_HOLD";
     CommissionRecordStatus["CANCELLED"] = "CANCELLED";
 })(CommissionRecordStatus || (exports.CommissionRecordStatus = CommissionRecordStatus = {}));
+/** Quyền của CTV tại một khách sạn (BOOK bao gồm VIEW; REFER cấp độc lập) */
+var BrokerPermission;
+(function (BrokerPermission) {
+    BrokerPermission["REFER"] = "REFER";
+    BrokerPermission["VIEW"] = "VIEW";
+    BrokerPermission["BOOK"] = "BOOK";
+})(BrokerPermission || (exports.BrokerPermission = BrokerPermission = {}));
+var BrokerAccessStatus;
+(function (BrokerAccessStatus) {
+    BrokerAccessStatus["REQUESTED"] = "REQUESTED";
+    BrokerAccessStatus["ACTIVE"] = "ACTIVE";
+    BrokerAccessStatus["REJECTED"] = "REJECTED";
+    BrokerAccessStatus["REVOKED"] = "REVOKED";
+})(BrokerAccessStatus || (exports.BrokerAccessStatus = BrokerAccessStatus = {}));
 //# sourceMappingURL=travel-agent.enum.js.map

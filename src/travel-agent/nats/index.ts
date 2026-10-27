@@ -5,3 +5,4 @@ export * from './get-travel-agent.nats';
 export * from './delete-travel-agent.nats';
 export * from './find-commission-records.nats';
 export * from './broker-auth.nats';
+export * from './broker-access.nats';

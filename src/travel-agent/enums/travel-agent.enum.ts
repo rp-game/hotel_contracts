@@ -24,3 +24,17 @@ export enum CommissionRecordStatus {
   ON_HOLD = 'ON_HOLD',
   CANCELLED = 'CANCELLED',
 }
+
+/** Quyền của CTV tại một khách sạn (BOOK bao gồm VIEW; REFER cấp độc lập) */
+export enum BrokerPermission {
+  REFER = 'REFER',
+  VIEW = 'VIEW',
+  BOOK = 'BOOK',
+}
+
+export enum BrokerAccessStatus {
+  REQUESTED = 'REQUESTED',
+  ACTIVE = 'ACTIVE',
+  REJECTED = 'REJECTED',
+  REVOKED = 'REVOKED',
+}
