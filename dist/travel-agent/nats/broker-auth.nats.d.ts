@@ -27,6 +27,9 @@ export interface BrokerProfile {
     isNew: boolean;
     /** Đã có đủ CCCD/MST/ngân hàng để chi hoa hồng (BL-112) */
     hasTaxInfo: boolean;
+    /** PERCENTAGE | FLAT_PER_NIGHT | FLAT_PER_STAY — cách tính hoa hồng của CTV */
+    commissionType: string;
+    commissionRate: number;
 }
 export interface BrokerLoginNatsRequest {
     tenantId: string;
