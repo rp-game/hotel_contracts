@@ -1,0 +1,139 @@
+/**
+ * Broker (CTV) booking NATS Contracts (BL-111)
+ *
+ * Handler: booking-service. Called by: api-gateway (broker-app, travel-agents/broker-cancel-requests).
+ * Gateway tính báo giá + kiểm quyền; booking-service đi qua đúng luồng createBooking + tồn kho.
+ */
+
+import { NatsResponse } from '../../common/nats-response.interface';
+
+export const BROKER_BOOKING_PATTERNS = {
+  CREATE: 'travel-agent.broker.booking.create',
+  LIST: 'travel-agent.broker.booking.list',
+  GET: 'travel-agent.broker.booking.get',
+  CANCEL_REQUEST: 'travel-agent.broker.booking.cancel_request',
+  ADMIN_CANCEL_LIST: 'travel-agent.broker.booking.admin_cancel_list',
+  ADMIN_CANCEL_RESOLVE: 'travel-agent.broker.booking.admin_cancel_resolve',
+} as const;
+
+export interface BrokerBookingCreateNatsRequest {
+  tenantId: string;
+  travelAgentId: string;
+  hotelId: string;
+  roomTypeId: string;
+  roomTypeName: string;
+  /** Rate plan CTV do gateway chọn (server-side); giá do booking-service tính từ rate plan, không nhận giá từ client */
+  ratePlanId: string;
+  checkIn: string;
+  checkOut: string;
+  rooms: number;
+  guestName: string;
+  guestPhone: string;
+  notes?: string;
+  /** Khoá chống bấm đúp (header Idempotency-Key) */
+  idempotencyKey?: string;
+  /** Tổng gói báo giá lúc đặt, để ghi log chênh lệch với giá booking thực tế */
+  quotedTotal?: number;
+}
+
+export interface BrokerBookingSummary {
+  id: string;
+  bookingCode: string;
+  hotelId: string;
+  status: string;
+  guestName: string | null;
+  guestPhone: string | null;
+  checkInDate: string;
+  checkOutDate: string;
+  nights: number;
+  roomCount: number;
+  roomTypeName: string | null;
+  totalAmount: number;
+  /** CTV tự đặt (true) hay booking gắn mã giới thiệu của CTV (false) */
+  bookedByBroker: boolean;
+  createdAt: string;
+  /** Hoa hồng dự kiến (trước thuế) theo cấu hình CTV, hoặc số đã chốt khi có commission record */
+  commission: {
+    gross: number;
+    tax: number;
+    net: number;
+    finalized: boolean;
+    /** Trạng thái chi trả của commission record: PENDING | APPROVED | PAID | ON_HOLD | CANCELLED */
+    payoutStatus: string | null;
+  };
+  /** Yêu cầu huỷ đang chờ khách sạn xử lý (nếu có) */
+  cancelRequest: { id: string; status: string; reason: string; createdAt: string } | null;
+}
+export type BrokerBookingCreateNatsResult = NatsResponse<{ booking: BrokerBookingSummary; replayed: boolean }>;
+
+export interface BrokerBookingListNatsRequest {
+  tenantId: string;
+  travelAgentId: string;
+  status?: string;
+  search?: string;
+  page?: number;
+  limit?: number;
+}
+export interface BrokerBookingListNatsResponseData {
+  data: BrokerBookingSummary[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface BrokerBookingGetNatsRequest {
+  tenantId: string;
+  travelAgentId: string;
+  bookingId: string;
+}
+
+export interface BrokerCancelRequestNatsRequest {
+  tenantId: string;
+  travelAgentId: string;
+  bookingId: string;
+  reason: string;
+}
+
+export interface BrokerCancelRequestDto {
+  id: string;
+  bookingId: string;
+  bookingCode: string;
+  hotelId: string;
+  travelAgentId: string;
+  travelAgentName: string | null;
+  guestName: string | null;
+  checkInDate: string;
+  checkOutDate: string;
+  bookingStatus: string;
+  reason: string;
+  /** PENDING | APPROVED | REJECTED */
+  status: string;
+  decisionNote: string | null;
+  decidedBy: string | null;
+  decidedAt: string | null;
+  createdAt: string;
+}
+
+export interface BrokerCancelAdminListNatsRequest {
+  tenantId: string;
+  hotelId?: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+}
+export interface BrokerCancelAdminListNatsResponseData {
+  data: BrokerCancelRequestDto[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface BrokerCancelAdminResolveNatsRequest {
+  tenantId: string;
+  requestId: string;
+  scopeHotelId?: string;
+  /** APPROVE = huỷ booking theo luồng hiện có; REJECT = từ chối yêu cầu */
+  action: 'APPROVE' | 'REJECT';
+  note?: string;
+  decidedBy: string;
+}

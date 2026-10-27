@@ -1,0 +1,1 @@
+{"version":3,"file":"broker-booking.nats.js","sourceRoot":"","sources":["../../../src/travel-agent/nats/broker-booking.nats.ts"],"names":[],"mappings":";AAAA;;;;;GAKG;;;AAIU,QAAA,uBAAuB,GAAG;IACrC,MAAM,EAAE,oCAAoC;IAC5C,IAAI,EAAE,kCAAkC;IACxC,GAAG,EAAE,iCAAiC;IACtC,cAAc,EAAE,4CAA4C;IAC5D,iBAAiB,EAAE,+CAA+C;IAClE,oBAAoB,EAAE,kDAAkD;CAChE,CAAC"}

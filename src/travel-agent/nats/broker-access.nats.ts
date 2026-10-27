@@ -39,6 +39,8 @@ export interface BrokerHotelAccessDto {
   effective: boolean;
   /** Quyền thực dùng được (BOOK ⇒ gồm VIEW); rỗng nếu chưa hiệu lực */
   effectivePermissions: string[];
+  /** BOOK: tự động xác nhận booking CTV đặt (mặc định tắt: chờ khách sạn xác nhận) */
+  autoConfirm: boolean;
 }
 
 export interface BrokerAccessListMineNatsRequest {
@@ -97,6 +99,7 @@ interface BrokerAccessAdminBase {
 }
 export interface BrokerAccessApproveNatsRequest extends BrokerAccessAdminBase {
   permissions: string[];
+  autoConfirm?: boolean;
   validFrom?: string | null;
   validTo?: string | null;
 }
@@ -105,6 +108,7 @@ export interface BrokerAccessRejectNatsRequest extends BrokerAccessAdminBase {
 }
 export interface BrokerAccessUpdateNatsRequest extends BrokerAccessAdminBase {
   permissions?: string[];
+  autoConfirm?: boolean;
   validFrom?: string | null;
   validTo?: string | null;
 }
