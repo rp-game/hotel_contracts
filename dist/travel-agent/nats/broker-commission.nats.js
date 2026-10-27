@@ -17,5 +17,6 @@ exports.BROKER_COMMISSION_PATTERNS = {
     ADMIN_PAY: 'travel-agent.broker.payout.pay',
     ADMIN_WITHHOLDING_EXPORT: 'travel-agent.broker.payout.withholding_export',
     ADMIN_PAYOUT_INFO_VIEW: 'travel-agent.broker.payout_info.admin_view',
+    ADMIN_REPORT: 'travel-agent.broker.report',
 };
 //# sourceMappingURL=broker-commission.nats.js.map

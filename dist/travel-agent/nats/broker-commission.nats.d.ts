@@ -14,6 +14,7 @@ export declare const BROKER_COMMISSION_PATTERNS: {
     readonly ADMIN_PAY: "travel-agent.broker.payout.pay";
     readonly ADMIN_WITHHOLDING_EXPORT: "travel-agent.broker.payout.withholding_export";
     readonly ADMIN_PAYOUT_INFO_VIEW: "travel-agent.broker.payout_info.admin_view";
+    readonly ADMIN_REPORT: "travel-agent.broker.report";
 };
 export interface BrokerMoney {
     gross: number;
@@ -165,5 +166,31 @@ export interface BrokerPayoutInfoAdminDto {
     bankAccount: string;
     bankAccountHolder: string;
     completedAt: string;
+}
+/** BL-120: báo cáo theo CTV (booking có ngày nhận phòng trong kỳ) */
+export interface BrokerReportNatsRequest {
+    tenantId: string;
+    hotelId?: string;
+    /** YYYY-MM */
+    period: string;
+}
+export interface BrokerReportRow {
+    travelAgentId: string;
+    agentCode: string;
+    agentName: string;
+    status: string;
+    /** Booking không huỷ/no-show */
+    bookings: number;
+    cancelled: number;
+    /** cancelled / (bookings + cancelled), 0..1 */
+    cancelRate: number;
+    /** Tổng gộp của booking không huỷ */
+    revenue: number;
+    /** Hoa hồng dự kiến (booking chưa trả phòng, trước thuế) */
+    commissionExpected: number;
+    /** Đã chốt, chờ chi (trước thuế) */
+    commissionFinalized: number;
+    /** Đã chi (trước thuế) */
+    commissionPaid: number;
 }
 //# sourceMappingURL=broker-commission.nats.d.ts.map
