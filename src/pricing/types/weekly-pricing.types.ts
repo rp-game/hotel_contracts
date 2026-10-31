@@ -193,3 +193,21 @@ export class BootstrapFromBaseRateResponse {
   @ApiProperty() created: number;
   @ApiProperty({ type: [String] }) skippedRooms: string[];
 }
+
+// ─── Áp cấu hình cuối tuần (weekendDays) lên các tuần đã tạo ───────────────
+
+export class ApplyWeekendDaysRequest {
+  @ApiProperty() tenantId: string;
+  @ApiProperty() hotelId: string;
+  @ApiProperty({ description: 'true = chỉ đếm, không ghi' }) dryRun: boolean;
+  @ApiPropertyOptional({ description: 'true = sau khi ghi, đẩy giá mới lên kênh bán (OTA/STAAH). Mặc định false: không tự đẩy.' }) pushToOta?: boolean;
+  @ApiPropertyOptional() updatedBy?: string;
+}
+
+export class ApplyWeekendDaysResponse {
+  @ApiProperty({ type: [Number], description: 'Các thứ ISO đang là cuối tuần theo cấu hình khách sạn' }) weekendDays: number[];
+  @ApiProperty({ description: 'Số dòng tuần (từ tuần hiện tại) sẽ/đã được đổi override cuối tuần' }) updated: number;
+  @ApiProperty({ description: 'Số dòng đã khớp cấu hình sẵn, không cần đổi' }) unchanged: number;
+  @ApiProperty({ description: 'Số dòng bỏ qua vì giá tuần đã sửa khác mẫu giá nền (không đụng)' }) skippedCustom: number;
+  @ApiProperty() dryRun: boolean;
+}

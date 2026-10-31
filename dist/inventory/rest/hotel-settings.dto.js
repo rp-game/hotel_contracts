@@ -152,6 +152,7 @@ class HotelOperationSettingsDto {
     logoUrl;
     faviconUrl;
     currencyRounding;
+    weekendDays;
     defaultCleaningDuration;
     gracePeriodMinutes;
     checkInDeviationThresholdMinutes;
@@ -215,6 +216,22 @@ __decorate([
     (0, class_validator_1.Min)(0.000001),
     __metadata("design:type", Number)
 ], HotelOperationSettingsDto.prototype, "currencyRounding", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Các thứ tính là cuối tuần cho giá nền/giá tuần (ISO: 1=Thứ 2 … 7=Chủ nhật), 1-6 phần tử không trùng. Thiếu = mặc định [5,6] (Thứ 6 + Thứ 7).',
+        type: [Number],
+        example: [5, 6],
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayUnique)(),
+    (0, class_validator_1.ArrayMinSize)(1),
+    (0, class_validator_1.ArrayMaxSize)(6),
+    (0, class_validator_1.IsInt)({ each: true }),
+    (0, class_validator_1.Min)(1, { each: true }),
+    (0, class_validator_1.Max)(7, { each: true }),
+    __metadata("design:type", Array)
+], HotelOperationSettingsDto.prototype, "weekendDays", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Default cleaning duration in minutes', example: 60 }),
     (0, class_validator_1.IsOptional)(),

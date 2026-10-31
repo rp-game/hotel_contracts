@@ -128,4 +128,18 @@ export declare class BootstrapFromBaseRateResponse {
     created: number;
     skippedRooms: string[];
 }
+export declare class ApplyWeekendDaysRequest {
+    tenantId: string;
+    hotelId: string;
+    dryRun: boolean;
+    pushToOta?: boolean;
+    updatedBy?: string;
+}
+export declare class ApplyWeekendDaysResponse {
+    weekendDays: number[];
+    updated: number;
+    unchanged: number;
+    skippedCustom: number;
+    dryRun: boolean;
+}
 //# sourceMappingURL=weekly-pricing.types.d.ts.map

@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsOptional, IsEmail, IsBoolean, IsEnum, IsObject, ValidateNested, IsNumber, Min, Max } from 'class-validator';
+import { IsString, IsOptional, IsEmail, IsBoolean, IsEnum, IsObject, ValidateNested, IsNumber, Min, Max, IsArray, IsInt, ArrayUnique, ArrayMinSize, ArrayMaxSize } from 'class-validator';
 import { Type } from 'class-transformer';
 
 /**
@@ -146,6 +146,21 @@ export class HotelOperationSettingsDto {
   @IsNumber()
   @Min(0.000001)
   currencyRounding?: number;
+
+  @ApiPropertyOptional({
+    description: 'Các thứ tính là cuối tuần cho giá nền/giá tuần (ISO: 1=Thứ 2 … 7=Chủ nhật), 1-6 phần tử không trùng. Thiếu = mặc định [5,6] (Thứ 6 + Thứ 7).',
+    type: [Number],
+    example: [5, 6],
+  })
+  @IsOptional()
+  @IsArray()
+  @ArrayUnique()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(6)
+  @IsInt({ each: true })
+  @Min(1, { each: true })
+  @Max(7, { each: true })
+  weekendDays?: number[];
 
   @ApiPropertyOptional({ description: 'Default cleaning duration in minutes', example: 60 })
   @IsOptional()

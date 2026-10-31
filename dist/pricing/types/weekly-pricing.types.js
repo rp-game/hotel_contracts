@@ -18,7 +18,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BootstrapFromBaseRateResponse = exports.BootstrapFromBaseRateRequest = exports.BulkSetWeekResponse = exports.BulkSetWeekRequest = exports.BulkSetWeekRoom = exports.SoftDeleteWeekResponse = exports.SoftDeleteWeekRequest = exports.ExecuteRepeatResponse = exports.ExecuteRepeatRequest = exports.PreviewRepeatResponse = exports.PreviewRepeatRequest = exports.PreviewRepeatTarget = exports.UpsertWeekResponse = exports.UpsertWeekRequest = exports.ListWeeklyResponse = exports.ListWeeklyRequest = exports.WeeklyPricingItem = exports.SkippedCascade = exports.WeeklyPricingSource = void 0;
+exports.ApplyWeekendDaysResponse = exports.ApplyWeekendDaysRequest = exports.BootstrapFromBaseRateResponse = exports.BootstrapFromBaseRateRequest = exports.BulkSetWeekResponse = exports.BulkSetWeekRequest = exports.BulkSetWeekRoom = exports.SoftDeleteWeekResponse = exports.SoftDeleteWeekRequest = exports.ExecuteRepeatResponse = exports.ExecuteRepeatRequest = exports.PreviewRepeatResponse = exports.PreviewRepeatRequest = exports.PreviewRepeatTarget = exports.UpsertWeekResponse = exports.UpsertWeekRequest = exports.ListWeeklyResponse = exports.ListWeeklyRequest = exports.WeeklyPricingItem = exports.SkippedCascade = exports.WeeklyPricingSource = void 0;
 const swagger_1 = require("@nestjs/swagger");
 var WeeklyPricingSource;
 (function (WeeklyPricingSource) {
@@ -498,4 +498,61 @@ __decorate([
     (0, swagger_1.ApiProperty)({ type: [String] }),
     __metadata("design:type", Array)
 ], BootstrapFromBaseRateResponse.prototype, "skippedRooms", void 0);
+// ─── Áp cấu hình cuối tuần (weekendDays) lên các tuần đã tạo ───────────────
+class ApplyWeekendDaysRequest {
+    tenantId;
+    hotelId;
+    dryRun;
+    pushToOta;
+    updatedBy;
+}
+exports.ApplyWeekendDaysRequest = ApplyWeekendDaysRequest;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ApplyWeekendDaysRequest.prototype, "tenantId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ApplyWeekendDaysRequest.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'true = chỉ đếm, không ghi' }),
+    __metadata("design:type", Boolean)
+], ApplyWeekendDaysRequest.prototype, "dryRun", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'true = sau khi ghi, đẩy giá mới lên kênh bán (OTA/STAAH). Mặc định false: không tự đẩy.' }),
+    __metadata("design:type", Boolean)
+], ApplyWeekendDaysRequest.prototype, "pushToOta", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", String)
+], ApplyWeekendDaysRequest.prototype, "updatedBy", void 0);
+class ApplyWeekendDaysResponse {
+    weekendDays;
+    updated;
+    unchanged;
+    skippedCustom;
+    dryRun;
+}
+exports.ApplyWeekendDaysResponse = ApplyWeekendDaysResponse;
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [Number], description: 'Các thứ ISO đang là cuối tuần theo cấu hình khách sạn' }),
+    __metadata("design:type", Array)
+], ApplyWeekendDaysResponse.prototype, "weekendDays", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng tuần (từ tuần hiện tại) sẽ/đã được đổi override cuối tuần' }),
+    __metadata("design:type", Number)
+], ApplyWeekendDaysResponse.prototype, "updated", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng đã khớp cấu hình sẵn, không cần đổi' }),
+    __metadata("design:type", Number)
+], ApplyWeekendDaysResponse.prototype, "unchanged", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng bỏ qua vì giá tuần đã sửa khác mẫu giá nền (không đụng)' }),
+    __metadata("design:type", Number)
+], ApplyWeekendDaysResponse.prototype, "skippedCustom", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Boolean)
+], ApplyWeekendDaysResponse.prototype, "dryRun", void 0);
 //# sourceMappingURL=weekly-pricing.types.js.map
