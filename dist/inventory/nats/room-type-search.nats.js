@@ -452,8 +452,8 @@ __decorate([
     __metadata("design:type", Number)
 ], RoomTypeSearchResult.prototype, "originalPriceGross", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({
-        description: 'Number of rooms available for the requested time range',
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Number of rooms available for the requested time range. Bỏ trống khi không đếm được (lỗi) — caller KHÔNG được hiểu là hết phòng.',
         example: 3,
     }),
     __metadata("design:type", Number)

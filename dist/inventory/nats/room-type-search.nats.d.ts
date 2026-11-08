@@ -82,7 +82,7 @@ export declare class RoomTypeSearchResult {
     basePriceGrossAmount?: number;
     displayPriceGross?: number;
     originalPriceGross?: number;
-    availableCount: number;
+    availableCount?: number;
     ratePlans: RatePlanPricingDetail[];
 }
 export declare class SearchRoomTypesResponse {

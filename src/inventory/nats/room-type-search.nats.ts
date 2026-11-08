@@ -331,11 +331,11 @@ export class RoomTypeSearchResult {
   @ApiPropertyOptional({ description: 'Giá trước auto-promo (đã thuế, /đêm) — chỉ set khi có giảm, để hiển thị gạch giá.', example: 1200000 })
   originalPriceGross?: number;
 
-  @ApiProperty({
-    description: 'Number of rooms available for the requested time range',
+  @ApiPropertyOptional({
+    description: 'Number of rooms available for the requested time range. Bỏ trống khi không đếm được (lỗi) — caller KHÔNG được hiểu là hết phòng.',
     example: 3,
   })
-  availableCount: number;
+  availableCount?: number;
 
   @ApiProperty({
     description: 'List of applicable rate plans with pricing',
