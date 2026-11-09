@@ -167,7 +167,7 @@ __decorate([
     __metadata("design:type", String)
 ], HotelDto.prototype, "chainId", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Hotel operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED'] }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Hotel operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED', 'DISABLED'] }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
@@ -452,7 +452,7 @@ __decorate([
     __metadata("design:type", String)
 ], FindHotelsByChainRequestDto.prototype, "country", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Filter by operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED'] }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Filter by operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED', 'DISABLED'] }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)

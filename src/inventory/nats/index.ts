@@ -17,3 +17,4 @@ export * from './room-type-list.nats';
 export * from './province.nats';
 export * from './hotel-search.nats';
 export * from './hotel-broker-sales.nats';
+export * from './hotel-status.nats';

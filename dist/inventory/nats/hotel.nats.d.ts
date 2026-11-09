@@ -185,6 +185,9 @@ export type DeleteHotelNatsResponse = NatsResponse<DeleteHotelResponse>;
 export interface UpdateHotelStatusRequest {
     id: string;
     status: string;
+    /** BL-133: người đổi trạng thái (ghi vào event hotel.status.changed) */
+    changedBy?: string;
+    changedByName?: string;
 }
 export type UpdateHotelStatusResponse = HotelWithStatsDto;
 export type UpdateHotelStatusNatsResponse = NatsResponse<UpdateHotelStatusResponse>;

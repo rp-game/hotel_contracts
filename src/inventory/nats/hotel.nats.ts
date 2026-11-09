@@ -112,7 +112,7 @@ export class HotelDto {
   @IsUUID()
   chainId?: string;
 
-  @ApiPropertyOptional({ description: 'Hotel operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED'] })
+  @ApiPropertyOptional({ description: 'Hotel operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED', 'DISABLED'] })
   @IsOptional()
   @IsString()
   status?: string;
@@ -342,6 +342,9 @@ export type DeleteHotelNatsResponse = NatsResponse<DeleteHotelResponse>;
 export interface UpdateHotelStatusRequest {
   id: string;
   status: string;
+  /** BL-133: người đổi trạng thái (ghi vào event hotel.status.changed) */
+  changedBy?: string;
+  changedByName?: string;
 }
 
 export type UpdateHotelStatusResponse = HotelWithStatsDto;
@@ -367,7 +370,7 @@ export class FindHotelsByChainRequestDto {
   @IsString()
   country?: string;
 
-  @ApiPropertyOptional({ description: 'Filter by operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED'] })
+  @ApiPropertyOptional({ description: 'Filter by operational status', enum: ['ACTIVE', 'INACTIVE', 'MAINTENANCE', 'CLOSED', 'DISABLED'] })
   @IsOptional()
   @IsString()
   status?: string;
