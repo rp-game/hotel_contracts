@@ -8,6 +8,11 @@ export class OpenCashierShiftDto {
   @IsNumber()
   @Min(0)
   openingBalance: number;
+
+  @ApiPropertyOptional({ description: 'Notes about the shift (e.g. confirmation when opening balance differs from the previous closing balance)' })
+  @IsOptional()
+  @IsString()
+  notes?: string;
 }
 
 export class CloseCashierShiftDto {

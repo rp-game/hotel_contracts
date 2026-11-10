@@ -1,5 +1,6 @@
 export declare class OpenCashierShiftDto {
     openingBalance: number;
+    notes?: string;
 }
 export declare class CloseCashierShiftDto {
     closingBalance: number;

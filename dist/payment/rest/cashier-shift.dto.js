@@ -15,6 +15,7 @@ const class_validator_1 = require("class-validator");
 // ─── Request DTOs ───────────────────────────────────────────────────
 class OpenCashierShiftDto {
     openingBalance;
+    notes;
 }
 exports.OpenCashierShiftDto = OpenCashierShiftDto;
 __decorate([
@@ -23,6 +24,12 @@ __decorate([
     (0, class_validator_1.Min)(0),
     __metadata("design:type", Number)
 ], OpenCashierShiftDto.prototype, "openingBalance", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Notes about the shift (e.g. confirmation when opening balance differs from the previous closing balance)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], OpenCashierShiftDto.prototype, "notes", void 0);
 class CloseCashierShiftDto {
     closingBalance;
     notes;

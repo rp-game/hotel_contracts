@@ -52,6 +52,7 @@ export interface OpenCashierShiftNatsRequest {
   staffId: string;
   staffName: string;
   openingBalance: number;
+  notes?: string;
   timezone?: string;
   shiftConfig?: ShiftConfig;
 }
@@ -115,6 +116,27 @@ export interface GetActiveCashierShiftNatsRequest {
   tenantId: string;
   hotelId: string;
   staffId: string;
+}
+
+/**
+ * NATS request to get the closing info of the most recent closed shift of a hotel
+ * Pattern: cashier-shift.lastClosing
+ */
+export interface GetLastClosingCashierShiftNatsRequest {
+  tenantId: string;
+  hotelId: string;
+}
+
+/**
+ * NATS request to preview the expected balance / discrepancy of an OPEN shift
+ * for a counted closing balance, without closing it
+ * Pattern: cashier-shift.closePreview
+ */
+export interface PreviewCloseCashierShiftNatsRequest {
+  tenantId: string;
+  hotelId: string;
+  shiftId: string;
+  closingBalance: number;
 }
 
 // ─── Response Data Interfaces ───────────────────────────────────────
@@ -232,3 +254,25 @@ export type GetCashierShiftNatsResponse = NatsResponse<CashierShiftDetailData>;
 export type FindCashierShiftsNatsResponse = NatsResponse<CashierShiftData[]>;
 export type GetActiveCashierShiftNatsResponse = NatsResponse<CashierShiftData | null>;
 export type GetCashierShiftReportNatsResponse = NatsResponse<CashierShiftReportData>;
+
+/**
+ * Closing info of the most recent closed shift (closingBalance not null); null if the hotel has none
+ */
+export interface LastClosingCashierShiftData {
+  shiftId: string;
+  shiftType: string;
+  staffName: string;
+  closedAt: string;
+  closingBalance: number;
+}
+
+/**
+ * Result of previewing a close: expected balance and discrepancy (closingBalance - expectedBalance)
+ */
+export interface CloseCashierShiftPreviewData {
+  expectedBalance: number;
+  discrepancy: number;
+}
+
+export type GetLastClosingCashierShiftNatsResponse = NatsResponse<LastClosingCashierShiftData | null>;
+export type PreviewCloseCashierShiftNatsResponse = NatsResponse<CloseCashierShiftPreviewData>;
