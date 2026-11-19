@@ -31,6 +31,11 @@ export interface BrokerBookingCreateNatsRequest {
     idempotencyKey?: string;
     /** Tổng gói báo giá lúc đặt, để ghi log chênh lệch với giá booking thực tế */
     quotedTotal?: number;
+    /**
+     * Gateway đặt true khi báo giá báo hết phòng: booking-service chỉ tra khoá idempotency (có đơn cũ thì trả replayed=true),
+     * không chèn khoá, không đặt phòng; chưa có đơn thì báo SOLD_OUT. Dùng cho gửi lại sau mất mạng khi phòng cuối đã bị chính đơn đầu giữ.
+     */
+    replayOnly?: boolean;
 }
 export interface BrokerBookingSummary {
     id: string;
