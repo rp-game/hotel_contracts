@@ -119,6 +119,8 @@ export interface BrokerPayoutAdminListNatsRequest {
   travelAgentId?: string;
   page?: number;
   limit?: number;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 
 export interface BrokerClosePeriodNatsRequest {
@@ -127,6 +129,8 @@ export interface BrokerClosePeriodNatsRequest {
   /** YYYY-MM */
   period: string;
   decidedBy: string;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 export interface BrokerClosePeriodNatsResponseData {
   period: string;
@@ -143,6 +147,8 @@ export interface BrokerPayoutPayNatsRequest {
   scopeHotelId?: string;
   paymentReference: string;
   paidBy: string;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 
 export interface BrokerWithholdingExportNatsRequest {
@@ -150,6 +156,8 @@ export interface BrokerWithholdingExportNatsRequest {
   hotelId?: string;
   period: string;
   requestedBy: string;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 export interface BrokerWithholdingRow {
   agentCode: string;
@@ -170,6 +178,8 @@ export interface BrokerPayoutInfoAdminViewNatsRequest {
   tenantId: string;
   travelAgentId: string;
   requestedBy: string;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 export interface BrokerPayoutInfoAdminDto {
   fullName: string;
@@ -187,6 +197,8 @@ export interface BrokerReportNatsRequest {
   hotelId?: string;
   /** YYYY-MM */
   period: string;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 export interface BrokerReportRow {
   travelAgentId: string;

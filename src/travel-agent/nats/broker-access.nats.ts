@@ -76,6 +76,8 @@ export interface BrokerAccessAdminListNatsRequest {
   search?: string;
   page?: number;
   limit?: number;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 export interface BrokerAccessAdminListNatsResponseData {
   data: BrokerHotelAccessDto[];
@@ -87,6 +89,8 @@ export interface BrokerAccessAdminListNatsResponseData {
 export interface BrokerAccessPendingCountNatsRequest {
   tenantId: string;
   hotelId?: string;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 
 interface BrokerAccessAdminBase {
@@ -96,6 +100,8 @@ interface BrokerAccessAdminBase {
   scopeHotelId?: string;
   decidedBy: string;
   decidedByName?: string;
+  /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+  scopeHotelIds?: string[];
 }
 export interface BrokerAccessApproveNatsRequest extends BrokerAccessAdminBase {
   permissions: string[];

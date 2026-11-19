@@ -122,6 +122,8 @@ export interface BrokerCancelAdminListNatsRequest {
     status?: string;
     page?: number;
     limit?: number;
+    /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+    scopeHotelIds?: string[];
 }
 export interface BrokerCancelAdminListNatsResponseData {
     data: BrokerCancelRequestDto[];
@@ -137,5 +139,7 @@ export interface BrokerCancelAdminResolveNatsRequest {
     action: 'APPROVE' | 'REJECT';
     note?: string;
     decidedBy: string;
+    /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
+    scopeHotelIds?: string[];
 }
 //# sourceMappingURL=broker-booking.nats.d.ts.map
