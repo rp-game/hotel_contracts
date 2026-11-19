@@ -132,6 +132,17 @@ export interface BrokerClosePeriodNatsRequest {
   /** Allow-list khách sạn của user (JWT hotelIds hoặc [hotelId]); có giá trị thì mọi truy vấn/thao tác chỉ trong các khách sạn này. undefined/rỗng = không giới hạn (chuỗi) */
   scopeHotelIds?: string[];
 }
+/** Bản ghi hoa hồng muộn của kỳ đã chi (PAID): chốt kỳ bỏ qua, vẫn PENDING, kế toán xử lý tay */
+export interface BrokerSkippedCommissionRecord {
+  recordId: string;
+  bookingId: string;
+  bookingCode: string;
+  travelAgentId: string;
+  hotelId: string;
+  /** YYYY-MM */
+  period: string;
+}
+
 export interface BrokerClosePeriodNatsResponseData {
   period: string;
   payoutsCreated: number;
@@ -139,6 +150,9 @@ export interface BrokerClosePeriodNatsResponseData {
   gross: number;
   tax: number;
   net: number;
+  /** Số bản ghi muộn của kỳ đã PAID bị bỏ qua (không đổi khoản chi) */
+  recordsSkipped: number;
+  skippedRecords: BrokerSkippedCommissionRecord[];
 }
 
 export interface BrokerPayoutPayNatsRequest {
