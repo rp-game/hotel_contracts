@@ -481,8 +481,10 @@ export class UploadAvatarPayload {
   @IsString()
   tenantId: string;
 
-  @ApiProperty({ description: 'Avatar file' })
-  file: UploadAvatarFilePayload;
+  // BL-185: gateway tải ảnh lên S3 (công khai) rồi chỉ gửi URL qua NATS (không gửi buffer tới 10MB qua NATS)
+  @ApiProperty({ description: 'URL ảnh đại diện đã lưu trên S3' })
+  @IsString()
+  avatarUrl: string;
 }
 
 // ============= STAFF SCHEDULE =============

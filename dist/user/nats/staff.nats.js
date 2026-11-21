@@ -542,7 +542,8 @@ __decorate([
 class UploadAvatarPayload {
     staffId;
     tenantId;
-    file;
+    // BL-185: gateway tải ảnh lên S3 (công khai) rồi chỉ gửi URL qua NATS (không gửi buffer tới 10MB qua NATS)
+    avatarUrl;
 }
 exports.UploadAvatarPayload = UploadAvatarPayload;
 __decorate([
@@ -556,9 +557,10 @@ __decorate([
     __metadata("design:type", String)
 ], UploadAvatarPayload.prototype, "tenantId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Avatar file' }),
-    __metadata("design:type", UploadAvatarFilePayload)
-], UploadAvatarPayload.prototype, "file", void 0);
+    (0, swagger_1.ApiProperty)({ description: 'URL ảnh đại diện đã lưu trên S3' }),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], UploadAvatarPayload.prototype, "avatarUrl", void 0);
 // ============= STAFF SCHEDULE =============
 var schedule_dto_1 = require("../rest/schedule.dto");
 Object.defineProperty(exports, "ShiftScheduleDto", { enumerable: true, get: function () { return schedule_dto_1.ShiftScheduleDto; } });

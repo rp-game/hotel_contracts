@@ -217,7 +217,7 @@ export declare class UploadAvatarFilePayload {
 export declare class UploadAvatarPayload {
     staffId: string;
     tenantId: string;
-    file: UploadAvatarFilePayload;
+    avatarUrl: string;
 }
 export { ShiftScheduleDto, StaffScheduleRequestDto, StaffScheduleResponseDto } from '../rest/schedule.dto';
 export { ShiftType, ShiftStatus } from '../enums/user.enum';
