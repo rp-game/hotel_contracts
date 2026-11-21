@@ -22,7 +22,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CompleteCheckoutData = exports.CompleteCheckoutNatsRequest = exports.StartCheckoutData = exports.StartCheckoutNatsRequest = exports.CheckoutItemsData = exports.CheckoutBookingSummary = exports.GetCheckoutItemsNatsRequest = exports.CheckoutDetailData = exports.GetCheckoutDetailNatsRequest = exports.ReadyRoomsData = exports.ReadyRoom = exports.GetReadyRoomsNatsRequest = exports.ValidateQRData = exports.ValidateQRCheckoutData = exports.ValidateCheckoutQRNatsRequest = exports.SearchCheckoutsData = exports.SearchCheckoutsNatsRequest = exports.CheckoutHistoryData = exports.GetCheckoutHistoryNatsRequest = exports.CheckoutStatsData = exports.GetTodayCheckoutStatsNatsRequest = exports.CheckoutDataItem = exports.CheckoutRoomItem = exports.BillItem = void 0;
+exports.CompleteCheckoutData = exports.CompleteCheckoutNatsRequest = exports.StartCheckoutData = exports.StartCheckoutNatsRequest = exports.CheckoutItemsData = exports.CheckoutBookingSummary = exports.GetCheckoutItemsNatsRequest = exports.CheckoutDetailData = exports.GetCheckoutDetailNatsRequest = exports.TurnoverRoomsData = exports.TurnoverRoom = exports.ReadyRoomsData = exports.ReadyRoom = exports.GetReadyRoomsNatsRequest = exports.ValidateQRData = exports.ValidateQRCheckoutData = exports.ValidateCheckoutQRNatsRequest = exports.SearchCheckoutsData = exports.SearchCheckoutsNatsRequest = exports.CheckoutHistoryData = exports.GetCheckoutHistoryNatsRequest = exports.CheckoutStatsData = exports.GetTodayCheckoutStatsNatsRequest = exports.CheckoutDataItem = exports.CheckoutRoomItem = exports.BillItem = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 // ============= SHARED TYPES =============
@@ -533,6 +533,42 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Total count' }),
     __metadata("design:type", Number)
 ], ReadyRoomsData.prototype, "total", void 0);
+class TurnoverRoom {
+    roomNumber;
+    roomTypeName;
+    expectedCheckOutTime;
+    state;
+}
+exports.TurnoverRoom = TurnoverRoom;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Room number' }),
+    __metadata("design:type", String)
+], TurnoverRoom.prototype, "roomNumber", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Room type name' }),
+    __metadata("design:type", String)
+], TurnoverRoom.prototype, "roomTypeName", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Expected check-out time (ISO)' }),
+    __metadata("design:type", String)
+], TurnoverRoom.prototype, "expectedCheckOutTime", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'DUE = khách sắp trả (CHECKED_IN); DEPARTED = khách đã RỜI PHÒNG (phòng nhả, hóa đơn còn mở, buồng phòng vào dọn được); CHECKED_OUT = đã trả phòng/thanh toán xong', enum: ['DUE', 'DEPARTED', 'CHECKED_OUT'] }),
+    __metadata("design:type", String)
+], TurnoverRoom.prototype, "state", void 0);
+class TurnoverRoomsData {
+    data;
+    total;
+}
+exports.TurnoverRoomsData = TurnoverRoomsData;
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [TurnoverRoom] }),
+    __metadata("design:type", Array)
+], TurnoverRoomsData.prototype, "data", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Number)
+], TurnoverRoomsData.prototype, "total", void 0);
 // ============= CHECKOUT DETAIL =============
 class GetCheckoutDetailNatsRequest {
     bookingId;

@@ -133,6 +133,18 @@ export declare class ReadyRoomsData {
     total: number;
 }
 export type GetReadyRoomsNatsResponse = NatsResponse<ReadyRoomsData>;
+export type TurnoverRoomState = 'DUE' | 'DEPARTED' | 'CHECKED_OUT';
+export declare class TurnoverRoom {
+    roomNumber: string;
+    roomTypeName: string;
+    expectedCheckOutTime: string;
+    state: TurnoverRoomState;
+}
+export declare class TurnoverRoomsData {
+    data: TurnoverRoom[];
+    total: number;
+}
+export type GetTurnoverRoomsNatsResponse = NatsResponse<TurnoverRoomsData>;
 export declare class GetCheckoutDetailNatsRequest {
     bookingId: string;
     tenantId: string;

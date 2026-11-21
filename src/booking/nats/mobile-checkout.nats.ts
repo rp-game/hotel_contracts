@@ -199,6 +199,24 @@ export class ReadyRoomsData {
 
 export type GetReadyRoomsNatsResponse = NatsResponse<ReadyRoomsData>;
 
+// ============= ROOM TURNOVER (buồng phòng: phòng sắp trả / khách đã rời / đã trả; KHÔNG tên khách, tiền, ghi chú) =============
+
+export type TurnoverRoomState = 'DUE' | 'DEPARTED' | 'CHECKED_OUT';
+
+export class TurnoverRoom {
+  @ApiProperty({ description: 'Room number' }) roomNumber: string;
+  @ApiProperty({ description: 'Room type name' }) roomTypeName: string;
+  @ApiProperty({ description: 'Expected check-out time (ISO)' }) expectedCheckOutTime: string;
+  @ApiProperty({ description: 'DUE = khách sắp trả (CHECKED_IN); DEPARTED = khách đã RỜI PHÒNG (phòng nhả, hóa đơn còn mở, buồng phòng vào dọn được); CHECKED_OUT = đã trả phòng/thanh toán xong', enum: ['DUE', 'DEPARTED', 'CHECKED_OUT'] }) state: TurnoverRoomState;
+}
+
+export class TurnoverRoomsData {
+  @ApiProperty({ type: [TurnoverRoom] }) data: TurnoverRoom[];
+  @ApiProperty() total: number;
+}
+
+export type GetTurnoverRoomsNatsResponse = NatsResponse<TurnoverRoomsData>;
+
 // ============= CHECKOUT DETAIL =============
 
 export class GetCheckoutDetailNatsRequest {
