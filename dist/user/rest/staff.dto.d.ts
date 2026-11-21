@@ -386,6 +386,7 @@ export declare class BatchPhotoUploadResultDto {
     success: boolean;
     message: string;
     photoIds: string[];
+    uploadedUrls: string[];
 }
 export declare class PhotoUploadContextDto {
     taskId?: string;

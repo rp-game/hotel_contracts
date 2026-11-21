@@ -1440,6 +1440,7 @@ class BatchPhotoUploadResultDto {
     success;
     message;
     photoIds;
+    uploadedUrls;
 }
 exports.BatchPhotoUploadResultDto = BatchPhotoUploadResultDto;
 __decorate([
@@ -1454,6 +1455,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Uploaded photo IDs', type: [String] }),
     __metadata("design:type", Array)
 ], BatchPhotoUploadResultDto.prototype, "photoIds", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'URL công khai của từng ảnh đã tải, cùng thứ tự với photoIds', type: [String] }),
+    __metadata("design:type", Array)
+], BatchPhotoUploadResultDto.prototype, "uploadedUrls", void 0);
 class PhotoUploadContextDto {
     taskId;
     roomNumber;
