@@ -318,6 +318,9 @@ export class ShiftData {
   @ApiPropertyOptional({ description: 'Hours worked' })
   hoursWorked?: number;
 
+  @ApiPropertyOptional({ description: 'Múi giờ IANA của khách sạn (hiển thị giờ vào/ra ca theo khách sạn)' })
+  timezone?: string;
+
   @ApiProperty({ description: 'Tenant ID' })
   tenantId: string;
 

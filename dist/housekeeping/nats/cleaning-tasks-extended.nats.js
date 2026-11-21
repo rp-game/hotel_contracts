@@ -441,6 +441,7 @@ class ShiftData {
     clockOutTime;
     status;
     hoursWorked;
+    timezone;
     tenantId;
     hotelId;
 }
@@ -481,6 +482,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Hours worked' }),
     __metadata("design:type", Number)
 ], ShiftData.prototype, "hoursWorked", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Múi giờ IANA của khách sạn (hiển thị giờ vào/ra ca theo khách sạn)' }),
+    __metadata("design:type", String)
+], ShiftData.prototype, "timezone", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Tenant ID' }),
     __metadata("design:type", String)

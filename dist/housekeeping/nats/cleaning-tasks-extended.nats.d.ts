@@ -116,6 +116,7 @@ export declare class ShiftData {
     clockOutTime?: string;
     status: string;
     hoursWorked?: number;
+    timezone?: string;
     tenantId: string;
     hotelId: string;
 }
