@@ -17,9 +17,51 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TaskStatsPayload = exports.TaskStatsPeriods = exports.TaskPeriodStats = exports.CleaningTaskStatsData = void 0;
+exports.TaskStatsPayload = exports.CleaningTaskStatsData = exports.TaskStatsPeriods = exports.TaskPeriodStats = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
+/** Hiệu suất của một kỳ; null = chưa có dữ liệu để tính (không điền số giả) */
+class TaskPeriodStats {
+    tasksCompleted;
+    tasksAssigned;
+    averageMinutes;
+    onTimeRate;
+}
+exports.TaskPeriodStats = TaskPeriodStats;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Number)
+], TaskPeriodStats.prototype, "tasksCompleted", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Number)
+], TaskPeriodStats.prototype, "tasksAssigned", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ nullable: true, type: Number, description: 'Thời lượng TB (phút)' }),
+    __metadata("design:type", Object)
+], TaskPeriodStats.prototype, "averageMinutes", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ nullable: true, type: Number, description: '% hoàn thành đúng hạn' }),
+    __metadata("design:type", Object)
+], TaskPeriodStats.prototype, "onTimeRate", void 0);
+class TaskStatsPeriods {
+    currentMonth;
+    lastMonth;
+    last3Months;
+}
+exports.TaskStatsPeriods = TaskStatsPeriods;
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: TaskPeriodStats }),
+    __metadata("design:type", TaskPeriodStats)
+], TaskStatsPeriods.prototype, "currentMonth", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: TaskPeriodStats }),
+    __metadata("design:type", TaskPeriodStats)
+], TaskStatsPeriods.prototype, "lastMonth", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: TaskPeriodStats }),
+    __metadata("design:type", TaskPeriodStats)
+], TaskStatsPeriods.prototype, "last3Months", void 0);
 /**
  * Cleaning Task Statistics Response
  */
@@ -73,51 +115,9 @@ __decorate([
     __metadata("design:type", Number)
 ], CleaningTaskStatsData.prototype, "scheduledToday", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'Hiệu suất theo kỳ tính từ dữ liệu thật', type: () => TaskStatsPeriods }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Hiệu suất theo kỳ tính từ dữ liệu thật', type: TaskStatsPeriods }),
     __metadata("design:type", TaskStatsPeriods)
 ], CleaningTaskStatsData.prototype, "periods", void 0);
-/** Hiệu suất của một kỳ; null = chưa có dữ liệu để tính (không điền số giả) */
-class TaskPeriodStats {
-    tasksCompleted;
-    tasksAssigned;
-    averageMinutes;
-    onTimeRate;
-}
-exports.TaskPeriodStats = TaskPeriodStats;
-__decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", Number)
-], TaskPeriodStats.prototype, "tasksCompleted", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)(),
-    __metadata("design:type", Number)
-], TaskPeriodStats.prototype, "tasksAssigned", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true, type: Number, description: 'Thời lượng TB (phút)' }),
-    __metadata("design:type", Object)
-], TaskPeriodStats.prototype, "averageMinutes", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ nullable: true, type: Number, description: '% hoàn thành đúng hạn' }),
-    __metadata("design:type", Object)
-], TaskPeriodStats.prototype, "onTimeRate", void 0);
-class TaskStatsPeriods {
-    currentMonth;
-    lastMonth;
-    last3Months;
-}
-exports.TaskStatsPeriods = TaskStatsPeriods;
-__decorate([
-    (0, swagger_1.ApiProperty)({ type: TaskPeriodStats }),
-    __metadata("design:type", TaskPeriodStats)
-], TaskStatsPeriods.prototype, "currentMonth", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ type: TaskPeriodStats }),
-    __metadata("design:type", TaskPeriodStats)
-], TaskStatsPeriods.prototype, "lastMonth", void 0);
-__decorate([
-    (0, swagger_1.ApiProperty)({ type: TaskPeriodStats }),
-    __metadata("design:type", TaskPeriodStats)
-], TaskStatsPeriods.prototype, "last3Months", void 0);
 /**
  * Get Cleaning Task Stats Request
  * Pattern: housekeeping.cleaning-tasks.stats
