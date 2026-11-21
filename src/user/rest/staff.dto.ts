@@ -972,6 +972,9 @@ export class BatchPhotoUploadResultDto {
 
   @ApiProperty({ description: 'Uploaded photo IDs', type: [String] })
   photoIds: string[];
+
+  @ApiProperty({ description: 'URL công khai của từng ảnh đã tải, cùng thứ tự với photoIds', type: [String] })
+  uploadedUrls: string[];
 }
 
 export class PhotoUploadContextDto {
