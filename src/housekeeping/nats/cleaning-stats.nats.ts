@@ -33,8 +33,31 @@ export class CleaningTaskStatsData {
   @ApiProperty({ description: 'Completion rate (0-100)' })
   completionRate: number;
 
-  @ApiProperty({ description: 'Average duration in minutes' })
+  @ApiProperty({ description: 'Average duration in minutes (0 = chưa có dữ liệu)' })
   averageDuration: number;
+
+  @ApiPropertyOptional({ description: 'Việc hoàn thành HÔM NAY (múi giờ khách sạn)' })
+  completedToday?: number;
+
+  @ApiPropertyOptional({ description: 'Việc có lịch HÔM NAY, không tính huỷ' })
+  scheduledToday?: number;
+
+  @ApiPropertyOptional({ description: 'Hiệu suất theo kỳ tính từ dữ liệu thật', type: () => TaskStatsPeriods })
+  periods?: TaskStatsPeriods;
+}
+
+/** Hiệu suất của một kỳ; null = chưa có dữ liệu để tính (không điền số giả) */
+export class TaskPeriodStats {
+  @ApiProperty() tasksCompleted: number;
+  @ApiProperty() tasksAssigned: number;
+  @ApiProperty({ nullable: true, type: Number, description: 'Thời lượng TB (phút)' }) averageMinutes: number | null;
+  @ApiProperty({ nullable: true, type: Number, description: '% hoàn thành đúng hạn' }) onTimeRate: number | null;
+}
+
+export class TaskStatsPeriods {
+  @ApiProperty({ type: TaskPeriodStats }) currentMonth: TaskPeriodStats;
+  @ApiProperty({ type: TaskPeriodStats }) lastMonth: TaskPeriodStats;
+  @ApiProperty({ type: TaskPeriodStats }) last3Months: TaskPeriodStats;
 }
 
 /**

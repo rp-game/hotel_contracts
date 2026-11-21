@@ -18,6 +18,21 @@ export declare class CleaningTaskStatsData {
     overdue: number;
     completionRate: number;
     averageDuration: number;
+    completedToday?: number;
+    scheduledToday?: number;
+    periods?: TaskStatsPeriods;
+}
+/** Hiệu suất của một kỳ; null = chưa có dữ liệu để tính (không điền số giả) */
+export declare class TaskPeriodStats {
+    tasksCompleted: number;
+    tasksAssigned: number;
+    averageMinutes: number | null;
+    onTimeRate: number | null;
+}
+export declare class TaskStatsPeriods {
+    currentMonth: TaskPeriodStats;
+    lastMonth: TaskPeriodStats;
+    last3Months: TaskPeriodStats;
 }
 /**
  * Get Cleaning Task Stats Request
