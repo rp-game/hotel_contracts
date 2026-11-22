@@ -49,6 +49,8 @@ export interface BrokerIdentity {
   phone: string;
   zaloName: string | null;
   profiles: BrokerProfile[];
+  /** BL-211: user đã rút đồng ý chia sẻ dữ liệu (webhook Zalo user.revoke.consent) → gateway từ chối mọi route CTV (403) */
+  consentRevoked?: boolean;
 }
 
 export interface BrokerLoginNatsRequest {
