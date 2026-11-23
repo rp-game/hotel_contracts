@@ -33,6 +33,9 @@ export declare class CleaningTaskStatsData {
     completedToday?: number;
     scheduledToday?: number;
     periods?: TaskStatsPeriods;
+    byStatus?: Record<string, number>;
+    byPriority?: Record<string, number>;
+    byType?: Record<string, number>;
 }
 /**
  * Get Cleaning Task Stats Request

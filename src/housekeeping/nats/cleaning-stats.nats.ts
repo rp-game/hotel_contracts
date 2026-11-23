@@ -58,6 +58,15 @@ export class CleaningTaskStatsData {
 
   @ApiPropertyOptional({ description: 'Hiệu suất theo kỳ tính từ dữ liệu thật', type: TaskStatsPeriods })
   periods?: TaskStatsPeriods;
+
+  @ApiPropertyOptional({ description: 'BL-198: số việc theo trạng thái (gồm CANCELLED) cho chip lọc của app', type: 'object', additionalProperties: { type: 'number' } })
+  byStatus?: Record<string, number>;
+
+  @ApiPropertyOptional({ description: 'BL-198: số việc theo ưu tiên', type: 'object', additionalProperties: { type: 'number' } })
+  byPriority?: Record<string, number>;
+
+  @ApiPropertyOptional({ description: 'BL-198: số việc theo loại việc', type: 'object', additionalProperties: { type: 'number' } })
+  byType?: Record<string, number>;
 }
 
 /**

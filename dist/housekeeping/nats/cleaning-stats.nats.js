@@ -76,6 +76,9 @@ class CleaningTaskStatsData {
     completedToday;
     scheduledToday;
     periods;
+    byStatus;
+    byPriority;
+    byType;
 }
 exports.CleaningTaskStatsData = CleaningTaskStatsData;
 __decorate([
@@ -118,6 +121,18 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Hiệu suất theo kỳ tính từ dữ liệu thật', type: TaskStatsPeriods }),
     __metadata("design:type", TaskStatsPeriods)
 ], CleaningTaskStatsData.prototype, "periods", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-198: số việc theo trạng thái (gồm CANCELLED) cho chip lọc của app', type: 'object', additionalProperties: { type: 'number' } }),
+    __metadata("design:type", Object)
+], CleaningTaskStatsData.prototype, "byStatus", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-198: số việc theo ưu tiên', type: 'object', additionalProperties: { type: 'number' } }),
+    __metadata("design:type", Object)
+], CleaningTaskStatsData.prototype, "byPriority", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-198: số việc theo loại việc', type: 'object', additionalProperties: { type: 'number' } }),
+    __metadata("design:type", Object)
+], CleaningTaskStatsData.prototype, "byType", void 0);
 /**
  * Get Cleaning Task Stats Request
  * Pattern: housekeeping.cleaning-tasks.stats
