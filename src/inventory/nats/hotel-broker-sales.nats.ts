@@ -82,3 +82,30 @@ export interface BrokerSalesSetChainNatsRequest {
   enabled: boolean;
   updatedBy?: string;
 }
+
+/**
+ * BL-214: thông tin công khai (chỉ đọc, không có giá) của khách sạn đang bật bán qua CTV — cho Mini App khi chưa là CTV.
+ * Handler: inventory-service. Called by: api-gateway (broker-app, route công khai).
+ */
+export const HOTEL_BROKER_PUBLIC_PATTERNS = {
+  PUBLIC_INFO: 'inventory.hotels.broker-public',
+} as const;
+
+export interface BrokerPublicHotelNatsRequest {
+  hotelId: string;
+}
+
+export interface BrokerPublicHotelInfo {
+  hotelId: string;
+  description: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  phone: string | null;
+  checkInTime: string | null;
+  checkOutTime: string | null;
+  /** Số loại phòng đang hoạt động */
+  roomTypeCount: number;
+  /** Tổng số phòng đang hoạt động */
+  roomCount: number;
+}
+export type BrokerPublicHotelNatsResult = NatsResponse<BrokerPublicHotelInfo | null>;
