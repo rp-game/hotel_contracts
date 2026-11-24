@@ -20,6 +20,8 @@ export declare const BROKER_AUTH_PATTERNS: {
     readonly PROFILE: "travel-agent.broker.profile";
     /** Tạo hồ sơ PENDING cho zaloId ở tenant nếu chưa có (idempotent) */
     readonly ENSURE_PROFILE: "travel-agent.broker.ensure-profile";
+    /** BL-214: lưu SĐT khi người dùng liên kết tài khoản (bước join) — cập nhật danh tính, link và hồ sơ CTV */
+    readonly SET_PHONE: "travel-agent.broker.set-phone";
 };
 export interface BrokerProfile {
     travelAgentId: string;
@@ -42,7 +44,8 @@ export interface BrokerProfile {
 /** Danh tính Zalo (không gắn tenant) kèm các hồ sơ CTV theo tenant (có thể rỗng) */
 export interface BrokerIdentity {
     zaloId: string;
-    phone: string;
+    /** BL-214: null cho đến khi người dùng liên kết SĐT (đăng nhập chỉ bằng access token) */
+    phone: string | null;
     zaloName: string | null;
     profiles: BrokerProfile[];
     /** BL-211: user đã rút đồng ý chia sẻ dữ liệu (webhook Zalo user.revoke.consent) → gateway từ chối mọi route CTV (403) */
@@ -50,8 +53,8 @@ export interface BrokerIdentity {
 }
 export interface BrokerLoginNatsRequest {
     zaloId: string;
-    /** SĐT đã chuẩn hoá do gateway lấy từ Zalo Open API */
-    phone: string;
+    /** SĐT đã chuẩn hoá do gateway lấy từ Zalo Open API; BL-214: vắng khi đăng nhập chỉ bằng access token */
+    phone?: string | null;
     zaloName?: string;
     /** sha256 hex của refresh token mới (gateway giữ bản rõ) */
     refreshTokenHash: string;
@@ -83,4 +86,11 @@ export interface BrokerEnsureProfileNatsRequest {
     tenantId: string;
 }
 export type BrokerEnsureProfileNatsResult = NatsResponse<BrokerProfile>;
+/** BL-214: gateway đã đổi phone token lấy SĐT (không tin SĐT từ client) */
+export interface BrokerSetPhoneNatsRequest {
+    zaloId: string;
+    /** SĐT đã chuẩn hoá */
+    phone: string;
+}
+export type BrokerSetPhoneNatsResult = NatsResponse<BrokerIdentity>;
 //# sourceMappingURL=broker-auth.nats.d.ts.map

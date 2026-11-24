@@ -12,7 +12,7 @@
  * Called by: api-gateway (broker-app + backoffice), booking-service (kiểm lại lúc CTV đặt phòng)
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.HOTEL_BROKER_SALES_PATTERNS = void 0;
+exports.HOTEL_BROKER_PUBLIC_PATTERNS = exports.HOTEL_BROKER_SALES_PATTERNS = void 0;
 exports.HOTEL_BROKER_SALES_PATTERNS = {
     /** Trạng thái bán qua CTV của một khách sạn */
     STATUS: 'hotels.broker-sales.status',
@@ -22,5 +22,12 @@ exports.HOTEL_BROKER_SALES_PATTERNS = {
     SETTINGS: 'hotels.broker-sales.settings',
     SET_HOTEL: 'hotels.broker-sales.set-hotel',
     SET_CHAIN: 'hotels.broker-sales.set-chain',
+};
+/**
+ * BL-214: thông tin công khai (chỉ đọc, không có giá) của khách sạn đang bật bán qua CTV — cho Mini App khi chưa là CTV.
+ * Handler: inventory-service. Called by: api-gateway (broker-app, route công khai).
+ */
+exports.HOTEL_BROKER_PUBLIC_PATTERNS = {
+    PUBLIC_INFO: 'inventory.hotels.broker-public',
 };
 //# sourceMappingURL=hotel-broker-sales.nats.js.map

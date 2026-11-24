@@ -22,5 +22,7 @@ exports.BROKER_AUTH_PATTERNS = {
     PROFILE: 'travel-agent.broker.profile',
     /** Tạo hồ sơ PENDING cho zaloId ở tenant nếu chưa có (idempotent) */
     ENSURE_PROFILE: 'travel-agent.broker.ensure-profile',
+    /** BL-214: lưu SĐT khi người dùng liên kết tài khoản (bước join) — cập nhật danh tính, link và hồ sơ CTV */
+    SET_PHONE: 'travel-agent.broker.set-phone',
 };
 //# sourceMappingURL=broker-auth.nats.js.map
