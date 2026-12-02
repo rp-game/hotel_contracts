@@ -22,6 +22,7 @@ export declare class RevenueReportDailyItem {
     date: string;
     roomRevenue: number;
     serviceRevenue: number;
+    cancellationFee?: number;
     totalRevenue: number;
 }
 /**
@@ -42,6 +43,7 @@ export declare class RevenueReportData {
     taxRevenue: number;
     averageDailyRate: number;
     revenuePAR: number;
+    cancellationFeeRevenue?: number;
     growthRate: number;
     dailyBreakdown: RevenueReportDailyItem[];
     monthlyTrend: RevenueReportMonthlyItem[];
@@ -121,6 +123,7 @@ export declare class FinancialReportRevenueBreakdown {
     foodBeverageRevenue: number;
     serviceRevenue: number;
     otherRevenue: number;
+    cancellationFeeRevenue?: number;
 }
 /**
  * Financial Report Expense Breakdown

@@ -16,6 +16,12 @@ export class BookingRevenueSummaryRequest {
   @ApiProperty({ description: 'End date inclusive (YYYY-MM-DD or ISO)' }) endDate: string;
 }
 
+export class BookingCancellationFeeDayItem {
+  @ApiProperty({ description: 'YYYY-MM-DD' }) date: string;
+  @ApiProperty() net: number;
+  @ApiProperty() gross: number;
+}
+
 export class BookingRevenueSummaryData {
   @ApiProperty({ description: 'Total room revenue (SUM of grossAmount from active bookings)' })
   roomRevenue: number;
@@ -25,6 +31,15 @@ export class BookingRevenueSummaryData {
 
   @ApiProperty({ description: 'Total room nights' })
   totalRoomNights: number;
+
+  @ApiPropertyOptional({ description: 'BL-223: tổng phí hủy (gross) ghi nhận trong kỳ theo ngày huỷ. Không nằm trong roomRevenue, không tính ADR/RevPAR/công suất' })
+  cancellationFeeRevenue?: number;
+
+  @ApiPropertyOptional({ description: 'BL-223: tổng phí hủy net (cùng cơ sở tiền phòng theo totalAmount) trong kỳ' })
+  cancellationFeeNetRevenue?: number;
+
+  @ApiPropertyOptional({ description: 'BL-223: phí hủy theo ngày ghi nhận (YYYY-MM-DD)', type: () => [BookingCancellationFeeDayItem] })
+  cancellationFeeByDate?: BookingCancellationFeeDayItem[];
 }
 
 export type BookingRevenueSummaryResponse = NatsResponse<BookingRevenueSummaryData>;

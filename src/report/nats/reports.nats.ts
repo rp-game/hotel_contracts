@@ -33,6 +33,9 @@ export class RevenueReportDailyItem {
   @ApiProperty({ description: 'Service revenue for the day' })
   serviceRevenue: number;
 
+  @ApiPropertyOptional({ description: 'BL-223: phí hủy ghi nhận trong ngày (theo ngày huỷ, net). Đã nằm trong totalRevenue, KHÔNG nằm trong roomRevenue' })
+  cancellationFee?: number;
+
   @ApiProperty({ description: 'Total revenue for the day' })
   totalRevenue: number;
 }
@@ -72,6 +75,9 @@ export class RevenueReportData {
 
   @ApiProperty({ description: 'Revenue per available room' })
   revenuePAR: number;
+
+  @ApiPropertyOptional({ description: 'BL-223: tổng phí hủy trong kỳ (net, theo ngày huỷ). Đã cộng vào totalRevenue; ADR/RevPAR tính trên doanh thu phòng, không có phí hủy' })
+  cancellationFeeRevenue?: number;
 
   @ApiProperty({ description: 'Revenue growth rate (%)' })
   growthRate: number;
@@ -247,6 +253,9 @@ export class FinancialReportRevenueBreakdown {
 
   @ApiProperty({ description: 'Other revenue' })
   otherRevenue: number;
+
+  @ApiPropertyOptional({ description: 'BL-223: phí hủy (gross, theo ngày huỷ). Đã cộng vào totalRevenue' })
+  cancellationFeeRevenue?: number;
 }
 
 /**

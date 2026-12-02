@@ -60,6 +60,7 @@ class TimelineActionData {
     extensionPricePerNight;
     guestDetails;
     roomIds;
+    cancellationFeeAmount;
 }
 exports.TimelineActionData = TimelineActionData;
 __decorate([
@@ -89,4 +90,11 @@ __decorate([
     }),
     __metadata("design:type", Array)
 ], TimelineActionData.prototype, "roomIds", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'BL-223: phí hủy nhập lúc huỷ (action=cancel). Trước/sau VAT theo cấu hình khách sạn. Huỷ lẻ nhiều phòng không có phí.',
+        minimum: 0,
+    }),
+    __metadata("design:type", Number)
+], TimelineActionData.prototype, "cancellationFeeAmount", void 0);
 //# sourceMappingURL=timeline-action.nats.js.map

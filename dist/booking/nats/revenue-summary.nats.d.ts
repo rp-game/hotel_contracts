@@ -12,10 +12,18 @@ export declare class BookingRevenueSummaryRequest {
     startDate: string;
     endDate: string;
 }
+export declare class BookingCancellationFeeDayItem {
+    date: string;
+    net: number;
+    gross: number;
+}
 export declare class BookingRevenueSummaryData {
     roomRevenue: number;
     totalBookings: number;
     totalRoomNights: number;
+    cancellationFeeRevenue?: number;
+    cancellationFeeNetRevenue?: number;
+    cancellationFeeByDate?: BookingCancellationFeeDayItem[];
 }
 export type BookingRevenueSummaryResponse = NatsResponse<BookingRevenueSummaryData>;
 //# sourceMappingURL=revenue-summary.nats.d.ts.map

@@ -422,6 +422,11 @@ export interface FindBookingsNatsRequest {
   corporateId?: string;
 
   /**
+   * BL-223: chỉ booking có phí hủy đã ghi (dùng cùng status=CANCELLED khi bấm nhãn "N booking huỷ có phí")
+   */
+  hasCancellationFee?: boolean;
+
+  /**
    * Exact booking code filter
    */
   bookingCode?: string;
@@ -513,6 +518,16 @@ export class BookingListResponseDto {
     example: 10
   })
   totalPages: number;
+
+  /**
+   * BL-223: số booking CANCELLED có phí hủy, theo ĐÚNG các bộ lọc đang xem (trừ trạng thái).
+   * Chỉ có khi bộ lọc trạng thái đang loại "Đã huỷ" (người dùng không thấy booking huỷ); ngược lại không có.
+   */
+  @ApiPropertyOptional({
+    description: 'Số booking huỷ có phí hủy theo bộ lọc hiện tại (chỉ có khi lọc trạng thái loại CANCELLED)',
+    example: 3,
+  })
+  cancelledWithFeeCount?: number;
 }
 
 /**

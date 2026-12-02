@@ -37,6 +37,7 @@ export declare class TimelineActionData {
     extensionPricePerNight?: number;
     guestDetails?: TimelineActionGuestDetails;
     roomIds?: string[];
+    cancellationFeeAmount?: number;
 }
 /**
  * Perform Timeline Action Request
@@ -47,6 +48,8 @@ export interface PerformTimelineActionNatsRequest {
     action: string;
     bookingId?: string;
     actionData?: TimelineActionData;
+    /** BL-223: người thực hiện (JWT) để ghi lịch sử phí hủy */
+    userId?: string;
 }
 export type PerformTimelineActionNatsResponse = NatsResponse<TimelineActionResult>;
 //# sourceMappingURL=timeline-action.nats.d.ts.map

@@ -67,6 +67,12 @@ export class TimelineActionData {
     description: 'Phase 2 per-room: room.id list to apply this action to. If omitted, applies to all eligible booking_rooms.',
   })
   roomIds?: string[];
+
+  @ApiPropertyOptional({
+    description: 'BL-223: phí hủy nhập lúc huỷ (action=cancel). Trước/sau VAT theo cấu hình khách sạn. Huỷ lẻ nhiều phòng không có phí.',
+    minimum: 0,
+  })
+  cancellationFeeAmount?: number;
 }
 
 /**
@@ -78,6 +84,8 @@ export interface PerformTimelineActionNatsRequest {
   action: string;
   bookingId?: string;
   actionData?: TimelineActionData;
+  /** BL-223: người thực hiện (JWT) để ghi lịch sử phí hủy */
+  userId?: string;
 }
 
 export type PerformTimelineActionNatsResponse = NatsResponse<TimelineActionResult>;

@@ -430,6 +430,11 @@ class BookingListResponseDto {
      * Total number of pages
      */
     totalPages;
+    /**
+     * BL-223: số booking CANCELLED có phí hủy, theo ĐÚNG các bộ lọc đang xem (trừ trạng thái).
+     * Chỉ có khi bộ lọc trạng thái đang loại "Đã huỷ" (người dùng không thấy booking huỷ); ngược lại không có.
+     */
+    cancelledWithFeeCount;
 }
 exports.BookingListResponseDto = BookingListResponseDto;
 __decorate([
@@ -467,4 +472,11 @@ __decorate([
     }),
     __metadata("design:type", Number)
 ], BookingListResponseDto.prototype, "totalPages", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Số booking huỷ có phí hủy theo bộ lọc hiện tại (chỉ có khi lọc trạng thái loại CANCELLED)',
+        example: 3,
+    }),
+    __metadata("design:type", Number)
+], BookingListResponseDto.prototype, "cancelledWithFeeCount", void 0);
 //# sourceMappingURL=find-bookings.nats.js.map

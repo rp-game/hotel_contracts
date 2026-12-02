@@ -131,6 +131,11 @@ export declare class UpdateBookingDto {
      */
     status?: BookingStatus;
     /**
+     * BL-223: phí hủy nhập lúc huỷ (chỉ dùng khi status = CANCELLED). Số tiền trước hoặc sau VAT
+     * theo cấu hình giá nhập của khách sạn. Không gửi = không phí.
+     */
+    cancellationFeeAmount?: number;
+    /**
      * User ID who made the update
      */
     updatedBy?: string;

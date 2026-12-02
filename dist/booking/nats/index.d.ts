@@ -46,6 +46,7 @@ export * from './add-service.nats';
 export * from './add-payment.nats';
 export * from './void-payment.nats';
 export * from './cancel-booking.nats';
+export * from './cancellation-fee.nats';
 export * from './booking-lookup.nats';
 export * from './assign-room.nats';
 export * from './assign-room-slot.nats';

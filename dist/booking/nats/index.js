@@ -71,6 +71,7 @@ __exportStar(require("./add-payment.nats"), exports);
 __exportStar(require("./void-payment.nats"), exports);
 // Booking management NATS contracts
 __exportStar(require("./cancel-booking.nats"), exports);
+__exportStar(require("./cancellation-fee.nats"), exports);
 __exportStar(require("./booking-lookup.nats"), exports);
 __exportStar(require("./assign-room.nats"), exports);
 __exportStar(require("./assign-room-slot.nats"), exports);

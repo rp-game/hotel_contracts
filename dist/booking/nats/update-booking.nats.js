@@ -184,6 +184,11 @@ class UpdateBookingDto {
      */
     status;
     /**
+     * BL-223: phí hủy nhập lúc huỷ (chỉ dùng khi status = CANCELLED). Số tiền trước hoặc sau VAT
+     * theo cấu hình giá nhập của khách sạn. Không gửi = không phí.
+     */
+    cancellationFeeAmount;
+    /**
      * User ID who made the update
      */
     updatedBy;
@@ -386,6 +391,18 @@ __decorate([
     (0, class_validator_1.IsEnum)(booking_enum_1.BookingStatus),
     __metadata("design:type", String)
 ], UpdateBookingDto.prototype, "status", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'Phí hủy nhập lúc huỷ booking (chỉ khi status=CANCELLED). Trước/sau VAT theo cấu hình khách sạn. Không gửi = không phí.',
+        type: 'number',
+        minimum: 0,
+        example: 500000,
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.Min)(0),
+    __metadata("design:type", Number)
+], UpdateBookingDto.prototype, "cancellationFeeAmount", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'User ID who made the update',

@@ -37,6 +37,7 @@ class RevenueReportDailyItem {
     date;
     roomRevenue;
     serviceRevenue;
+    cancellationFee;
     totalRevenue;
 }
 exports.RevenueReportDailyItem = RevenueReportDailyItem;
@@ -52,6 +53,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Service revenue for the day' }),
     __metadata("design:type", Number)
 ], RevenueReportDailyItem.prototype, "serviceRevenue", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-223: phí hủy ghi nhận trong ngày (theo ngày huỷ, net). Đã nằm trong totalRevenue, KHÔNG nằm trong roomRevenue' }),
+    __metadata("design:type", Number)
+], RevenueReportDailyItem.prototype, "cancellationFee", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Total revenue for the day' }),
     __metadata("design:type", Number)
@@ -87,6 +92,7 @@ class RevenueReportData {
     taxRevenue;
     averageDailyRate;
     revenuePAR;
+    cancellationFeeRevenue;
     growthRate;
     dailyBreakdown;
     monthlyTrend;
@@ -116,6 +122,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Revenue per available room' }),
     __metadata("design:type", Number)
 ], RevenueReportData.prototype, "revenuePAR", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-223: tổng phí hủy trong kỳ (net, theo ngày huỷ). Đã cộng vào totalRevenue; ADR/RevPAR tính trên doanh thu phòng, không có phí hủy' }),
+    __metadata("design:type", Number)
+], RevenueReportData.prototype, "cancellationFeeRevenue", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Revenue growth rate (%)' }),
     __metadata("design:type", Number)
@@ -356,6 +366,7 @@ class FinancialReportRevenueBreakdown {
     foodBeverageRevenue;
     serviceRevenue;
     otherRevenue;
+    cancellationFeeRevenue;
 }
 exports.FinancialReportRevenueBreakdown = FinancialReportRevenueBreakdown;
 __decorate([
@@ -374,6 +385,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Other revenue' }),
     __metadata("design:type", Number)
 ], FinancialReportRevenueBreakdown.prototype, "otherRevenue", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-223: phí hủy (gross, theo ngày huỷ). Đã cộng vào totalRevenue' }),
+    __metadata("design:type", Number)
+], FinancialReportRevenueBreakdown.prototype, "cancellationFeeRevenue", void 0);
 /**
  * Financial Report Expense Breakdown
  */

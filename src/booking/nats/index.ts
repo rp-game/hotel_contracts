@@ -65,6 +65,7 @@ export * from './void-payment.nats';
 
 // Booking management NATS contracts
 export * from './cancel-booking.nats';
+export * from './cancellation-fee.nats';
 export * from './booking-lookup.nats';
 export * from './assign-room.nats';
 export * from './assign-room-slot.nats';

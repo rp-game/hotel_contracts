@@ -297,6 +297,21 @@ export class UpdateBookingDto {
   status?: BookingStatus;
 
   /**
+   * BL-223: phí hủy nhập lúc huỷ (chỉ dùng khi status = CANCELLED). Số tiền trước hoặc sau VAT
+   * theo cấu hình giá nhập của khách sạn. Không gửi = không phí.
+   */
+  @ApiPropertyOptional({
+    description: 'Phí hủy nhập lúc huỷ booking (chỉ khi status=CANCELLED). Trước/sau VAT theo cấu hình khách sạn. Không gửi = không phí.',
+    type: 'number',
+    minimum: 0,
+    example: 500000,
+  })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  cancellationFeeAmount?: number;
+
+  /**
    * User ID who made the update
    */
   @ApiPropertyOptional({
