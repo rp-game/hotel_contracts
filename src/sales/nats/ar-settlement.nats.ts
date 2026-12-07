@@ -4,7 +4,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
  * BL-226 — gạch công nợ B2B (bảng kê + phân bổ). Mọi request mang tenantId + hotelId (gateway đã kiểm quyền khách sạn).
  *
  * NATS patterns: ar-open-items.list, ar-statement.create|get|list|add-lines|remove-lines|issue|cancel,
- *                ar-payment.record, ar-payment.reverse, ar-allocation.create|void, ar-unallocated.list, ar-booking.outstanding
+ *                ar-payment.record, ar-payment.reverse, ar-payment.list, ar-allocation.create|void, ar-unallocated.list, ar-booking.outstanding
  */
 
 export type ArStatementStatus = 'DRAFT' | 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'CANCELLED';
@@ -115,6 +115,15 @@ export class ListArUnallocatedNatsRequest {
   @ApiProperty() tenantId: string;
   @ApiProperty() hotelId: string;
   @ApiPropertyOptional() corporateAccountId?: string;
+}
+
+/** Danh sách khoản thu (PAYMENT) của khách sạn, kèm chưa phân bổ và trạng thái đã đảo */
+export class ListArPaymentsNatsRequest {
+  @ApiProperty() tenantId: string;
+  @ApiProperty() hotelId: string;
+  @ApiPropertyOptional() corporateAccountId?: string;
+  @ApiPropertyOptional() page?: number;
+  @ApiPropertyOptional() limit?: number;
 }
 
 export class GetArBookingOutstandingNatsRequest {

@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetArBookingOutstandingNatsRequest = exports.ListArUnallocatedNatsRequest = exports.VoidArAllocationNatsRequest = exports.CreateArAllocationNatsRequest = exports.ReverseArPaymentNatsRequest = exports.RecordArPaymentNatsRequest = exports.ArStatementActionNatsRequest = exports.ArStatementLinesNatsRequest = exports.ListArStatementsNatsRequest = exports.GetArStatementNatsRequest = exports.CreateArStatementNatsRequest = exports.ListArOpenItemsNatsRequest = exports.ArAllocationItemNats = exports.ArSettlementActor = void 0;
+exports.GetArBookingOutstandingNatsRequest = exports.ListArPaymentsNatsRequest = exports.ListArUnallocatedNatsRequest = exports.VoidArAllocationNatsRequest = exports.CreateArAllocationNatsRequest = exports.ReverseArPaymentNatsRequest = exports.RecordArPaymentNatsRequest = exports.ArStatementActionNatsRequest = exports.ArStatementLinesNatsRequest = exports.ListArStatementsNatsRequest = exports.GetArStatementNatsRequest = exports.CreateArStatementNatsRequest = exports.ListArOpenItemsNatsRequest = exports.ArAllocationItemNats = exports.ArSettlementActor = void 0;
 const swagger_1 = require("@nestjs/swagger");
 class ArSettlementActor {
     tenantId;
@@ -347,6 +347,35 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     __metadata("design:type", String)
 ], ListArUnallocatedNatsRequest.prototype, "corporateAccountId", void 0);
+/** Danh sách khoản thu (PAYMENT) của khách sạn, kèm chưa phân bổ và trạng thái đã đảo */
+class ListArPaymentsNatsRequest {
+    tenantId;
+    hotelId;
+    corporateAccountId;
+    page;
+    limit;
+}
+exports.ListArPaymentsNatsRequest = ListArPaymentsNatsRequest;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ListArPaymentsNatsRequest.prototype, "tenantId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ListArPaymentsNatsRequest.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", String)
+], ListArPaymentsNatsRequest.prototype, "corporateAccountId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Number)
+], ListArPaymentsNatsRequest.prototype, "page", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Number)
+], ListArPaymentsNatsRequest.prototype, "limit", void 0);
 class GetArBookingOutstandingNatsRequest {
     tenantId;
     hotelId;
