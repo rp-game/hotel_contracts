@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsOptional, IsEmail, IsBoolean, IsEnum, IsObject, ValidateNested, IsNumber, Min, Max, IsArray, IsInt, ArrayUnique, ArrayMinSize, ArrayMaxSize } from 'class-validator';
+import { IsString, IsOptional, IsIn, IsEmail, IsBoolean, IsEnum, IsObject, ValidateNested, IsNumber, Min, Max, IsArray, IsInt, ArrayUnique, ArrayMinSize, ArrayMaxSize } from 'class-validator';
 import { Type } from 'class-transformer';
 
 /**
@@ -185,6 +185,15 @@ export class HotelOperationSettingsDto {
   @Min(0)
   @Max(720)
   checkInDeviationThresholdMinutes?: number;
+
+  @ApiPropertyOptional({
+    description: 'BL-226: cách gạch công nợ B2B của khách sạn. STATEMENT = theo bảng kê; BALANCE = theo số dư (tự phân bổ cũ nhất trước). Mặc định BALANCE khi chưa cấu hình.',
+    enum: ['STATEMENT', 'BALANCE'],
+    example: 'BALANCE',
+  })
+  @IsOptional()
+  @IsIn(['STATEMENT', 'BALANCE'])
+  arSettlementMode?: 'STATEMENT' | 'BALANCE';
 
   @ApiPropertyOptional({ description: 'Auto-assign rooms when booking is confirmed', example: false })
   @IsOptional()

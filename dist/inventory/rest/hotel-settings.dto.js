@@ -156,6 +156,7 @@ class HotelOperationSettingsDto {
     defaultCleaningDuration;
     gracePeriodMinutes;
     checkInDeviationThresholdMinutes;
+    arSettlementMode;
     autoAssignRooms;
     hourlyBooking;
     preferBookingMode;
@@ -259,6 +260,16 @@ __decorate([
     (0, class_validator_1.Max)(720),
     __metadata("design:type", Number)
 ], HotelOperationSettingsDto.prototype, "checkInDeviationThresholdMinutes", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({
+        description: 'BL-226: cách gạch công nợ B2B của khách sạn. STATEMENT = theo bảng kê; BALANCE = theo số dư (tự phân bổ cũ nhất trước). Mặc định BALANCE khi chưa cấu hình.',
+        enum: ['STATEMENT', 'BALANCE'],
+        example: 'BALANCE',
+    }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsIn)(['STATEMENT', 'BALANCE']),
+    __metadata("design:type", String)
+], HotelOperationSettingsDto.prototype, "arSettlementMode", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Auto-assign rooms when booking is confirmed', example: false }),
     (0, class_validator_1.IsOptional)(),

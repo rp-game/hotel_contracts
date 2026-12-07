@@ -42,6 +42,7 @@ export declare class HotelOperationSettingsDto {
     defaultCleaningDuration?: number;
     gracePeriodMinutes?: number;
     checkInDeviationThresholdMinutes?: number;
+    arSettlementMode?: 'STATEMENT' | 'BALANCE';
     autoAssignRooms?: boolean;
     hourlyBooking?: boolean;
     preferBookingMode?: 'hourly' | 'daily';
