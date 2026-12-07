@@ -95,6 +95,7 @@ export declare class ListArUnallocatedNatsRequest {
 }
 export declare class GetArBookingOutstandingNatsRequest {
     tenantId: string;
+    hotelId: string;
     bookingId: string;
 }
 //# sourceMappingURL=ar-settlement.nats.d.ts.map

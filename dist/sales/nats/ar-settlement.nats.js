@@ -329,6 +329,7 @@ __decorate([
 ], ListArUnallocatedNatsRequest.prototype, "corporateAccountId", void 0);
 class GetArBookingOutstandingNatsRequest {
     tenantId;
+    hotelId;
     bookingId;
 }
 exports.GetArBookingOutstandingNatsRequest = GetArBookingOutstandingNatsRequest;
@@ -336,6 +337,10 @@ __decorate([
     (0, swagger_1.ApiProperty)(),
     __metadata("design:type", String)
 ], GetArBookingOutstandingNatsRequest.prototype, "tenantId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], GetArBookingOutstandingNatsRequest.prototype, "hotelId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)(),
     __metadata("design:type", String)

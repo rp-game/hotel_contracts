@@ -111,5 +111,6 @@ export class ListArUnallocatedNatsRequest {
 
 export class GetArBookingOutstandingNatsRequest {
   @ApiProperty() tenantId: string;
+  @ApiProperty() hotelId: string;
   @ApiProperty() bookingId: string;
 }
