@@ -21,6 +21,8 @@ var ARTransactionType;
     ARTransactionType["PAYMENT"] = "PAYMENT";
     ARTransactionType["ADJUSTMENT"] = "ADJUSTMENT";
     ARTransactionType["WRITE_OFF"] = "WRITE_OFF";
+    /** BL-226: đảo trọn một khoản thu (ghi nợ lại, không tạo qua API ghi sổ thường) */
+    ARTransactionType["REVERSAL"] = "REVERSAL";
 })(ARTransactionType || (exports.ARTransactionType = ARTransactionType = {}));
 var ContractStatus;
 (function (ContractStatus) {

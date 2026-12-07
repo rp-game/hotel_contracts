@@ -18,6 +18,8 @@ export enum ARTransactionType {
   PAYMENT = 'PAYMENT',
   ADJUSTMENT = 'ADJUSTMENT',
   WRITE_OFF = 'WRITE_OFF',
+  /** BL-226: đảo trọn một khoản thu (ghi nợ lại, không tạo qua API ghi sổ thường) */
+  REVERSAL = 'REVERSAL',
 }
 
 export enum ContractStatus {

@@ -2,7 +2,7 @@
  * BL-226 — gạch công nợ B2B (bảng kê + phân bổ). Mọi request mang tenantId + hotelId (gateway đã kiểm quyền khách sạn).
  *
  * NATS patterns: ar-open-items.list, ar-statement.create|get|list|add-lines|remove-lines|issue|cancel,
- *                ar-payment.record, ar-allocation.create|void, ar-unallocated.list, ar-booking.outstanding
+ *                ar-payment.record, ar-payment.reverse, ar-allocation.create|void, ar-unallocated.list, ar-booking.outstanding
  */
 export type ArStatementStatus = 'DRAFT' | 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'CANCELLED';
 export declare class ArSettlementActor {
@@ -77,6 +77,13 @@ export declare class RecordArPaymentNatsRequest extends ArSettlementActor {
     /** Gắn bảng kê: mặc định phân bổ cũ nhất trước trong bảng kê; truyền items để chọn tay */
     statementId?: string;
     items?: ArAllocationItemNats[];
+}
+/** Đảo trọn một khoản thu: hủy mọi phân bổ của nó (nợ trả về) và ghi dòng sổ REVERSAL. */
+export declare class ReverseArPaymentNatsRequest extends ArSettlementActor {
+    paymentTxId: string;
+    reason: string;
+    /** Client sinh; gửi lại cùng khóa không đảo hai lần */
+    idempotencyKey: string;
 }
 export declare class CreateArAllocationNatsRequest extends ArSettlementActor {
     creditTxId: string;

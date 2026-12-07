@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetArBookingOutstandingNatsRequest = exports.ListArUnallocatedNatsRequest = exports.VoidArAllocationNatsRequest = exports.CreateArAllocationNatsRequest = exports.RecordArPaymentNatsRequest = exports.ArStatementActionNatsRequest = exports.ArStatementLinesNatsRequest = exports.ListArStatementsNatsRequest = exports.GetArStatementNatsRequest = exports.CreateArStatementNatsRequest = exports.ListArOpenItemsNatsRequest = exports.ArAllocationItemNats = exports.ArSettlementActor = void 0;
+exports.GetArBookingOutstandingNatsRequest = exports.ListArUnallocatedNatsRequest = exports.VoidArAllocationNatsRequest = exports.CreateArAllocationNatsRequest = exports.ReverseArPaymentNatsRequest = exports.RecordArPaymentNatsRequest = exports.ArStatementActionNatsRequest = exports.ArStatementLinesNatsRequest = exports.ListArStatementsNatsRequest = exports.GetArStatementNatsRequest = exports.CreateArStatementNatsRequest = exports.ListArOpenItemsNatsRequest = exports.ArAllocationItemNats = exports.ArSettlementActor = void 0;
 const swagger_1 = require("@nestjs/swagger");
 class ArSettlementActor {
     tenantId;
@@ -277,6 +277,26 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ type: [ArAllocationItemNats] }),
     __metadata("design:type", Array)
 ], RecordArPaymentNatsRequest.prototype, "items", void 0);
+/** Đảo trọn một khoản thu: hủy mọi phân bổ của nó (nợ trả về) và ghi dòng sổ REVERSAL. */
+class ReverseArPaymentNatsRequest extends ArSettlementActor {
+    paymentTxId;
+    reason;
+    /** Client sinh; gửi lại cùng khóa không đảo hai lần */
+    idempotencyKey;
+}
+exports.ReverseArPaymentNatsRequest = ReverseArPaymentNatsRequest;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ReverseArPaymentNatsRequest.prototype, "paymentTxId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ReverseArPaymentNatsRequest.prototype, "reason", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ReverseArPaymentNatsRequest.prototype, "idempotencyKey", void 0);
 class CreateArAllocationNatsRequest extends ArSettlementActor {
     creditTxId;
     statementId;
