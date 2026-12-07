@@ -187,9 +187,9 @@ export class HotelOperationSettingsDto {
   checkInDeviationThresholdMinutes?: number;
 
   @ApiPropertyOptional({
-    description: 'BL-226: cách gạch công nợ B2B của khách sạn. STATEMENT = theo bảng kê; BALANCE = theo số dư (tự phân bổ cũ nhất trước). Mặc định BALANCE khi chưa cấu hình.',
+    description: 'BL-226: cách gạch công nợ B2B của khách sạn. STATEMENT = theo bảng kê; BALANCE = theo số dư (tự phân bổ cũ nhất trước). Mặc định STATEMENT khi chưa cấu hình.',
     enum: ['STATEMENT', 'BALANCE'],
-    example: 'BALANCE',
+    example: 'STATEMENT',
   })
   @IsOptional()
   @IsIn(['STATEMENT', 'BALANCE'])

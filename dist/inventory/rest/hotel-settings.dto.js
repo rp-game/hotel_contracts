@@ -262,9 +262,9 @@ __decorate([
 ], HotelOperationSettingsDto.prototype, "checkInDeviationThresholdMinutes", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
-        description: 'BL-226: cách gạch công nợ B2B của khách sạn. STATEMENT = theo bảng kê; BALANCE = theo số dư (tự phân bổ cũ nhất trước). Mặc định BALANCE khi chưa cấu hình.',
+        description: 'BL-226: cách gạch công nợ B2B của khách sạn. STATEMENT = theo bảng kê; BALANCE = theo số dư (tự phân bổ cũ nhất trước). Mặc định STATEMENT khi chưa cấu hình.',
         enum: ['STATEMENT', 'BALANCE'],
-        example: 'BALANCE',
+        example: 'STATEMENT',
     }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsIn)(['STATEMENT', 'BALANCE']),
