@@ -1,7 +1,7 @@
 /**
  * BL-226 — gạch công nợ B2B (bảng kê + phân bổ). Mọi request mang tenantId + hotelId (gateway đã kiểm quyền khách sạn).
  *
- * NATS patterns: ar-open-items.list, ar-statement.create|get|list|add-lines|remove-lines|issue|cancel,
+ * NATS patterns: ar-open-items.list, ar-statement.create|get|list|add-lines|remove-lines|issue|cancel|note,
  *                ar-payment.record, ar-payment.reverse, ar-payment.list, ar-allocation.create|void, ar-unallocated.list, ar-booking.outstanding
  */
 export type ArStatementStatus = 'DRAFT' | 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'CANCELLED';
@@ -62,6 +62,11 @@ export declare class ArStatementActionNatsRequest extends ArSettlementActor {
     reason?: string;
     /** Khóa lạc quan: version bảng kê client đang xem */
     version?: number;
+}
+/** Sửa ghi chú bảng kê (chỉ khi còn nháp, ≤500 ký tự; trống/null = xóa ghi chú) */
+export declare class ArStatementNoteNatsRequest extends ArSettlementActor {
+    statementId: string;
+    note?: string | null;
 }
 export declare class RecordArPaymentNatsRequest extends ArSettlementActor {
     corporateAccountId: string;

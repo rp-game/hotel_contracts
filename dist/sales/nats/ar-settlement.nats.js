@@ -9,7 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetArBookingOutstandingNatsRequest = exports.ListArPaymentsNatsRequest = exports.ListArUnallocatedNatsRequest = exports.VoidArAllocationNatsRequest = exports.CreateArAllocationNatsRequest = exports.ReverseArPaymentNatsRequest = exports.RecordArPaymentNatsRequest = exports.ArStatementActionNatsRequest = exports.ArStatementLinesNatsRequest = exports.ListArStatementsNatsRequest = exports.GetArStatementNatsRequest = exports.CreateArStatementNatsRequest = exports.ListArOpenItemsNatsRequest = exports.ArAllocationItemNats = exports.ArSettlementActor = void 0;
+exports.GetArBookingOutstandingNatsRequest = exports.ListArPaymentsNatsRequest = exports.ListArUnallocatedNatsRequest = exports.VoidArAllocationNatsRequest = exports.CreateArAllocationNatsRequest = exports.ReverseArPaymentNatsRequest = exports.RecordArPaymentNatsRequest = exports.ArStatementNoteNatsRequest = exports.ArStatementActionNatsRequest = exports.ArStatementLinesNatsRequest = exports.ListArStatementsNatsRequest = exports.GetArStatementNatsRequest = exports.CreateArStatementNatsRequest = exports.ListArOpenItemsNatsRequest = exports.ArAllocationItemNats = exports.ArSettlementActor = void 0;
 const swagger_1 = require("@nestjs/swagger");
 class ArSettlementActor {
     tenantId;
@@ -225,6 +225,20 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     __metadata("design:type", Number)
 ], ArStatementActionNatsRequest.prototype, "version", void 0);
+/** Sửa ghi chú bảng kê (chỉ khi còn nháp, ≤500 ký tự; trống/null = xóa ghi chú) */
+class ArStatementNoteNatsRequest extends ArSettlementActor {
+    statementId;
+    note;
+}
+exports.ArStatementNoteNatsRequest = ArStatementNoteNatsRequest;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], ArStatementNoteNatsRequest.prototype, "statementId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", Object)
+], ArStatementNoteNatsRequest.prototype, "note", void 0);
 class RecordArPaymentNatsRequest extends ArSettlementActor {
     corporateAccountId;
     amount;

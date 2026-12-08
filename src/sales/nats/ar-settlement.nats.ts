@@ -3,7 +3,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 /**
  * BL-226 — gạch công nợ B2B (bảng kê + phân bổ). Mọi request mang tenantId + hotelId (gateway đã kiểm quyền khách sạn).
  *
- * NATS patterns: ar-open-items.list, ar-statement.create|get|list|add-lines|remove-lines|issue|cancel,
+ * NATS patterns: ar-open-items.list, ar-statement.create|get|list|add-lines|remove-lines|issue|cancel|note,
  *                ar-payment.record, ar-payment.reverse, ar-payment.list, ar-allocation.create|void, ar-unallocated.list, ar-booking.outstanding
  */
 
@@ -73,6 +73,12 @@ export class ArStatementActionNatsRequest extends ArSettlementActor {
   @ApiPropertyOptional() reason?: string;
   /** Khóa lạc quan: version bảng kê client đang xem */
   @ApiPropertyOptional() version?: number;
+}
+
+/** Sửa ghi chú bảng kê (chỉ khi còn nháp, ≤500 ký tự; trống/null = xóa ghi chú) */
+export class ArStatementNoteNatsRequest extends ArSettlementActor {
+  @ApiProperty() statementId: string;
+  @ApiPropertyOptional() note?: string | null;
 }
 
 export class RecordArPaymentNatsRequest extends ArSettlementActor {
