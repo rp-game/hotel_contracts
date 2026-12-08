@@ -38,6 +38,8 @@ export declare class FindARTransactionsNatsRequest {
 export declare class GetARSummaryNatsRequest {
     tenantId: string;
     corporateAccountId: string;
+    /** BL-238: lọc số dư/aging theo khách sạn; bỏ trống = toàn bộ công ty */
+    hotelId?: string;
 }
 export declare class GenerateARStatementNatsRequest {
     tenantId: string;

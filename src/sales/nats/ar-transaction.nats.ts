@@ -43,6 +43,8 @@ export class FindARTransactionsNatsRequest {
 export class GetARSummaryNatsRequest {
   @ApiProperty() tenantId: string;
   @ApiProperty() corporateAccountId: string;
+  /** BL-238: lọc số dư/aging theo khách sạn; bỏ trống = toàn bộ công ty */
+  @ApiPropertyOptional() hotelId?: string;
 }
 
 export class GenerateARStatementNatsRequest {
