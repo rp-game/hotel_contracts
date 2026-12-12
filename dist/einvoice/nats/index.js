@@ -1086,6 +1086,7 @@ class SaveProviderConfigNatsRequest {
     defaultVatRate;
     requireApproval;
     einvoiceCheckoutMode;
+    confirmSwitch;
 }
 exports.SaveProviderConfigNatsRequest = SaveProviderConfigNatsRequest;
 __decorate([
@@ -1156,9 +1157,14 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Checkout e-invoice mode', enum: enums_1.EInvoiceCheckoutMode, default: enums_1.EInvoiceCheckoutMode.ON_REQUEST }),
     __metadata("design:type", String)
 ], SaveProviderConfigNatsRequest.prototype, "einvoiceCheckoutMode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Xác nhận chuyển provider: khách sạn/chuỗi đã có cấu hình active của provider KHÁC thì tắt cấu hình cũ (giữ lại) và bật cấu hình này', default: false }),
+    __metadata("design:type", Boolean)
+], SaveProviderConfigNatsRequest.prototype, "confirmSwitch", void 0);
 class GetProviderConfigNatsRequest {
     tenantId;
     hotelId;
+    providerType;
 }
 exports.GetProviderConfigNatsRequest = GetProviderConfigNatsRequest;
 __decorate([
@@ -1169,9 +1175,14 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Hotel ID' }),
     __metadata("design:type", String)
 ], GetProviderConfigNatsRequest.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Provider type; omit = cấu hình đang active', enum: enums_1.ProviderType }),
+    __metadata("design:type", String)
+], GetProviderConfigNatsRequest.prototype, "providerType", void 0);
 class GetProviderConfigStatusNatsRequest {
     tenantId;
     hotelId;
+    providerType;
 }
 exports.GetProviderConfigStatusNatsRequest = GetProviderConfigStatusNatsRequest;
 __decorate([
@@ -1182,10 +1193,15 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Hotel ID' }),
     __metadata("design:type", String)
 ], GetProviderConfigStatusNatsRequest.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Provider type; omit = cấu hình đang active', enum: enums_1.ProviderType }),
+    __metadata("design:type", String)
+], GetProviderConfigStatusNatsRequest.prototype, "providerType", void 0);
 class DeleteProviderConfigNatsRequest {
     tenantId;
     hotelId;
     scope;
+    providerType;
 }
 exports.DeleteProviderConfigNatsRequest = DeleteProviderConfigNatsRequest;
 __decorate([
@@ -1200,6 +1216,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Scope: "chain" to delete the chain-level config' }),
     __metadata("design:type", String)
 ], DeleteProviderConfigNatsRequest.prototype, "scope", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Provider type; omit = cấu hình đang active', enum: enums_1.ProviderType }),
+    __metadata("design:type", String)
+], DeleteProviderConfigNatsRequest.prototype, "providerType", void 0);
 class ProviderConfigStatusData {
     source;
     config;

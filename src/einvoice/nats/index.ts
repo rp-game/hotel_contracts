@@ -718,6 +718,9 @@ export class SaveProviderConfigNatsRequest {
 
   @ApiPropertyOptional({ description: 'Checkout e-invoice mode', enum: EInvoiceCheckoutMode, default: EInvoiceCheckoutMode.ON_REQUEST })
   einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+
+  @ApiPropertyOptional({ description: 'Xác nhận chuyển provider: khách sạn/chuỗi đã có cấu hình active của provider KHÁC thì tắt cấu hình cũ (giữ lại) và bật cấu hình này', default: false })
+  confirmSwitch?: boolean;
 }
 
 export class GetProviderConfigNatsRequest {
@@ -726,6 +729,9 @@ export class GetProviderConfigNatsRequest {
 
   @ApiProperty({ description: 'Hotel ID' })
   hotelId: string;
+
+  @ApiPropertyOptional({ description: 'Provider type; omit = cấu hình đang active', enum: ProviderType })
+  providerType?: ProviderType;
 }
 
 export class GetProviderConfigStatusNatsRequest {
@@ -734,6 +740,9 @@ export class GetProviderConfigStatusNatsRequest {
 
   @ApiProperty({ description: 'Hotel ID' })
   hotelId: string;
+
+  @ApiPropertyOptional({ description: 'Provider type; omit = cấu hình đang active', enum: ProviderType })
+  providerType?: ProviderType;
 }
 
 export class DeleteProviderConfigNatsRequest {
@@ -745,6 +754,9 @@ export class DeleteProviderConfigNatsRequest {
 
   @ApiPropertyOptional({ description: 'Scope: "chain" to delete the chain-level config' })
   scope?: 'chain';
+
+  @ApiPropertyOptional({ description: 'Provider type; omit = cấu hình đang active', enum: ProviderType })
+  providerType?: ProviderType;
 }
 
 export class ProviderConfigStatusData {

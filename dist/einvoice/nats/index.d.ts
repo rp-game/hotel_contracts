@@ -293,19 +293,23 @@ export declare class SaveProviderConfigNatsRequest {
     defaultVatRate?: number;
     requireApproval?: boolean;
     einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+    confirmSwitch?: boolean;
 }
 export declare class GetProviderConfigNatsRequest {
     tenantId: string;
     hotelId: string;
+    providerType?: ProviderType;
 }
 export declare class GetProviderConfigStatusNatsRequest {
     tenantId: string;
     hotelId: string;
+    providerType?: ProviderType;
 }
 export declare class DeleteProviderConfigNatsRequest {
     tenantId: string;
     hotelId?: string;
     scope?: 'chain';
+    providerType?: ProviderType;
 }
 export declare class ProviderConfigStatusData {
     source: 'HOTEL' | 'CHAIN' | 'NONE';

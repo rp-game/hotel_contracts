@@ -345,6 +345,11 @@ export class SaveProviderConfigDto {
   @IsOptional()
   @IsEnum(EInvoiceCheckoutMode)
   einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+
+  @ApiPropertyOptional({ description: 'Xác nhận chuyển provider: khách sạn/chuỗi đã có cấu hình active của provider KHÁC thì tắt cấu hình cũ (giữ lại) và bật cấu hình này', default: false })
+  @IsOptional()
+  @IsBoolean()
+  confirmSwitch?: boolean;
 }
 
 export class CancelEInvoiceBodyDto {
