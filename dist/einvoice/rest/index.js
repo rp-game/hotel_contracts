@@ -401,6 +401,8 @@ class SaveProviderConfigDto {
     username;
     password;
     serialCert;
+    appId;
+    signType;
     taxCode;
     companyName;
     companyAddress;
@@ -446,6 +448,19 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], SaveProviderConfigDto.prototype, "serialCert", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: AppID (bắt buộc với provider MISA)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], SaveProviderConfigDto.prototype, "appId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: kiểu ký (2 = HSM, 5 = hóa đơn máy tính tiền, không ký). Mặc định 2' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.IsIn)([2, 5]),
+    __metadata("design:type", Number)
+], SaveProviderConfigDto.prototype, "signType", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Tax code (MST)' }),
     (0, class_validator_1.IsString)(),

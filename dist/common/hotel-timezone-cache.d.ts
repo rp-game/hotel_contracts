@@ -17,6 +17,10 @@ export declare class HotelTimezoneCache {
      */
     getTimezone(hotelId: string): Promise<string>;
     /**
+     * Như getTimezone nhưng trả null khi không lấy được (không rơi về mặc định) để caller tự cảnh báo.
+     */
+    getTimezoneOrNull(hotelId: string): Promise<string | null>;
+    /**
      * Invalidate cache for a specific hotel.
      * Called when receiving 'hotel.timezone.changed' NATS event.
      */

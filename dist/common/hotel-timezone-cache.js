@@ -44,6 +44,28 @@ class HotelTimezoneCache {
         return entry?.timezone || DEFAULT_TIMEZONE;
     }
     /**
+     * Như getTimezone nhưng trả null khi không lấy được (không rơi về mặc định) để caller tự cảnh báo.
+     */
+    async getTimezoneOrNull(hotelId) {
+        const entry = this.cache.get(hotelId);
+        if (entry && Date.now() - entry.cachedAt < CACHE_TTL_MS) {
+            return entry.timezone;
+        }
+        if (this.fetchFn) {
+            try {
+                const tz = await this.fetchFn(hotelId);
+                if (tz) {
+                    this.cache.set(hotelId, { timezone: tz, cachedAt: Date.now() });
+                    return tz;
+                }
+            }
+            catch (error) {
+                this.logger.warn(`Failed to fetch timezone for hotel ${hotelId}: ${error.message}`);
+            }
+        }
+        return entry?.timezone ?? null;
+    }
+    /**
      * Invalidate cache for a specific hotel.
      * Called when receiving 'hotel.timezone.changed' NATS event.
      */

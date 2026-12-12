@@ -71,6 +71,8 @@ export declare class SaveProviderConfigDto {
     username: string;
     password?: string;
     serialCert?: string;
+    appId?: string;
+    signType?: number;
     taxCode: string;
     companyName: string;
     companyAddress: string;

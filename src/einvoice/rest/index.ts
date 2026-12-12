@@ -4,7 +4,7 @@
  */
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsOptional, IsEnum, IsArray, ValidateNested, IsNumber, Min, IsDateString, IsBoolean } from 'class-validator';
+import { IsString, IsOptional, IsEnum, IsArray, ValidateNested, IsNumber, Min, IsDateString, IsBoolean, IsInt, IsIn } from 'class-validator';
 import { Type } from 'class-transformer';
 import { EInvoiceStatus, CustomerType, InvoicePaymentMethod, ProviderType, EInvoiceCheckoutMode } from '../enums';
 
@@ -305,6 +305,17 @@ export class SaveProviderConfigDto {
   @IsOptional()
   @IsString()
   serialCert?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: AppID (bắt buộc với provider MISA)' })
+  @IsOptional()
+  @IsString()
+  appId?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: kiểu ký (2 = HSM, 5 = hóa đơn máy tính tiền, không ký). Mặc định 2' })
+  @IsOptional()
+  @IsInt()
+  @IsIn([2, 5])
+  signType?: number;
 
   @ApiProperty({ description: 'Tax code (MST)' })
   @IsString()

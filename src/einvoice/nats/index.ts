@@ -692,6 +692,12 @@ export class SaveProviderConfigNatsRequest {
   @ApiPropertyOptional({ description: 'HSM serial cert' })
   serialCert?: string;
 
+  @ApiPropertyOptional({ description: 'MISA: AppID' })
+  appId?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: kiểu ký (2 = HSM, 5 = không ký)' })
+  signType?: number;
+
   @ApiProperty({ description: 'Tax code (MST)' })
   taxCode: string;
 

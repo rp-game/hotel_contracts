@@ -284,6 +284,8 @@ export declare class SaveProviderConfigNatsRequest {
     username: string;
     password?: string;
     serialCert?: string;
+    appId?: string;
+    signType?: number;
     taxCode: string;
     companyName: string;
     companyAddress: string;

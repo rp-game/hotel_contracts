@@ -11,6 +11,10 @@ export interface ProviderInvoiceResult {
     taxOfCode?: string;
     taxAuthorityCode?: string;
     digitalSignatureSerial?: string;
+    /** MISA: TransactionID do provider cấp. */
+    transactionId?: string;
+    /** MISA: ngày hóa đơn (yyyy-MM-dd) đã gửi provider, ghi vào history. */
+    invoiceDate?: string;
     errorCode?: string;
     errorMessage?: string;
     rawResponse?: any;
