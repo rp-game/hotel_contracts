@@ -111,7 +111,8 @@ export declare class ProviderConfigData {
     apiUrl: string;
     username: string;
     serialCert?: string;
-    appId?: string;
+    clientId?: string;
+    deviceId?: string;
     signType?: number;
     taxCode: string;
     companyName: string;
@@ -286,7 +287,9 @@ export declare class SaveProviderConfigNatsRequest {
     username: string;
     password?: string;
     serialCert?: string;
-    appId?: string;
+    clientId?: string;
+    clientSecret?: string;
+    deviceId?: string;
     signType?: number;
     taxCode: string;
     companyName: string;

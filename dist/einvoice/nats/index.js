@@ -403,7 +403,8 @@ class ProviderConfigData {
     apiUrl;
     username;
     serialCert;
-    appId;
+    clientId;
+    deviceId;
     signType;
     taxCode;
     companyName;
@@ -449,9 +450,13 @@ __decorate([
     __metadata("design:type", String)
 ], ProviderConfigData.prototype, "serialCert", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: AppID' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Client ID' }),
     __metadata("design:type", String)
-], ProviderConfigData.prototype, "appId", void 0);
+], ProviderConfigData.prototype, "clientId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Device ID đã xác thực 2FA' }),
+    __metadata("design:type", String)
+], ProviderConfigData.prototype, "deviceId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: kiểu ký (2 = HSM, 5 = không ký)' }),
     __metadata("design:type", Number)
@@ -1087,7 +1092,9 @@ class SaveProviderConfigNatsRequest {
     username;
     password;
     serialCert;
-    appId;
+    clientId;
+    clientSecret;
+    deviceId;
     signType;
     taxCode;
     companyName;
@@ -1134,9 +1141,17 @@ __decorate([
     __metadata("design:type", String)
 ], SaveProviderConfigNatsRequest.prototype, "serialCert", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: AppID' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Client ID' }),
     __metadata("design:type", String)
-], SaveProviderConfigNatsRequest.prototype, "appId", void 0);
+], SaveProviderConfigNatsRequest.prototype, "clientId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Client Secret' }),
+    __metadata("design:type", String)
+], SaveProviderConfigNatsRequest.prototype, "clientSecret", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Device ID đã xác thực 2FA' }),
+    __metadata("design:type", String)
+], SaveProviderConfigNatsRequest.prototype, "deviceId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: kiểu ký (2 = HSM, 5 = không ký)' }),
     __metadata("design:type", Number)

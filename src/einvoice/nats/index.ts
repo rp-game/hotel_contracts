@@ -270,8 +270,11 @@ export class ProviderConfigData {
   @ApiPropertyOptional({ description: 'HSM serial cert' })
   serialCert?: string;
 
-  @ApiPropertyOptional({ description: 'MISA: AppID' })
-  appId?: string;
+  @ApiPropertyOptional({ description: 'MISA: Client ID' })
+  clientId?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: Device ID đã xác thực 2FA' })
+  deviceId?: string;
 
   @ApiPropertyOptional({ description: 'MISA: kiểu ký (2 = HSM, 5 = không ký)' })
   signType?: number;
@@ -698,8 +701,14 @@ export class SaveProviderConfigNatsRequest {
   @ApiPropertyOptional({ description: 'HSM serial cert' })
   serialCert?: string;
 
-  @ApiPropertyOptional({ description: 'MISA: AppID' })
-  appId?: string;
+  @ApiPropertyOptional({ description: 'MISA: Client ID' })
+  clientId?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: Client Secret' })
+  clientSecret?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: Device ID đã xác thực 2FA' })
+  deviceId?: string;
 
   @ApiPropertyOptional({ description: 'MISA: kiểu ký (2 = HSM, 5 = không ký)' })
   signType?: number;

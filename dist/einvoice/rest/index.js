@@ -401,7 +401,9 @@ class SaveProviderConfigDto {
     username;
     password;
     serialCert;
-    appId;
+    clientId;
+    clientSecret;
+    deviceId;
     signType;
     taxCode;
     companyName;
@@ -449,11 +451,23 @@ __decorate([
     __metadata("design:type", String)
 ], SaveProviderConfigDto.prototype, "serialCert", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: AppID (bắt buộc với provider MISA)' }),
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Client ID của ứng dụng trên cổng developer (bắt buộc với provider MISA)' }),
     (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
-], SaveProviderConfigDto.prototype, "appId", void 0);
+], SaveProviderConfigDto.prototype, "clientId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Client Secret (bỏ trống khi sửa để giữ giá trị cũ)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], SaveProviderConfigDto.prototype, "clientSecret", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: Device ID đã xác thực 2FA (tùy chọn)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], SaveProviderConfigDto.prototype, "deviceId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: kiểu ký (2 = HSM, 5 = hóa đơn máy tính tiền, không ký). Mặc định 2' }),
     (0, class_validator_1.IsOptional)(),

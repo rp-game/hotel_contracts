@@ -306,10 +306,20 @@ export class SaveProviderConfigDto {
   @IsString()
   serialCert?: string;
 
-  @ApiPropertyOptional({ description: 'MISA: AppID (bắt buộc với provider MISA)' })
+  @ApiPropertyOptional({ description: 'MISA: Client ID của ứng dụng trên cổng developer (bắt buộc với provider MISA)' })
   @IsOptional()
   @IsString()
-  appId?: string;
+  clientId?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: Client Secret (bỏ trống khi sửa để giữ giá trị cũ)' })
+  @IsOptional()
+  @IsString()
+  clientSecret?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: Device ID đã xác thực 2FA (tùy chọn)' })
+  @IsOptional()
+  @IsString()
+  deviceId?: string;
 
   @ApiPropertyOptional({ description: 'MISA: kiểu ký (2 = HSM, 5 = hóa đơn máy tính tiền, không ký). Mặc định 2' })
   @IsOptional()
