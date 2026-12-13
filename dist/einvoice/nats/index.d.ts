@@ -136,6 +136,7 @@ export declare const EINVOICE_PATTERNS: {
     readonly GET_PDF: "einvoice.get_pdf";
     readonly GET_HTML: "einvoice.get_html";
     readonly PREVIEW_LINK: "einvoice.preview_link";
+    readonly SYNC_STATUS: "einvoice.sync_status";
     readonly GET_XML: "einvoice.get_xml";
     readonly PROVIDER_CONFIG_SAVE: "einvoice.provider_config.save";
     readonly PROVIDER_CONFIG_GET: "einvoice.provider_config.get";
@@ -274,6 +275,14 @@ export declare class GetEInvoiceHtmlNatsRequest {
     hotelId: string;
     id: string;
 }
+/** Đồng bộ trạng thái hóa đơn từ nhà cung cấp (MISA: hủy tay trên cổng, bị thay thế/điều chỉnh, số/mã CQT). */
+export declare class SyncEInvoiceStatusNatsRequest {
+    tenantId: string;
+    hotelId: string;
+    id: string;
+    userId?: string;
+    userName?: string;
+}
 /** Xem trước hóa đơn NHÁP trên nhà cung cấp (MISA: link sống 5 phút). */
 export declare class PreviewEInvoiceNatsRequest {
     tenantId: string;
@@ -346,6 +355,7 @@ export declare class AdjustEInvoiceNatsRequest {
     hotelId: string;
     reason: string;
     items?: EInvoiceItemInput[];
+    adjustReplaceReasonCode?: number;
     userId?: string;
     userName?: string;
 }
@@ -355,6 +365,7 @@ export declare class ReplaceEInvoiceNatsRequest {
     hotelId: string;
     reason: string;
     items?: EInvoiceItemInput[];
+    adjustReplaceReasonCode?: number;
     customerName?: string;
     customerTaxCode?: string;
     customerAddress?: string;
@@ -377,6 +388,7 @@ export type GetEInvoicePdfNatsResponse = NatsResponse<{
 export type GetEInvoiceHtmlNatsResponse = NatsResponse<{
     html: string;
 }>;
+export type SyncEInvoiceStatusNatsResponse = NatsResponse<EInvoiceData>;
 export type PreviewEInvoiceNatsResponse = NatsResponse<{
     url: string;
 }>;

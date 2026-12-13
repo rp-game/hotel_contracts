@@ -4,7 +4,7 @@
  */
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsOptional, IsEnum, IsArray, ValidateNested, IsNumber, Min, IsDateString, IsBoolean, IsInt, IsIn } from 'class-validator';
+import { IsString, IsOptional, IsEnum, IsArray, ValidateNested, IsNumber, Min, IsDateString, IsBoolean, IsInt, IsIn, Max } from 'class-validator';
 import { Type } from 'class-transformer';
 import { EInvoiceStatus, CustomerType, InvoicePaymentMethod, ProviderType, EInvoiceCheckoutMode } from '../enums';
 
@@ -390,6 +390,13 @@ export class AdjustEInvoiceBodyDto {
   @ValidateNested({ each: true })
   @Type(() => CreateEInvoiceItemDto)
   items?: CreateEInvoiceItemDto[];
+
+  @ApiPropertyOptional({ description: 'MISA: mã lý do điều chỉnh/thay thế (1-14, mặc định 13 = hóa đơn lập sai theo Điều 10 TT 91)' })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(14)
+  adjustReplaceReasonCode?: number;
 }
 
 export class ReplaceEInvoiceBodyDto {
@@ -408,6 +415,14 @@ export class ReplaceEInvoiceBodyDto {
   @IsOptional()
   @IsString()
   customerName?: string;
+
+  @ApiPropertyOptional({ description: 'MISA: mã lý do điều chỉnh/thay thế (1-14, mặc định 13 = hóa đơn lập sai theo Điều 10 TT 91)' })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(14)
+  adjustReplaceReasonCode?: number;
+
 
   @ApiPropertyOptional({ description: 'Override customer tax code' })
   @IsOptional()

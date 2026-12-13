@@ -323,6 +323,7 @@ export const EINVOICE_PATTERNS = {
   GET_PDF: 'einvoice.get_pdf',
   GET_HTML: 'einvoice.get_html',
   PREVIEW_LINK: 'einvoice.preview_link',
+  SYNC_STATUS: 'einvoice.sync_status',
   GET_XML: 'einvoice.get_xml',
   PROVIDER_CONFIG_SAVE: 'einvoice.provider_config.save',
   PROVIDER_CONFIG_GET: 'einvoice.provider_config.get',
@@ -666,6 +667,24 @@ export class GetEInvoiceHtmlNatsRequest {
   id: string;
 }
 
+/** Đồng bộ trạng thái hóa đơn từ nhà cung cấp (MISA: hủy tay trên cổng, bị thay thế/điều chỉnh, số/mã CQT). */
+export class SyncEInvoiceStatusNatsRequest {
+  @ApiProperty({ description: 'Tenant ID' })
+  tenantId: string;
+
+  @ApiProperty({ description: 'Hotel ID' })
+  hotelId: string;
+
+  @ApiProperty({ description: 'E-Invoice ID' })
+  id: string;
+
+  @ApiPropertyOptional({ description: 'User ID' })
+  userId?: string;
+
+  @ApiPropertyOptional({ description: 'User name' })
+  userName?: string;
+}
+
 /** Xem trước hóa đơn NHÁP trên nhà cung cấp (MISA: link sống 5 phút). */
 export class PreviewEInvoiceNatsRequest {
   @ApiProperty({ description: 'Tenant ID' })
@@ -850,6 +869,9 @@ export class AdjustEInvoiceNatsRequest {
   @ApiPropertyOptional({ description: 'Adjusted items (if changing line items)', type: [EInvoiceItemInput] })
   items?: EInvoiceItemInput[];
 
+  @ApiPropertyOptional({ description: 'MISA: mã lý do điều chỉnh/thay thế (1-14)' })
+  adjustReplaceReasonCode?: number;
+
   @ApiPropertyOptional({ description: 'User ID' })
   userId?: string;
 
@@ -872,6 +894,9 @@ export class ReplaceEInvoiceNatsRequest {
 
   @ApiPropertyOptional({ description: 'Replacement items (if changing line items)', type: [EInvoiceItemInput] })
   items?: EInvoiceItemInput[];
+
+  @ApiPropertyOptional({ description: 'MISA: mã lý do điều chỉnh/thay thế (1-14)' })
+  adjustReplaceReasonCode?: number;
 
   @ApiPropertyOptional({ description: 'Override customer info' })
   customerName?: string;
@@ -903,6 +928,7 @@ export type FindEInvoiceNatsResponse = NatsResponse<EInvoiceData>;
 export type FindEInvoiceByFolioNatsResponse = NatsResponse<EInvoiceSummary | null>;
 export type GetEInvoicePdfNatsResponse = NatsResponse<{ pdf: string }>; // base64
 export type GetEInvoiceHtmlNatsResponse = NatsResponse<{ html: string }>;
+export type SyncEInvoiceStatusNatsResponse = NatsResponse<EInvoiceData>;
 export type PreviewEInvoiceNatsResponse = NatsResponse<{ url: string }>;
 export type SaveProviderConfigNatsResponse = NatsResponse<ProviderConfigData>;
 export type GetProviderConfigNatsResponse = NatsResponse<ProviderConfigData>;

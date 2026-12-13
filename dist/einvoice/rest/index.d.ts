@@ -92,11 +92,13 @@ export declare class CancelEInvoiceBodyDto {
 export declare class AdjustEInvoiceBodyDto {
     reason: string;
     items?: CreateEInvoiceItemDto[];
+    adjustReplaceReasonCode?: number;
 }
 export declare class ReplaceEInvoiceBodyDto {
     reason: string;
     items?: CreateEInvoiceItemDto[];
     customerName?: string;
+    adjustReplaceReasonCode?: number;
     customerTaxCode?: string;
     customerAddress?: string;
 }

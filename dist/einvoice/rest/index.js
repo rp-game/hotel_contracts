@@ -542,6 +542,7 @@ __decorate([
 class AdjustEInvoiceBodyDto {
     reason;
     items;
+    adjustReplaceReasonCode;
 }
 exports.AdjustEInvoiceBodyDto = AdjustEInvoiceBodyDto;
 __decorate([
@@ -557,10 +558,19 @@ __decorate([
     (0, class_transformer_1.Type)(() => CreateEInvoiceItemDto),
     __metadata("design:type", Array)
 ], AdjustEInvoiceBodyDto.prototype, "items", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: mã lý do điều chỉnh/thay thế (1-14, mặc định 13 = hóa đơn lập sai theo Điều 10 TT 91)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.Max)(14),
+    __metadata("design:type", Number)
+], AdjustEInvoiceBodyDto.prototype, "adjustReplaceReasonCode", void 0);
 class ReplaceEInvoiceBodyDto {
     reason;
     items;
     customerName;
+    adjustReplaceReasonCode;
     customerTaxCode;
     customerAddress;
 }
@@ -584,6 +594,14 @@ __decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], ReplaceEInvoiceBodyDto.prototype, "customerName", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: mã lý do điều chỉnh/thay thế (1-14, mặc định 13 = hóa đơn lập sai theo Điều 10 TT 91)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsInt)(),
+    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.Max)(14),
+    __metadata("design:type", Number)
+], ReplaceEInvoiceBodyDto.prototype, "adjustReplaceReasonCode", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Override customer tax code' }),
     (0, class_validator_1.IsOptional)(),
