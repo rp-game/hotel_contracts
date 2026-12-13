@@ -1260,6 +1260,7 @@ class ProviderConfigStatusData {
     config;
     chainConfig;
     hasOwnConfig;
+    supportedProviders;
 }
 exports.ProviderConfigStatusData = ProviderConfigStatusData;
 __decorate([
@@ -1278,6 +1279,10 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Whether hotel has its own config override' }),
     __metadata("design:type", Boolean)
 ], ProviderConfigStatusData.prototype, "hasOwnConfig", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Provider đang được bật trên môi trường này (vd MISA tắt trên prod bằng cờ môi trường)', type: [String] }),
+    __metadata("design:type", Array)
+], ProviderConfigStatusData.prototype, "supportedProviders", void 0);
 // ============================================================================
 // CANCEL / ADJUST / REPLACE REQUEST TYPES
 // ============================================================================

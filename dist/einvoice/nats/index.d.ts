@@ -323,6 +323,7 @@ export declare class ProviderConfigStatusData {
     config?: ProviderConfigData | null;
     chainConfig?: ProviderConfigData | null;
     hasOwnConfig: boolean;
+    supportedProviders?: string[];
 }
 export declare class CancelEInvoiceNatsRequest {
     id: string;

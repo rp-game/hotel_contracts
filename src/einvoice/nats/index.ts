@@ -792,6 +792,9 @@ export class ProviderConfigStatusData {
 
   @ApiProperty({ description: 'Whether hotel has its own config override' })
   hasOwnConfig: boolean;
+
+  @ApiPropertyOptional({ description: 'Provider đang được bật trên môi trường này (vd MISA tắt trên prod bằng cờ môi trường)', type: [String] })
+  supportedProviders?: string[];
 }
 
 // ============================================================================
