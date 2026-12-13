@@ -403,6 +403,8 @@ class ProviderConfigData {
     apiUrl;
     username;
     serialCert;
+    appId;
+    signType;
     taxCode;
     companyName;
     companyAddress;
@@ -446,6 +448,14 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'HSM serial cert' }),
     __metadata("design:type", String)
 ], ProviderConfigData.prototype, "serialCert", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: AppID' }),
+    __metadata("design:type", String)
+], ProviderConfigData.prototype, "appId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'MISA: kiểu ký (2 = HSM, 5 = không ký)' }),
+    __metadata("design:type", Number)
+], ProviderConfigData.prototype, "signType", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Tax code (MST)' }),
     __metadata("design:type", String)

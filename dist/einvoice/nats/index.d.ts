@@ -111,6 +111,8 @@ export declare class ProviderConfigData {
     apiUrl: string;
     username: string;
     serialCert?: string;
+    appId?: string;
+    signType?: number;
     taxCode: string;
     companyName: string;
     companyAddress: string;
