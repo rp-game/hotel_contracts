@@ -27,7 +27,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ReplaceEInvoiceNatsRequest = exports.AdjustEInvoiceNatsRequest = exports.CancelEInvoiceNatsRequest = exports.ProviderConfigStatusData = exports.DeleteProviderConfigNatsRequest = exports.GetProviderConfigStatusNatsRequest = exports.GetProviderConfigNatsRequest = exports.SaveProviderConfigNatsRequest = exports.GetEInvoiceXmlNatsRequest = exports.GetEInvoiceHtmlNatsRequest = exports.GetEInvoicePdfNatsRequest = exports.FindEInvoiceNatsRequest = exports.FindEInvoicesNatsRequest = exports.RejectEInvoiceNatsRequest = exports.ApproveEInvoiceNatsRequest = exports.SubmitApprovalNatsRequest = exports.DeleteEInvoiceNatsRequest = exports.IssueEInvoiceNatsRequest = exports.UpdateEInvoiceNatsRequest = exports.CreateEInvoiceFromInvoiceNatsRequest = exports.FindEInvoiceByFolioNatsRequest = exports.CreateEInvoiceNatsRequest = exports.EINVOICE_PATTERNS = exports.ProviderConfigData = exports.EInvoiceSummary = exports.EInvoiceData = exports.EInvoiceHistoryData = exports.EInvoiceItemData = exports.EInvoiceItemInput = void 0;
+exports.ReplaceEInvoiceNatsRequest = exports.AdjustEInvoiceNatsRequest = exports.CancelEInvoiceNatsRequest = exports.ProviderConfigStatusData = exports.DeleteProviderConfigNatsRequest = exports.GetProviderConfigStatusNatsRequest = exports.GetProviderConfigNatsRequest = exports.SaveProviderConfigNatsRequest = exports.GetEInvoiceXmlNatsRequest = exports.PreviewEInvoiceNatsRequest = exports.GetEInvoiceHtmlNatsRequest = exports.GetEInvoicePdfNatsRequest = exports.FindEInvoiceNatsRequest = exports.FindEInvoicesNatsRequest = exports.RejectEInvoiceNatsRequest = exports.ApproveEInvoiceNatsRequest = exports.SubmitApprovalNatsRequest = exports.DeleteEInvoiceNatsRequest = exports.IssueEInvoiceNatsRequest = exports.UpdateEInvoiceNatsRequest = exports.CreateEInvoiceFromInvoiceNatsRequest = exports.FindEInvoiceByFolioNatsRequest = exports.CreateEInvoiceNatsRequest = exports.EINVOICE_PATTERNS = exports.ProviderConfigData = exports.EInvoiceSummary = exports.EInvoiceData = exports.EInvoiceHistoryData = exports.EInvoiceItemData = exports.EInvoiceItemInput = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const enums_1 = require("../enums");
 // ============================================================================
@@ -511,6 +511,7 @@ exports.EINVOICE_PATTERNS = {
     FIND_BY_FOLIO: 'einvoice.find_by_folio',
     GET_PDF: 'einvoice.get_pdf',
     GET_HTML: 'einvoice.get_html',
+    PREVIEW_LINK: 'einvoice.preview_link',
     GET_XML: 'einvoice.get_xml',
     PROVIDER_CONFIG_SAVE: 'einvoice.provider_config.save',
     PROVIDER_CONFIG_GET: 'einvoice.provider_config.get',
@@ -1065,6 +1066,25 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'E-Invoice ID' }),
     __metadata("design:type", String)
 ], GetEInvoiceHtmlNatsRequest.prototype, "id", void 0);
+/** Xem trước hóa đơn NHÁP trên nhà cung cấp (MISA: link sống 5 phút). */
+class PreviewEInvoiceNatsRequest {
+    tenantId;
+    hotelId;
+    id;
+}
+exports.PreviewEInvoiceNatsRequest = PreviewEInvoiceNatsRequest;
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Tenant ID' }),
+    __metadata("design:type", String)
+], PreviewEInvoiceNatsRequest.prototype, "tenantId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Hotel ID' }),
+    __metadata("design:type", String)
+], PreviewEInvoiceNatsRequest.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'E-Invoice ID' }),
+    __metadata("design:type", String)
+], PreviewEInvoiceNatsRequest.prototype, "id", void 0);
 class GetEInvoiceXmlNatsRequest {
     tenantId;
     hotelId;

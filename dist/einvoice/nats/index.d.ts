@@ -135,6 +135,7 @@ export declare const EINVOICE_PATTERNS: {
     readonly FIND_BY_FOLIO: "einvoice.find_by_folio";
     readonly GET_PDF: "einvoice.get_pdf";
     readonly GET_HTML: "einvoice.get_html";
+    readonly PREVIEW_LINK: "einvoice.preview_link";
     readonly GET_XML: "einvoice.get_xml";
     readonly PROVIDER_CONFIG_SAVE: "einvoice.provider_config.save";
     readonly PROVIDER_CONFIG_GET: "einvoice.provider_config.get";
@@ -273,6 +274,12 @@ export declare class GetEInvoiceHtmlNatsRequest {
     hotelId: string;
     id: string;
 }
+/** Xem trước hóa đơn NHÁP trên nhà cung cấp (MISA: link sống 5 phút). */
+export declare class PreviewEInvoiceNatsRequest {
+    tenantId: string;
+    hotelId: string;
+    id: string;
+}
 export declare class GetEInvoiceXmlNatsRequest {
     tenantId: string;
     hotelId: string;
@@ -369,6 +376,9 @@ export type GetEInvoicePdfNatsResponse = NatsResponse<{
 }>;
 export type GetEInvoiceHtmlNatsResponse = NatsResponse<{
     html: string;
+}>;
+export type PreviewEInvoiceNatsResponse = NatsResponse<{
+    url: string;
 }>;
 export type SaveProviderConfigNatsResponse = NatsResponse<ProviderConfigData>;
 export type GetProviderConfigNatsResponse = NatsResponse<ProviderConfigData>;

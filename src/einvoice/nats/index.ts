@@ -322,6 +322,7 @@ export const EINVOICE_PATTERNS = {
   FIND_BY_FOLIO: 'einvoice.find_by_folio',
   GET_PDF: 'einvoice.get_pdf',
   GET_HTML: 'einvoice.get_html',
+  PREVIEW_LINK: 'einvoice.preview_link',
   GET_XML: 'einvoice.get_xml',
   PROVIDER_CONFIG_SAVE: 'einvoice.provider_config.save',
   PROVIDER_CONFIG_GET: 'einvoice.provider_config.get',
@@ -665,6 +666,18 @@ export class GetEInvoiceHtmlNatsRequest {
   id: string;
 }
 
+/** Xem trước hóa đơn NHÁP trên nhà cung cấp (MISA: link sống 5 phút). */
+export class PreviewEInvoiceNatsRequest {
+  @ApiProperty({ description: 'Tenant ID' })
+  tenantId: string;
+
+  @ApiProperty({ description: 'Hotel ID' })
+  hotelId: string;
+
+  @ApiProperty({ description: 'E-Invoice ID' })
+  id: string;
+}
+
 export class GetEInvoiceXmlNatsRequest {
   @ApiProperty({ description: 'Tenant ID' })
   tenantId: string;
@@ -890,6 +903,7 @@ export type FindEInvoiceNatsResponse = NatsResponse<EInvoiceData>;
 export type FindEInvoiceByFolioNatsResponse = NatsResponse<EInvoiceSummary | null>;
 export type GetEInvoicePdfNatsResponse = NatsResponse<{ pdf: string }>; // base64
 export type GetEInvoiceHtmlNatsResponse = NatsResponse<{ html: string }>;
+export type PreviewEInvoiceNatsResponse = NatsResponse<{ url: string }>;
 export type SaveProviderConfigNatsResponse = NatsResponse<ProviderConfigData>;
 export type GetProviderConfigNatsResponse = NatsResponse<ProviderConfigData>;
 export type GetProviderConfigStatusNatsResponse = NatsResponse<ProviderConfigStatusData>;
