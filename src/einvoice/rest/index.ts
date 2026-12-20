@@ -4,7 +4,7 @@
  */
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsOptional, IsEnum, IsArray, ValidateNested, IsNumber, Min, IsDateString, IsBoolean, IsInt, IsIn, Max } from 'class-validator';
+import { IsString, IsOptional, IsEnum, IsArray, ValidateNested, IsNumber, Min, IsDateString, IsBoolean, IsInt, IsIn, Max, MaxLength } from 'class-validator';
 import { Type } from 'class-transformer';
 import { EInvoiceStatus, CustomerType, InvoicePaymentMethod, ProviderType, EInvoiceCheckoutMode } from '../enums';
 
@@ -366,6 +366,12 @@ export class SaveProviderConfigDto {
   @IsOptional()
   @IsEnum(EInvoiceCheckoutMode)
   einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+
+  @ApiPropertyOptional({ description: 'Tên đơn vị cố định in trên hóa đơn khi bán cho người tiêu dùng (rỗng/không có = không ghi đè, dùng tên người dùng nhập). Tối đa 200 ký tự.', maxLength: 200 })
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  consumerSaleNameOverride?: string | null;
 
   @ApiPropertyOptional({ description: 'Xác nhận chuyển provider: khách sạn/chuỗi đã có cấu hình active của provider KHÁC thì tắt cấu hình cũ (giữ lại) và bật cấu hình này', default: false })
   @IsOptional()

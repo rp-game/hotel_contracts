@@ -305,6 +305,9 @@ export class ProviderConfigData {
 
   @ApiPropertyOptional({ description: 'Checkout e-invoice mode', enum: EInvoiceCheckoutMode, default: EInvoiceCheckoutMode.ON_REQUEST })
   einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+
+  @ApiPropertyOptional({ description: 'Tên đơn vị cố định in trên hóa đơn khi bán cho người tiêu dùng (rỗng/không có = không ghi đè, dùng tên người dùng nhập). Tối đa 200 ký tự.', maxLength: 200 })
+  consumerSaleNameOverride?: string | null;
 }
 
 // ============================================================================
@@ -771,6 +774,9 @@ export class SaveProviderConfigNatsRequest {
 
   @ApiPropertyOptional({ description: 'Checkout e-invoice mode', enum: EInvoiceCheckoutMode, default: EInvoiceCheckoutMode.ON_REQUEST })
   einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+
+  @ApiPropertyOptional({ description: 'Tên đơn vị cố định in trên hóa đơn khi bán cho người tiêu dùng (rỗng/không có = không ghi đè, dùng tên người dùng nhập). Tối đa 200 ký tự.', maxLength: 200 })
+  consumerSaleNameOverride?: string | null;
 
   @ApiPropertyOptional({ description: 'Xác nhận chuyển provider: khách sạn/chuỗi đã có cấu hình active của provider KHÁC thì tắt cấu hình cũ (giữ lại) và bật cấu hình này', default: false })
   confirmSwitch?: boolean;

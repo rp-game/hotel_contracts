@@ -414,6 +414,7 @@ class SaveProviderConfigDto {
     defaultVatRate;
     requireApproval;
     einvoiceCheckoutMode;
+    consumerSaleNameOverride;
     confirmSwitch;
 }
 exports.SaveProviderConfigDto = SaveProviderConfigDto;
@@ -524,6 +525,13 @@ __decorate([
     (0, class_validator_1.IsEnum)(enums_1.EInvoiceCheckoutMode),
     __metadata("design:type", String)
 ], SaveProviderConfigDto.prototype, "einvoiceCheckoutMode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Tên đơn vị cố định in trên hóa đơn khi bán cho người tiêu dùng (rỗng/không có = không ghi đè, dùng tên người dùng nhập). Tối đa 200 ký tự.', maxLength: 200 }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.MaxLength)(200),
+    __metadata("design:type", Object)
+], SaveProviderConfigDto.prototype, "consumerSaleNameOverride", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Xác nhận chuyển provider: khách sạn/chuỗi đã có cấu hình active của provider KHÁC thì tắt cấu hình cũ (giữ lại) và bật cấu hình này', default: false }),
     (0, class_validator_1.IsOptional)(),

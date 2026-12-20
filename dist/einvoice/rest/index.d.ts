@@ -84,6 +84,7 @@ export declare class SaveProviderConfigDto {
     defaultVatRate?: number;
     requireApproval?: boolean;
     einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+    consumerSaleNameOverride?: string | null;
     confirmSwitch?: boolean;
 }
 export declare class CancelEInvoiceBodyDto {

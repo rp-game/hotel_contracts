@@ -123,6 +123,7 @@ export declare class ProviderConfigData {
     defaultVatRate?: number;
     requireApproval?: boolean;
     einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+    consumerSaleNameOverride?: string | null;
 }
 export declare const EINVOICE_PATTERNS: {
     readonly CREATE: "einvoice.create";
@@ -316,6 +317,7 @@ export declare class SaveProviderConfigNatsRequest {
     defaultVatRate?: number;
     requireApproval?: boolean;
     einvoiceCheckoutMode?: EInvoiceCheckoutMode;
+    consumerSaleNameOverride?: string | null;
     confirmSwitch?: boolean;
 }
 export declare class GetProviderConfigNatsRequest {

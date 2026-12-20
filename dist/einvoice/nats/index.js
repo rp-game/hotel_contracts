@@ -415,6 +415,7 @@ class ProviderConfigData {
     defaultVatRate;
     requireApproval;
     einvoiceCheckoutMode;
+    consumerSaleNameOverride;
 }
 exports.ProviderConfigData = ProviderConfigData;
 __decorate([
@@ -497,6 +498,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Checkout e-invoice mode', enum: enums_1.EInvoiceCheckoutMode, default: enums_1.EInvoiceCheckoutMode.ON_REQUEST }),
     __metadata("design:type", String)
 ], ProviderConfigData.prototype, "einvoiceCheckoutMode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Tên đơn vị cố định in trên hóa đơn khi bán cho người tiêu dùng (rỗng/không có = không ghi đè, dùng tên người dùng nhập). Tối đa 200 ký tự.', maxLength: 200 }),
+    __metadata("design:type", Object)
+], ProviderConfigData.prototype, "consumerSaleNameOverride", void 0);
 // ============================================================================
 // NATS PATTERNS
 // ============================================================================
@@ -1155,6 +1160,7 @@ class SaveProviderConfigNatsRequest {
     defaultVatRate;
     requireApproval;
     einvoiceCheckoutMode;
+    consumerSaleNameOverride;
     confirmSwitch;
 }
 exports.SaveProviderConfigNatsRequest = SaveProviderConfigNatsRequest;
@@ -1242,6 +1248,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Checkout e-invoice mode', enum: enums_1.EInvoiceCheckoutMode, default: enums_1.EInvoiceCheckoutMode.ON_REQUEST }),
     __metadata("design:type", String)
 ], SaveProviderConfigNatsRequest.prototype, "einvoiceCheckoutMode", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Tên đơn vị cố định in trên hóa đơn khi bán cho người tiêu dùng (rỗng/không có = không ghi đè, dùng tên người dùng nhập). Tối đa 200 ký tự.', maxLength: 200 }),
+    __metadata("design:type", Object)
+], SaveProviderConfigNatsRequest.prototype, "consumerSaleNameOverride", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Xác nhận chuyển provider: khách sạn/chuỗi đã có cấu hình active của provider KHÁC thì tắt cấu hình cũ (giữ lại) và bật cấu hình này', default: false }),
     __metadata("design:type", Boolean)
