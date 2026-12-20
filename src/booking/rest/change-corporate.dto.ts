@@ -66,4 +66,5 @@ export class ChangeCorporateResultDto {
   @ApiProperty({ description: 'Hóa đơn điện tử của đặt phòng' }) einvoice: { issuedCount: number; draftCount: number; draftCodes: string[] };
   @ApiProperty({ nullable: true, description: 'Đã thu nhiều hơn tổng mới (không tự hoàn tiền)' }) overpaid: { paidAmount: number; excess: number } | null;
   @ApiProperty({ type: [String] }) warnings: string[];
+  @ApiProperty({ type: [String], description: 'Mã cảnh báo tương ứng (COMPANY_HAS_NO_RATE_PLAN, KEPT_OWN_RATE_PLAN, EINVOICE_DRAFTS, OVERPAID)' }) warningCodes: string[];
 }

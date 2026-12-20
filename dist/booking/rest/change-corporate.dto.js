@@ -131,6 +131,7 @@ class ChangeCorporateResultDto {
     einvoice;
     overpaid;
     warnings;
+    warningCodes;
 }
 exports.ChangeCorporateResultDto = ChangeCorporateResultDto;
 __decorate([
@@ -181,4 +182,8 @@ __decorate([
     (0, swagger_1.ApiProperty)({ type: [String] }),
     __metadata("design:type", Array)
 ], ChangeCorporateResultDto.prototype, "warnings", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [String], description: 'Mã cảnh báo tương ứng (COMPANY_HAS_NO_RATE_PLAN, KEPT_OWN_RATE_PLAN, EINVOICE_DRAFTS, OVERPAID)' }),
+    __metadata("design:type", Array)
+], ChangeCorporateResultDto.prototype, "warningCodes", void 0);
 //# sourceMappingURL=change-corporate.dto.js.map

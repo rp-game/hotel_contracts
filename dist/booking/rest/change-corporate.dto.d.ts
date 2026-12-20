@@ -59,5 +59,6 @@ export declare class ChangeCorporateResultDto {
         excess: number;
     } | null;
     warnings: string[];
+    warningCodes: string[];
 }
 //# sourceMappingURL=change-corporate.dto.d.ts.map
