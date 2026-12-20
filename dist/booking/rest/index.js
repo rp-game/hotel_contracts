@@ -26,4 +26,5 @@ __exportStar(require("./unassigned-bookings.rest"), exports);
 __exportStar(require("./checkout.dto"), exports);
 __exportStar(require("./add-payment.dto"), exports);
 __exportStar(require("./void-payment.dto"), exports);
+__exportStar(require("./change-corporate.dto"), exports);
 //# sourceMappingURL=index.js.map

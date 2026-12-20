@@ -86,4 +86,5 @@ __exportStar(require("./revenue-summary.nats"), exports);
 // Quản lý khách trong phòng + ảnh giấy tờ (CCCD) — khai báo tạm trú
 __exportStar(require("./guest-documents.nats"), exports);
 __exportStar(require("./room-guests.nats"), exports);
+__exportStar(require("./change-corporate.nats"), exports);
 //# sourceMappingURL=index.js.map

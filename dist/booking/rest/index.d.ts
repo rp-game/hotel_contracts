@@ -10,4 +10,5 @@ export * from './unassigned-bookings.rest';
 export * from './checkout.dto';
 export * from './add-payment.dto';
 export * from './void-payment.dto';
+export * from './change-corporate.dto';
 //# sourceMappingURL=index.d.ts.map
