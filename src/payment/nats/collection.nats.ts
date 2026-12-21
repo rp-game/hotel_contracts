@@ -67,12 +67,3 @@ export interface CollectionSessionRefNatsRequest {
   /** chỉ cancel */
   cancelledBy?: string;
 }
-
-/** payment.collection.session.public-status (không đăng nhập; chỉ trả trạng thái, không lộ booking) */
-export interface PublicCollectionSessionStatusNatsRequest {
-  sessionId: string;
-}
-
-export interface PublicCollectionSessionStatusData {
-  status: CollectionSessionStatus;
-}
