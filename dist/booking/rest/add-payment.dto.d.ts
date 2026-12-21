@@ -14,5 +14,8 @@ export declare class AddPaymentDto {
     tenantId?: string;
     hotelId?: string;
     addedBy?: string;
+    cashOverrideReason?: string;
+    /** BL-261: do api-gateway đặt sau khi kiểm quyền; giá trị client gửi bị ghi đè */
+    cashOverrideApproved?: boolean;
 }
 //# sourceMappingURL=add-payment.dto.d.ts.map

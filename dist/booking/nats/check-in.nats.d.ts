@@ -112,6 +112,8 @@ export declare class CheckOutBookingNatsRequest {
     invoiceEmail?: string;
     isBackdate?: boolean;
     roomIds?: string[];
+    cashOverrideReason?: string;
+    cashOverrideApproved?: boolean;
 }
 export type CheckOutBookingNatsResponse = NatsResponse<BookingResponseDto>;
 export interface GetPendingCheckinsNatsRequest {

@@ -36,6 +36,8 @@ export declare class CheckOutBookingDto {
     roomIds?: string[];
     roomInspectionNotes?: string;
     finalPayments?: FinalPaymentDto[];
+    cashOverrideReason?: string;
+    cashOverrideApproved?: boolean;
     lateCheckOutFee?: number;
     lateCheckOutFeeGross?: number;
     lateCheckOutFeeVatRate?: number;

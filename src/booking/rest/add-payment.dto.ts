@@ -5,7 +5,7 @@
  */
 
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsString, IsNotEmpty, IsOptional, IsNumber, IsEnum, IsUUID } from 'class-validator';
+import { IsString, IsNotEmpty, IsOptional, IsNumber, IsEnum, IsUUID, IsBoolean } from 'class-validator';
 import { PaymentMethod } from '../../payment/enums/payment.enum';
 
 export class AddPaymentDto {
@@ -53,4 +53,15 @@ export class AddPaymentDto {
   @IsOptional()
   @IsUUID()
   addedBy?: string;
+
+  @ApiPropertyOptional({ description: 'BL-261: lý do thu TIỀN MẶT ngoại lệ khi khách sạn chỉ thu online (≥ 10 ký tự; cần quyền payment:cash_override)' })
+  @IsOptional()
+  @IsString()
+  cashOverrideReason?: string;
+
+  /** BL-261: do api-gateway đặt sau khi kiểm quyền; giá trị client gửi bị ghi đè */
+  @ApiPropertyOptional({ description: 'Gateway đặt, client không đặt được' })
+  @IsOptional()
+  @IsBoolean()
+  cashOverrideApproved?: boolean;
 }

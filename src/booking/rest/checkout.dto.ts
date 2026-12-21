@@ -152,6 +152,16 @@ export class CheckOutBookingDto {
   @Type(() => FinalPaymentDto)
   finalPayments?: FinalPaymentDto[];
 
+  @ApiPropertyOptional({ description: 'BL-261: lý do thu TIỀN MẶT ngoại lệ khi khách sạn chỉ thu online (≥ 10 ký tự; cần quyền payment:cash_override)' })
+  @IsOptional()
+  @IsString()
+  cashOverrideReason?: string;
+
+  @ApiPropertyOptional({ description: 'BL-261: gateway đặt, client không đặt được' })
+  @IsOptional()
+  @IsBoolean()
+  cashOverrideApproved?: boolean;
+
   @ApiPropertyOptional({ description: 'Late check-out fee (net, pre-tax)', type: Number })
   @IsOptional()
   @IsNumber()

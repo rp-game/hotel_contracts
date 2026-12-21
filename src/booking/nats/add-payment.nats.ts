@@ -17,6 +17,10 @@ export interface AddPaymentNatsRequest {
   tenantId: string;
   hotelId: string;
   addedBy: string;
+  /** BL-261: lý do thu tiền mặt ngoại lệ (chế độ chỉ thu online) */
+  cashOverrideReason?: string;
+  /** BL-261: api-gateway đặt sau khi kiểm quyền payment:cash_override */
+  cashOverrideApproved?: boolean;
 }
 
 export interface PaymentData {

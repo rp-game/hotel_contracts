@@ -108,6 +108,8 @@ class CheckOutBookingDto {
     roomIds;
     roomInspectionNotes;
     finalPayments;
+    cashOverrideReason;
+    cashOverrideApproved;
     lateCheckOutFee;
     lateCheckOutFeeGross;
     lateCheckOutFeeVatRate;
@@ -226,6 +228,18 @@ __decorate([
     (0, class_transformer_1.Type)(() => FinalPaymentDto),
     __metadata("design:type", Array)
 ], CheckOutBookingDto.prototype, "finalPayments", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-261: lý do thu TIỀN MẶT ngoại lệ khi khách sạn chỉ thu online (≥ 10 ký tự; cần quyền payment:cash_override)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CheckOutBookingDto.prototype, "cashOverrideReason", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-261: gateway đặt, client không đặt được' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], CheckOutBookingDto.prototype, "cashOverrideApproved", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Late check-out fee (net, pre-tax)', type: Number }),
     (0, class_validator_1.IsOptional)(),

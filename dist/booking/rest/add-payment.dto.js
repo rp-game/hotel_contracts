@@ -28,6 +28,9 @@ class AddPaymentDto {
     tenantId;
     hotelId;
     addedBy;
+    cashOverrideReason;
+    /** BL-261: do api-gateway đặt sau khi kiểm quyền; giá trị client gửi bị ghi đè */
+    cashOverrideApproved;
 }
 exports.AddPaymentDto = AddPaymentDto;
 __decorate([
@@ -84,4 +87,16 @@ __decorate([
     (0, class_validator_1.IsUUID)(),
     __metadata("design:type", String)
 ], AddPaymentDto.prototype, "addedBy", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-261: lý do thu TIỀN MẶT ngoại lệ khi khách sạn chỉ thu online (≥ 10 ký tự; cần quyền payment:cash_override)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], AddPaymentDto.prototype, "cashOverrideReason", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gateway đặt, client không đặt được' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsBoolean)(),
+    __metadata("design:type", Boolean)
+], AddPaymentDto.prototype, "cashOverrideApproved", void 0);
 //# sourceMappingURL=add-payment.dto.js.map

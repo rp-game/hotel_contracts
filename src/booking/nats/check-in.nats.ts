@@ -194,6 +194,8 @@ export class CheckOutBookingNatsRequest {
     type: [String],
   })
   roomIds?: string[];
+  @ApiPropertyOptional({ description: 'BL-261: lý do thu tiền mặt ngoại lệ (chế độ chỉ thu online)' }) cashOverrideReason?: string;
+  @ApiPropertyOptional({ description: 'BL-261: api-gateway đặt sau khi kiểm quyền payment:cash_override' }) cashOverrideApproved?: boolean;
 }
 
 export type CheckOutBookingNatsResponse = NatsResponse<BookingResponseDto>;

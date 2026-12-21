@@ -153,6 +153,8 @@ class CheckOutBookingNatsRequest {
     invoiceEmail;
     isBackdate;
     roomIds;
+    cashOverrideReason;
+    cashOverrideApproved;
 }
 exports.CheckOutBookingNatsRequest = CheckOutBookingNatsRequest;
 __decorate([
@@ -242,6 +244,14 @@ __decorate([
     }),
     __metadata("design:type", Array)
 ], CheckOutBookingNatsRequest.prototype, "roomIds", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-261: lý do thu tiền mặt ngoại lệ (chế độ chỉ thu online)' }),
+    __metadata("design:type", String)
+], CheckOutBookingNatsRequest.prototype, "cashOverrideReason", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'BL-261: api-gateway đặt sau khi kiểm quyền payment:cash_override' }),
+    __metadata("design:type", Boolean)
+], CheckOutBookingNatsRequest.prototype, "cashOverrideApproved", void 0);
 /**
  * Pending Check-in Booking Information
  * Used for both NATS response and REST API response
