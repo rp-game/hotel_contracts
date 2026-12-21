@@ -112,6 +112,14 @@ export interface CreateOfflinePaymentNatsRequest {
      * Formula: Math.round(originalAmount * exchangeRate / rounding) * rounding
      */
     rounding?: number;
+    /**
+     * BL-261: lý do thu TIỀN MẶT ngoại lệ khi khách sạn đang ONLINE_ONLY (≥ 10 ký tự).
+     * Chỉ có tác dụng khi api-gateway đã xác nhận người thu có quyền payment:cash_override
+     * (gateway đặt cashOverrideApproved; client KHÔNG tự đặt được).
+     */
+    cashOverrideReason?: string;
+    /** BL-261: do api-gateway đặt sau khi kiểm quyền payment:cash_override */
+    cashOverrideApproved?: boolean;
 }
 /**
  * Offline payment response data

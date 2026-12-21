@@ -32,4 +32,5 @@ __exportStar(require("./invoice.nats"), exports);
 __exportStar(require("./transaction.nats"), exports);
 __exportStar(require("./settings.nats"), exports);
 __exportStar(require("./stats.nats"), exports);
+__exportStar(require("./collection.nats"), exports);
 //# sourceMappingURL=index.js.map
