@@ -76,6 +76,8 @@ export declare class TimelineEvent {
         salesPersonName?: string;
         travelAgentName?: string;
         source?: string;
+        /** Tên kênh OTA (vd "Agoda") — chỉ booking nguồn OTA */
+        otaBookingReference?: string;
     };
 }
 export declare class BookingTimelineItem {
