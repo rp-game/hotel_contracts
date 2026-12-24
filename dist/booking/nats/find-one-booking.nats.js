@@ -329,6 +329,7 @@ class GetBookingByIdResponse {
     folioGroupId;
     // Group booking info
     groupId;
+    groupColor;
     groupName;
     groupBlockCode;
     // OTA information
@@ -543,6 +544,10 @@ __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Group booking ID', type: String, nullable: true, format: 'uuid' }),
     __metadata("design:type", Object)
 ], GetBookingByIdResponse.prototype, "groupId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Màu theo đoàn (vạch trên timeline)', type: String, nullable: true }),
+    __metadata("design:type", Object)
+], GetBookingByIdResponse.prototype, "groupColor", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Group booking name', type: String, nullable: true }),
     __metadata("design:type", Object)

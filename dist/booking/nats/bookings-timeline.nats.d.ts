@@ -47,6 +47,10 @@ export interface BookingTimelineData {
     source?: string;
     /** Tên kênh OTA (vd "Agoda") — chỉ booking nguồn OTA */
     otaBookingReference?: string;
+    /** Màu theo đoàn đã chọn trên booking */
+    groupColor?: string;
+    /** Số phòng (không tính phòng huỷ) của booking */
+    bookingRoomCount?: number;
 }
 export type GetBookingsTimelineResponse = BookingTimelineData[];
 export type GetBookingsTimelineNatsResponse = NatsResponse<GetBookingsTimelineResponse>;

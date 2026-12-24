@@ -30,6 +30,7 @@ __exportStar(require("./customer-bookings.nats"), exports);
 __exportStar(require("./unassigned-bookings.nats"), exports);
 __exportStar(require("./smart-search.nats"), exports);
 __exportStar(require("./bookings-timeline.nats"), exports);
+__exportStar(require("./set-group-color.nats"), exports);
 __exportStar(require("./timeline-action.nats"), exports);
 __exportStar(require("./timeline-room-details.nats"), exports);
 __exportStar(require("./timeline-weekly.nats"), exports);

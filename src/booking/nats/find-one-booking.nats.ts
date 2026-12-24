@@ -337,6 +337,9 @@ export class GetBookingByIdResponse {
   @ApiPropertyOptional({ description: 'Group booking ID', type: String, nullable: true, format: 'uuid' })
   groupId?: string | null;
 
+  @ApiPropertyOptional({ description: 'Màu theo đoàn (vạch trên timeline)', type: String, nullable: true })
+  groupColor?: string | null;
+
   @ApiPropertyOptional({ description: 'Group booking name', type: String, nullable: true })
   groupName?: string | null;
 

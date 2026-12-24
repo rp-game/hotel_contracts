@@ -14,6 +14,7 @@ export * from './customer-bookings.nats';
 export * from './unassigned-bookings.nats';
 export * from './smart-search.nats';
 export * from './bookings-timeline.nats';
+export * from './set-group-color.nats';
 export * from './timeline-action.nats';
 export * from './timeline-room-details.nats';
 export * from './timeline-weekly.nats';

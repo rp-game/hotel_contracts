@@ -110,6 +110,9 @@ export class TimelineEvent {
     source?: string;
     /** Tên kênh OTA (vd "Agoda") — chỉ booking nguồn OTA */
     otaBookingReference?: string;
+    /** Màu theo đoàn đã chọn trên booking */
+    groupColor?: string;
+    bookingRoomCount?: number;
   };
 }
 

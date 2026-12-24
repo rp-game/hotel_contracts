@@ -120,6 +120,7 @@ export declare class GetBookingByIdResponse {
     agentReference?: string | null;
     folioGroupId?: string | null;
     groupId?: string | null;
+    groupColor?: string | null;
     groupName?: string | null;
     groupBlockCode?: string | null;
     otaBookingId?: string;
