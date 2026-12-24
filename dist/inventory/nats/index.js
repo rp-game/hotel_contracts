@@ -33,4 +33,5 @@ __exportStar(require("./province.nats"), exports);
 __exportStar(require("./hotel-search.nats"), exports);
 __exportStar(require("./hotel-broker-sales.nats"), exports);
 __exportStar(require("./hotel-status.nats"), exports);
+__exportStar(require("./booking-status-colors.nats"), exports);
 //# sourceMappingURL=index.js.map
