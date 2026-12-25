@@ -132,14 +132,63 @@ export declare class ApplyWeekendDaysRequest {
     tenantId: string;
     hotelId: string;
     dryRun: boolean;
-    pushToOta?: boolean;
+    weekendDays: number[];
+    previousWeekendDays: number[];
+    scope: 'HOTEL' | 'CHAIN';
+    previousOwn?: number[] | null;
     updatedBy?: string;
+}
+export declare class WeekendPriceChange {
+    roomTypeId: string;
+    date: string;
+    oldPrice: number;
+    newPrice: number;
+}
+export declare class WeekendSkippedWeek {
+    roomTypeId: string;
+    weekStart: string;
 }
 export declare class ApplyWeekendDaysResponse {
     weekendDays: number[];
     updated: number;
     unchanged: number;
     skippedCustom: number;
+    skippedMasterPlan: number;
+    changes: WeekendPriceChange[];
+    skipped: WeekendSkippedWeek[];
+    logId?: string;
     dryRun: boolean;
+}
+export declare class RestoreWeekendDaysRequest {
+    tenantId: string;
+    hotelId: string;
+    logId: string;
+    updatedBy?: string;
+}
+export declare class RestoreWeekendDaysResponse {
+    restored: number;
+    skipped: number;
+}
+export declare class WeekendDaysApplyLogItem {
+    logId: string;
+    scope: 'HOTEL' | 'CHAIN';
+    previousWeekendDays: number[];
+    weekendDays: number[];
+    previousOwn?: number[] | null;
+    updated: number;
+    createdAt: string;
+    restoredAt?: string | null;
+}
+export declare class WeekendDaysHotelResult {
+    hotelId: string;
+    hotelName: string;
+    previous: number[];
+    next: number[];
+    result: ApplyWeekendDaysResponse;
+}
+/** Xem trước / áp dụng đổi ngày cuối tuần: từng khách sạn chịu ảnh hưởng */
+export declare class WeekendDaysChangeResponse {
+    scope: 'HOTEL' | 'CHAIN';
+    hotels: WeekendDaysHotelResult[];
 }
 //# sourceMappingURL=weekly-pricing.types.d.ts.map

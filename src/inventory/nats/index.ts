@@ -19,3 +19,4 @@ export * from './hotel-search.nats';
 export * from './hotel-broker-sales.nats';
 export * from './hotel-status.nats';
 export * from './booking-status-colors.nats';
+export * from './weekend-days.nats';

@@ -18,7 +18,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ApplyWeekendDaysResponse = exports.ApplyWeekendDaysRequest = exports.BootstrapFromBaseRateResponse = exports.BootstrapFromBaseRateRequest = exports.BulkSetWeekResponse = exports.BulkSetWeekRequest = exports.BulkSetWeekRoom = exports.SoftDeleteWeekResponse = exports.SoftDeleteWeekRequest = exports.ExecuteRepeatResponse = exports.ExecuteRepeatRequest = exports.PreviewRepeatResponse = exports.PreviewRepeatRequest = exports.PreviewRepeatTarget = exports.UpsertWeekResponse = exports.UpsertWeekRequest = exports.ListWeeklyResponse = exports.ListWeeklyRequest = exports.WeeklyPricingItem = exports.SkippedCascade = exports.WeeklyPricingSource = void 0;
+exports.WeekendDaysChangeResponse = exports.WeekendDaysHotelResult = exports.WeekendDaysApplyLogItem = exports.RestoreWeekendDaysResponse = exports.RestoreWeekendDaysRequest = exports.ApplyWeekendDaysResponse = exports.WeekendSkippedWeek = exports.WeekendPriceChange = exports.ApplyWeekendDaysRequest = exports.BootstrapFromBaseRateResponse = exports.BootstrapFromBaseRateRequest = exports.BulkSetWeekResponse = exports.BulkSetWeekRequest = exports.BulkSetWeekRoom = exports.SoftDeleteWeekResponse = exports.SoftDeleteWeekRequest = exports.ExecuteRepeatResponse = exports.ExecuteRepeatRequest = exports.PreviewRepeatResponse = exports.PreviewRepeatRequest = exports.PreviewRepeatTarget = exports.UpsertWeekResponse = exports.UpsertWeekRequest = exports.ListWeeklyResponse = exports.ListWeeklyRequest = exports.WeeklyPricingItem = exports.SkippedCascade = exports.WeeklyPricingSource = void 0;
 const swagger_1 = require("@nestjs/swagger");
 var WeeklyPricingSource;
 (function (WeeklyPricingSource) {
@@ -498,12 +498,15 @@ __decorate([
     (0, swagger_1.ApiProperty)({ type: [String] }),
     __metadata("design:type", Array)
 ], BootstrapFromBaseRateResponse.prototype, "skippedRooms", void 0);
-// ─── Áp cấu hình cuối tuần (weekendDays) lên các tuần đã tạo ───────────────
+// ─── Áp định nghĩa cuối tuần lên các tuần đã tạo (BL-124/BL-274) ───────────
 class ApplyWeekendDaysRequest {
     tenantId;
     hotelId;
     dryRun;
-    pushToOta;
+    weekendDays;
+    previousWeekendDays;
+    scope;
+    previousOwn;
     updatedBy;
 }
 exports.ApplyWeekendDaysRequest = ApplyWeekendDaysRequest;
@@ -516,43 +519,232 @@ __decorate([
     __metadata("design:type", String)
 ], ApplyWeekendDaysRequest.prototype, "hotelId", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'true = chỉ đếm, không ghi' }),
+    (0, swagger_1.ApiProperty)({ description: 'true = chỉ xem trước, không ghi' }),
     __metadata("design:type", Boolean)
 ], ApplyWeekendDaysRequest.prototype, "dryRun", void 0);
 __decorate([
-    (0, swagger_1.ApiPropertyOptional)({ description: 'true = sau khi ghi, đẩy giá mới lên kênh bán (OTA/STAAH). Mặc định false: không tự đẩy.' }),
-    __metadata("design:type", Boolean)
-], ApplyWeekendDaysRequest.prototype, "pushToOta", void 0);
+    (0, swagger_1.ApiProperty)({ type: [Number], description: 'Định nghĩa mới (ISO 1=T2..7=CN)' }),
+    __metadata("design:type", Array)
+], ApplyWeekendDaysRequest.prototype, "weekendDays", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [Number], description: 'Định nghĩa đang dùng trước khi đổi' }),
+    __metadata("design:type", Array)
+], ApplyWeekendDaysRequest.prototype, "previousWeekendDays", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: ['HOTEL', 'CHAIN'], description: 'Cấp được đổi' }),
+    __metadata("design:type", String)
+], ApplyWeekendDaysRequest.prototype, "scope", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [Number], nullable: true, description: 'Khai riêng của cấp đó trước khi đổi (null = chưa khai), dùng khi khôi phục' }),
+    __metadata("design:type", Object)
+], ApplyWeekendDaysRequest.prototype, "previousOwn", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)(),
     __metadata("design:type", String)
 ], ApplyWeekendDaysRequest.prototype, "updatedBy", void 0);
+class WeekendPriceChange {
+    roomTypeId;
+    date;
+    oldPrice;
+    newPrice;
+}
+exports.WeekendPriceChange = WeekendPriceChange;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], WeekendPriceChange.prototype, "roomTypeId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'YYYY-MM-DD' }),
+    __metadata("design:type", String)
+], WeekendPriceChange.prototype, "date", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Number)
+], WeekendPriceChange.prototype, "oldPrice", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Number)
+], WeekendPriceChange.prototype, "newPrice", void 0);
+class WeekendSkippedWeek {
+    roomTypeId;
+    weekStart;
+}
+exports.WeekendSkippedWeek = WeekendSkippedWeek;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], WeekendSkippedWeek.prototype, "roomTypeId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Thứ Hai của tuần, YYYY-MM-DD' }),
+    __metadata("design:type", String)
+], WeekendSkippedWeek.prototype, "weekStart", void 0);
 class ApplyWeekendDaysResponse {
     weekendDays;
     updated;
     unchanged;
     skippedCustom;
+    skippedMasterPlan;
+    changes;
+    skipped;
+    logId;
     dryRun;
 }
 exports.ApplyWeekendDaysResponse = ApplyWeekendDaysResponse;
 __decorate([
-    (0, swagger_1.ApiProperty)({ type: [Number], description: 'Các thứ ISO đang là cuối tuần theo cấu hình khách sạn' }),
+    (0, swagger_1.ApiProperty)({ type: [Number] }),
     __metadata("design:type", Array)
 ], ApplyWeekendDaysResponse.prototype, "weekendDays", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Số dòng tuần (từ tuần hiện tại) sẽ/đã được đổi override cuối tuần' }),
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng tuần sẽ/đã đổi' }),
     __metadata("design:type", Number)
 ], ApplyWeekendDaysResponse.prototype, "updated", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Số dòng đã khớp cấu hình sẵn, không cần đổi' }),
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng không cần đổi' }),
     __metadata("design:type", Number)
 ], ApplyWeekendDaysResponse.prototype, "unchanged", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Số dòng bỏ qua vì giá tuần đã sửa khác mẫu giá nền (không đụng)' }),
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng giá gõ tay, giữ nguyên' }),
     __metadata("design:type", Number)
 ], ApplyWeekendDaysResponse.prototype, "skippedCustom", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng giá tuần riêng của gói chính (master), giữ nguyên' }),
+    __metadata("design:type", Number)
+], ApplyWeekendDaysResponse.prototype, "skippedMasterPlan", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [WeekendPriceChange] }),
+    __metadata("design:type", Array)
+], ApplyWeekendDaysResponse.prototype, "changes", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [WeekendSkippedWeek] }),
+    __metadata("design:type", Array)
+], ApplyWeekendDaysResponse.prototype, "skipped", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Mã bản sao lưu để khôi phục (chỉ khi đã ghi)' }),
+    __metadata("design:type", String)
+], ApplyWeekendDaysResponse.prototype, "logId", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)(),
     __metadata("design:type", Boolean)
 ], ApplyWeekendDaysResponse.prototype, "dryRun", void 0);
+class RestoreWeekendDaysRequest {
+    tenantId;
+    hotelId;
+    logId;
+    updatedBy;
+}
+exports.RestoreWeekendDaysRequest = RestoreWeekendDaysRequest;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], RestoreWeekendDaysRequest.prototype, "tenantId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], RestoreWeekendDaysRequest.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], RestoreWeekendDaysRequest.prototype, "logId", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)(),
+    __metadata("design:type", String)
+], RestoreWeekendDaysRequest.prototype, "updatedBy", void 0);
+class RestoreWeekendDaysResponse {
+    restored;
+    skipped;
+}
+exports.RestoreWeekendDaysResponse = RestoreWeekendDaysResponse;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Number)
+], RestoreWeekendDaysResponse.prototype, "restored", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Số dòng đã bị sửa sau lần áp dụng, giữ nguyên' }),
+    __metadata("design:type", Number)
+], RestoreWeekendDaysResponse.prototype, "skipped", void 0);
+class WeekendDaysApplyLogItem {
+    logId;
+    scope;
+    previousWeekendDays;
+    weekendDays;
+    previousOwn;
+    updated;
+    createdAt;
+    restoredAt;
+}
+exports.WeekendDaysApplyLogItem = WeekendDaysApplyLogItem;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], WeekendDaysApplyLogItem.prototype, "logId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: ['HOTEL', 'CHAIN'] }),
+    __metadata("design:type", String)
+], WeekendDaysApplyLogItem.prototype, "scope", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [Number] }),
+    __metadata("design:type", Array)
+], WeekendDaysApplyLogItem.prototype, "previousWeekendDays", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [Number] }),
+    __metadata("design:type", Array)
+], WeekendDaysApplyLogItem.prototype, "weekendDays", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ type: [Number], nullable: true }),
+    __metadata("design:type", Object)
+], WeekendDaysApplyLogItem.prototype, "previousOwn", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", Number)
+], WeekendDaysApplyLogItem.prototype, "updated", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], WeekendDaysApplyLogItem.prototype, "createdAt", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ nullable: true }),
+    __metadata("design:type", Object)
+], WeekendDaysApplyLogItem.prototype, "restoredAt", void 0);
+class WeekendDaysHotelResult {
+    hotelId;
+    hotelName;
+    previous;
+    next;
+    result;
+}
+exports.WeekendDaysHotelResult = WeekendDaysHotelResult;
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], WeekendDaysHotelResult.prototype, "hotelId", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)(),
+    __metadata("design:type", String)
+], WeekendDaysHotelResult.prototype, "hotelName", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [Number] }),
+    __metadata("design:type", Array)
+], WeekendDaysHotelResult.prototype, "previous", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [Number] }),
+    __metadata("design:type", Array)
+], WeekendDaysHotelResult.prototype, "next", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: ApplyWeekendDaysResponse }),
+    __metadata("design:type", ApplyWeekendDaysResponse)
+], WeekendDaysHotelResult.prototype, "result", void 0);
+/** Xem trước / áp dụng đổi ngày cuối tuần: từng khách sạn chịu ảnh hưởng */
+class WeekendDaysChangeResponse {
+    scope;
+    hotels;
+}
+exports.WeekendDaysChangeResponse = WeekendDaysChangeResponse;
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: ['HOTEL', 'CHAIN'] }),
+    __metadata("design:type", String)
+], WeekendDaysChangeResponse.prototype, "scope", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ type: [WeekendDaysHotelResult] }),
+    __metadata("design:type", Array)
+], WeekendDaysChangeResponse.prototype, "hotels", void 0);
 //# sourceMappingURL=weekly-pricing.types.js.map

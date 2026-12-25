@@ -38,7 +38,6 @@ export declare class HotelOperationSettingsDto {
     logoUrl?: string;
     faviconUrl?: string;
     currencyRounding?: number;
-    weekendDays?: number[];
     defaultCleaningDuration?: number;
     gracePeriodMinutes?: number;
     checkInDeviationThresholdMinutes?: number;

@@ -34,4 +34,5 @@ __exportStar(require("./hotel-search.nats"), exports);
 __exportStar(require("./hotel-broker-sales.nats"), exports);
 __exportStar(require("./hotel-status.nats"), exports);
 __exportStar(require("./booking-status-colors.nats"), exports);
+__exportStar(require("./weekend-days.nats"), exports);
 //# sourceMappingURL=index.js.map

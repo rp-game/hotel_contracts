@@ -194,20 +194,76 @@ export class BootstrapFromBaseRateResponse {
   @ApiProperty({ type: [String] }) skippedRooms: string[];
 }
 
-// ─── Áp cấu hình cuối tuần (weekendDays) lên các tuần đã tạo ───────────────
+// ─── Áp định nghĩa cuối tuần lên các tuần đã tạo (BL-124/BL-274) ───────────
 
 export class ApplyWeekendDaysRequest {
   @ApiProperty() tenantId: string;
   @ApiProperty() hotelId: string;
-  @ApiProperty({ description: 'true = chỉ đếm, không ghi' }) dryRun: boolean;
-  @ApiPropertyOptional({ description: 'true = sau khi ghi, đẩy giá mới lên kênh bán (OTA/STAAH). Mặc định false: không tự đẩy.' }) pushToOta?: boolean;
+  @ApiProperty({ description: 'true = chỉ xem trước, không ghi' }) dryRun: boolean;
+  @ApiProperty({ type: [Number], description: 'Định nghĩa mới (ISO 1=T2..7=CN)' }) weekendDays: number[];
+  @ApiProperty({ type: [Number], description: 'Định nghĩa đang dùng trước khi đổi' }) previousWeekendDays: number[];
+  @ApiProperty({ enum: ['HOTEL', 'CHAIN'], description: 'Cấp được đổi' }) scope: 'HOTEL' | 'CHAIN';
+  @ApiPropertyOptional({ type: [Number], nullable: true, description: 'Khai riêng của cấp đó trước khi đổi (null = chưa khai), dùng khi khôi phục' }) previousOwn?: number[] | null;
   @ApiPropertyOptional() updatedBy?: string;
 }
 
+export class WeekendPriceChange {
+  @ApiProperty() roomTypeId: string;
+  @ApiProperty({ description: 'YYYY-MM-DD' }) date: string;
+  @ApiProperty() oldPrice: number;
+  @ApiProperty() newPrice: number;
+}
+
+export class WeekendSkippedWeek {
+  @ApiProperty() roomTypeId: string;
+  @ApiProperty({ description: 'Thứ Hai của tuần, YYYY-MM-DD' }) weekStart: string;
+}
+
 export class ApplyWeekendDaysResponse {
-  @ApiProperty({ type: [Number], description: 'Các thứ ISO đang là cuối tuần theo cấu hình khách sạn' }) weekendDays: number[];
-  @ApiProperty({ description: 'Số dòng tuần (từ tuần hiện tại) sẽ/đã được đổi override cuối tuần' }) updated: number;
-  @ApiProperty({ description: 'Số dòng đã khớp cấu hình sẵn, không cần đổi' }) unchanged: number;
-  @ApiProperty({ description: 'Số dòng bỏ qua vì giá tuần đã sửa khác mẫu giá nền (không đụng)' }) skippedCustom: number;
+  @ApiProperty({ type: [Number] }) weekendDays: number[];
+  @ApiProperty({ description: 'Số dòng tuần sẽ/đã đổi' }) updated: number;
+  @ApiProperty({ description: 'Số dòng không cần đổi' }) unchanged: number;
+  @ApiProperty({ description: 'Số dòng giá gõ tay, giữ nguyên' }) skippedCustom: number;
+  @ApiProperty({ description: 'Số dòng giá tuần riêng của gói chính (master), giữ nguyên' }) skippedMasterPlan: number;
+  @ApiProperty({ type: [WeekendPriceChange] }) changes: WeekendPriceChange[];
+  @ApiProperty({ type: [WeekendSkippedWeek] }) skipped: WeekendSkippedWeek[];
+  @ApiPropertyOptional({ description: 'Mã bản sao lưu để khôi phục (chỉ khi đã ghi)' }) logId?: string;
   @ApiProperty() dryRun: boolean;
+}
+
+export class RestoreWeekendDaysRequest {
+  @ApiProperty() tenantId: string;
+  @ApiProperty() hotelId: string;
+  @ApiProperty() logId: string;
+  @ApiPropertyOptional() updatedBy?: string;
+}
+
+export class RestoreWeekendDaysResponse {
+  @ApiProperty() restored: number;
+  @ApiProperty({ description: 'Số dòng đã bị sửa sau lần áp dụng, giữ nguyên' }) skipped: number;
+}
+
+export class WeekendDaysApplyLogItem {
+  @ApiProperty() logId: string;
+  @ApiProperty({ enum: ['HOTEL', 'CHAIN'] }) scope: 'HOTEL' | 'CHAIN';
+  @ApiProperty({ type: [Number] }) previousWeekendDays: number[];
+  @ApiProperty({ type: [Number] }) weekendDays: number[];
+  @ApiPropertyOptional({ type: [Number], nullable: true }) previousOwn?: number[] | null;
+  @ApiProperty() updated: number;
+  @ApiProperty() createdAt: string;
+  @ApiPropertyOptional({ nullable: true }) restoredAt?: string | null;
+}
+
+export class WeekendDaysHotelResult {
+  @ApiProperty() hotelId: string;
+  @ApiProperty() hotelName: string;
+  @ApiProperty({ type: [Number] }) previous: number[];
+  @ApiProperty({ type: [Number] }) next: number[];
+  @ApiProperty({ type: ApplyWeekendDaysResponse }) result: ApplyWeekendDaysResponse;
+}
+
+/** Xem trước / áp dụng đổi ngày cuối tuần: từng khách sạn chịu ảnh hưởng */
+export class WeekendDaysChangeResponse {
+  @ApiProperty({ enum: ['HOTEL', 'CHAIN'] }) scope: 'HOTEL' | 'CHAIN';
+  @ApiProperty({ type: [WeekendDaysHotelResult] }) hotels: WeekendDaysHotelResult[];
 }
