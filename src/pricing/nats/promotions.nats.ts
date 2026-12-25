@@ -183,6 +183,12 @@ export class CreatePromotionRequest {
   @IsUUID(undefined, { each: true })
   applicableRoomTypes?: string[];
 
+  @ApiPropertyOptional({ description: 'Gói giá được áp dụng; rỗng/null = mọi gói', type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsUUID(undefined, { each: true })
+  applicableRatePlanIds?: string[];
+
   @ApiPropertyOptional({ description: 'Applicable channels', type: [String] })
   @IsOptional()
   @IsArray()
@@ -348,6 +354,12 @@ export class UpdatePromotionRequest {
   @IsArray()
   @IsUUID(undefined, { each: true })
   applicableRoomTypes?: string[];
+
+  @ApiPropertyOptional({ description: 'Gói giá được áp dụng; rỗng/null = mọi gói', type: [String] })
+  @IsOptional()
+  @IsArray()
+  @IsUUID(undefined, { each: true })
+  applicableRatePlanIds?: string[];
 
   @ApiPropertyOptional({ description: 'Updated applicable channels', type: [String] })
   @IsOptional()
@@ -517,6 +529,11 @@ export class ValidatePromotionRequest {
   @Min(1)
   totalRooms?: number;
 
+  @ApiPropertyOptional({ description: 'Gói giá của phòng đang đặt (khuyến mãi giới hạn theo gói)' })
+  @IsOptional()
+  @IsUUID()
+  ratePlanId?: string;
+
   @ApiPropertyOptional({ description: 'Booking source/sales channel for channel-scoped promotion validation', enum: SalesChannel })
   @IsOptional()
   @IsEnum(SalesChannel)
@@ -608,6 +625,18 @@ export class UnusePromotionNatsRequest {
 
   @ApiProperty({ description: 'Booking ID to reverse usage for' })
   bookingId: string;
+}
+
+/** Đồng bộ lượt dùng khuyến mãi của một đơn theo những gì đang áp (gọi khi tạo, tính lại, huỷ đơn). */
+export class SyncPromotionUsageNatsRequest {
+  tenantId: string;
+  hotelId: string;
+  bookingId: string;
+  customerId?: string;
+  /** Tổng tiền phòng trước giảm */
+  originalAmount: number;
+  /** Rỗng = hoàn mọi lượt của đơn */
+  applied: { promotionId: string; discountType: string; discountAmount: number }[];
 }
 
 export class GetPromotionUsageNatsRequest {

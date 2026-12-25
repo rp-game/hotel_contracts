@@ -19,7 +19,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.PromotionAnalyticsDto = exports.PromotionAnalyticsTopItem = exports.GetPromotionAnalyticsNatsRequest = exports.PromotionUsageDto = exports.GetPromotionUsageNatsRequest = exports.UnusePromotionNatsRequest = exports.UsePromotionNatsRequest = exports.DeletePromotionResponse = exports.ValidatePromotionResponse = exports.ValidatePromotionRequest = exports.DeletePromotionRequest = exports.UpdatePromotionRequest = exports.CreatePromotionRequest = exports.GetPromotionsRequest = void 0;
+exports.PromotionAnalyticsDto = exports.PromotionAnalyticsTopItem = exports.GetPromotionAnalyticsNatsRequest = exports.PromotionUsageDto = exports.GetPromotionUsageNatsRequest = exports.SyncPromotionUsageNatsRequest = exports.UnusePromotionNatsRequest = exports.UsePromotionNatsRequest = exports.DeletePromotionResponse = exports.ValidatePromotionResponse = exports.ValidatePromotionRequest = exports.DeletePromotionRequest = exports.UpdatePromotionRequest = exports.CreatePromotionRequest = exports.GetPromotionsRequest = void 0;
 const swagger_1 = require("@nestjs/swagger");
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
@@ -149,6 +149,7 @@ class CreatePromotionRequest {
     freeNightStayRequired;
     freeNightCount;
     applicableRoomTypes;
+    applicableRatePlanIds;
     applicableChannels;
     applicableSources;
     minimumStay;
@@ -249,6 +250,13 @@ __decorate([
     (0, class_validator_1.IsUUID)(undefined, { each: true }),
     __metadata("design:type", Array)
 ], CreatePromotionRequest.prototype, "applicableRoomTypes", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gói giá được áp dụng; rỗng/null = mọi gói', type: [String] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsUUID)(undefined, { each: true }),
+    __metadata("design:type", Array)
+], CreatePromotionRequest.prototype, "applicableRatePlanIds", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Applicable channels', type: [String] }),
     (0, class_validator_1.IsOptional)(),
@@ -373,6 +381,7 @@ class UpdatePromotionRequest {
     freeNightStayRequired;
     freeNightCount;
     applicableRoomTypes;
+    applicableRatePlanIds;
     applicableChannels;
     applicableSources;
     minimumStay;
@@ -474,6 +483,13 @@ __decorate([
     (0, class_validator_1.IsUUID)(undefined, { each: true }),
     __metadata("design:type", Array)
 ], UpdatePromotionRequest.prototype, "applicableRoomTypes", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gói giá được áp dụng; rỗng/null = mọi gói', type: [String] }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsUUID)(undefined, { each: true }),
+    __metadata("design:type", Array)
+], UpdatePromotionRequest.prototype, "applicableRatePlanIds", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Updated applicable channels', type: [String] }),
     (0, class_validator_1.IsOptional)(),
@@ -633,6 +649,7 @@ class ValidatePromotionRequest {
     chainId;
     customerId;
     totalRooms;
+    ratePlanId;
     source;
 }
 exports.ValidatePromotionRequest = ValidatePromotionRequest;
@@ -691,6 +708,12 @@ __decorate([
     (0, class_validator_1.Min)(1),
     __metadata("design:type", Number)
 ], ValidatePromotionRequest.prototype, "totalRooms", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gói giá của phòng đang đặt (khuyến mãi giới hạn theo gói)' }),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsUUID)(),
+    __metadata("design:type", String)
+], ValidatePromotionRequest.prototype, "ratePlanId", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({ description: 'Booking source/sales channel for channel-scoped promotion validation', enum: sales_channel_enum_1.SalesChannel }),
     (0, class_validator_1.IsOptional)(),
@@ -833,6 +856,18 @@ __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Booking ID to reverse usage for' }),
     __metadata("design:type", String)
 ], UnusePromotionNatsRequest.prototype, "bookingId", void 0);
+/** Đồng bộ lượt dùng khuyến mãi của một đơn theo những gì đang áp (gọi khi tạo, tính lại, huỷ đơn). */
+class SyncPromotionUsageNatsRequest {
+    tenantId;
+    hotelId;
+    bookingId;
+    customerId;
+    /** Tổng tiền phòng trước giảm */
+    originalAmount;
+    /** Rỗng = hoàn mọi lượt của đơn */
+    applied;
+}
+exports.SyncPromotionUsageNatsRequest = SyncPromotionUsageNatsRequest;
 class GetPromotionUsageNatsRequest {
     tenantId;
     promotionId;

@@ -141,8 +141,14 @@ export class RateBreakdown {
   @ApiProperty({ description: 'Length of stay discount' })
   lengthOfStayDiscount: number;
 
-  @ApiProperty({ description: 'Promotion discount' })
+  @ApiProperty({ description: 'Promotion discount (trung bình một đêm/giờ)' })
   promotionDiscount: number;
+
+  @ApiProperty({ description: 'Tổng tiền giảm khuyến mãi của cả kỳ (số âm, chưa thuế)', required: false })
+  promotionDiscountTotal?: number;
+
+  @ApiProperty({ description: 'Khuyến mãi đã áp và tổng tiền giảm của từng cái (số dương)', required: false })
+  appliedPromotions?: { promotionId: string; code: string; discountType: string; amount: number }[];
 
   @ApiProperty({ description: 'Yield adjustment' })
   yieldAdjustment: number;

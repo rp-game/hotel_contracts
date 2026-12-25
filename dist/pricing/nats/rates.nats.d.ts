@@ -78,6 +78,12 @@ export interface CalculateRateRequest {
     ratePlanId?: string;
     /** Booking source (WALK_IN, WEBSITE, OTA, CORPORATE, TRAVEL_AGENT, DIRECT) */
     source?: string;
+    /** Đơn đang tính lại: khuyến mãi đơn đang giữ không bị chặn bởi giới hạn lượt do chính nó */
+    bookingId?: string;
+    /** Thời điểm tạo đơn (ISO) — mốc cho đặt trước X ngày và flash sale; thiếu = bây giờ */
+    bookedAt?: string;
+    /** Số phòng của đơn (điều kiện tối thiểu số phòng) */
+    totalRooms?: number;
 }
 /**
  * Batch calculate rates for multiple rate plans at once.

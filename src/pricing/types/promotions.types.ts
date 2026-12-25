@@ -65,6 +65,9 @@ export class PromotionConditionsDto {
     minimum: 1
   })
   minRooms?: number;
+
+  @ApiPropertyOptional({ description: 'Chỉ áp dụng các đêm thuộc thứ này (MONDAY..SUNDAY); rỗng = mọi đêm', type: [String] })
+  dayOfWeekRestrictions?: string[];
 }
 
 /**
@@ -170,6 +173,9 @@ export class PromotionDto {
     example: ['550e8400-e29b-41d4-a716-446655440003']
   })
   applicableRoomTypes?: string[];
+
+  @ApiPropertyOptional({ description: 'Gói giá được áp dụng (null/rỗng = mọi gói)', type: [String] })
+  applicableRatePlanIds?: string[];
 
   @ApiPropertyOptional({
     description: 'Channel IDs this promotion applies to (null = all channels)',

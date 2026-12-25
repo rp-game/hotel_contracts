@@ -31,6 +31,7 @@ export declare class PromotionConditionsDto {
     roomTypes?: string[];
     channels?: string[];
     minRooms?: number;
+    dayOfWeekRestrictions?: string[];
 }
 /**
  * Promotion DTO
@@ -53,6 +54,7 @@ export declare class PromotionDto {
     freeNightStayRequired?: number;
     freeNightCount?: number;
     applicableRoomTypes?: string[];
+    applicableRatePlanIds?: string[];
     applicableChannels?: string[];
     applicableSources?: SalesChannel[];
     minimumStay?: number;

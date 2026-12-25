@@ -175,6 +175,8 @@ class RateBreakdown {
     occupancyAdjustment;
     lengthOfStayDiscount;
     promotionDiscount;
+    promotionDiscountTotal;
+    appliedPromotions;
     yieldAdjustment;
     advanceBookingDiscount;
     lastMinuteDiscount;
@@ -202,9 +204,17 @@ __decorate([
     __metadata("design:type", Number)
 ], RateBreakdown.prototype, "lengthOfStayDiscount", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Promotion discount' }),
+    (0, swagger_1.ApiProperty)({ description: 'Promotion discount (trung bình một đêm/giờ)' }),
     __metadata("design:type", Number)
 ], RateBreakdown.prototype, "promotionDiscount", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Tổng tiền giảm khuyến mãi của cả kỳ (số âm, chưa thuế)', required: false }),
+    __metadata("design:type", Number)
+], RateBreakdown.prototype, "promotionDiscountTotal", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ description: 'Khuyến mãi đã áp và tổng tiền giảm của từng cái (số dương)', required: false }),
+    __metadata("design:type", Array)
+], RateBreakdown.prototype, "appliedPromotions", void 0);
 __decorate([
     (0, swagger_1.ApiProperty)({ description: 'Yield adjustment' }),
     __metadata("design:type", Number)

@@ -46,6 +46,7 @@ export declare class CreatePromotionRequest {
     freeNightStayRequired?: number;
     freeNightCount?: number;
     applicableRoomTypes?: string[];
+    applicableRatePlanIds?: string[];
     applicableChannels?: string[];
     applicableSources?: SalesChannel[];
     minimumStay?: number;
@@ -81,6 +82,7 @@ export declare class UpdatePromotionRequest {
     freeNightStayRequired?: number;
     freeNightCount?: number;
     applicableRoomTypes?: string[];
+    applicableRatePlanIds?: string[];
     applicableChannels?: string[];
     applicableSources?: SalesChannel[];
     minimumStay?: number;
@@ -122,6 +124,7 @@ export declare class ValidatePromotionRequest {
     chainId?: string;
     customerId?: string;
     totalRooms?: number;
+    ratePlanId?: string;
     source?: SalesChannel;
 }
 /**
@@ -160,6 +163,21 @@ export declare class UnusePromotionNatsRequest {
     tenantId: string;
     promotionId: string;
     bookingId: string;
+}
+/** Đồng bộ lượt dùng khuyến mãi của một đơn theo những gì đang áp (gọi khi tạo, tính lại, huỷ đơn). */
+export declare class SyncPromotionUsageNatsRequest {
+    tenantId: string;
+    hotelId: string;
+    bookingId: string;
+    customerId?: string;
+    /** Tổng tiền phòng trước giảm */
+    originalAmount: number;
+    /** Rỗng = hoàn mọi lượt của đơn */
+    applied: {
+        promotionId: string;
+        discountType: string;
+        discountAmount: number;
+    }[];
 }
 export declare class GetPromotionUsageNatsRequest {
     tenantId: string;

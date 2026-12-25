@@ -34,6 +34,7 @@ class PromotionConditionsDto {
     roomTypes;
     channels;
     minRooms;
+    dayOfWeekRestrictions;
 }
 exports.PromotionConditionsDto = PromotionConditionsDto;
 __decorate([
@@ -76,6 +77,10 @@ __decorate([
     }),
     __metadata("design:type", Number)
 ], PromotionConditionsDto.prototype, "minRooms", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Chỉ áp dụng các đêm thuộc thứ này (MONDAY..SUNDAY); rỗng = mọi đêm', type: [String] }),
+    __metadata("design:type", Array)
+], PromotionConditionsDto.prototype, "dayOfWeekRestrictions", void 0);
 /**
  * Promotion DTO
  * Matches database entity structure exactly
@@ -97,6 +102,7 @@ class PromotionDto {
     freeNightStayRequired;
     freeNightCount;
     applicableRoomTypes;
+    applicableRatePlanIds;
     applicableChannels;
     applicableSources;
     minimumStay;
@@ -230,6 +236,10 @@ __decorate([
     }),
     __metadata("design:type", Array)
 ], PromotionDto.prototype, "applicableRoomTypes", void 0);
+__decorate([
+    (0, swagger_1.ApiPropertyOptional)({ description: 'Gói giá được áp dụng (null/rỗng = mọi gói)', type: [String] }),
+    __metadata("design:type", Array)
+], PromotionDto.prototype, "applicableRatePlanIds", void 0);
 __decorate([
     (0, swagger_1.ApiPropertyOptional)({
         description: 'Channel IDs this promotion applies to (null = all channels)',

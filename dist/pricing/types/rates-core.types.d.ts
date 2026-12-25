@@ -78,6 +78,13 @@ export declare class RateBreakdown {
     occupancyAdjustment: number;
     lengthOfStayDiscount: number;
     promotionDiscount: number;
+    promotionDiscountTotal?: number;
+    appliedPromotions?: {
+        promotionId: string;
+        code: string;
+        discountType: string;
+        amount: number;
+    }[];
     yieldAdjustment: number;
     advanceBookingDiscount: number;
     lastMinuteDiscount: number;
