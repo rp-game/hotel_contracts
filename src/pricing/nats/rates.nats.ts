@@ -116,6 +116,8 @@ export interface CalculateRateRequest {
   bookingId?: string;
   /** Thời điểm tạo đơn (ISO) — mốc cho đặt trước X ngày và flash sale; thiếu = bây giờ */
   bookedAt?: string;
+  /** Khách của đơn (giới hạn lượt mỗi khách) */
+  customerId?: string;
   /** Số phòng của đơn (điều kiện tối thiểu số phòng) */
   totalRooms?: number;
 }
